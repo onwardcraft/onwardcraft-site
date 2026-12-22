@@ -1,0 +1,320 @@
+---
+import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
+import {
+  D, R, int, pct, ratio, charts, chartCss, PAGE_URL, ASSET_DIR, STUDY_NAME, SITE_URL,
+} from '../../data/research/keyword-stuffed-business-name-charts.mjs';
+
+// Release date. The release script rewrites this line; posts.js reads it for the byline.
+const PUBLISHED = '2026-12-20';
+
+const title = 'Keyword-Stuffed Business Name Statistics (278,405 Listings)';
+const heading = 'We Checked 278,405 US Contractor Listings: 4.31% of Locksmith and Garage-Door Names Read Like Search Queries';
+
+const total = R('07-93');
+const lg = R('07-51');
+const core = R('07-52');
+const gd = R('07-16');
+const lk = R('07-26');
+const pl = R('07-31');
+const rs = R('07-01');
+const rf = R('07-36');
+const fw = R('07-11');
+const hv = R('07-21');
+const el = R('07-06');
+const tx = R('07-53');
+const az = R('07-54');
+const ut = R('07-55');
+const md = R('07-56');
+const ind = R('07-57');
+const co = R('07-58');
+const ca = R('07-64');
+const fl = R('07-67');
+const ny = R('07-75');
+const al = R('07-81');
+const rep = R('07-41');
+const val = R('07-92');
+const gdB = R('07-17');
+const lkB = R('07-27');
+const nmLk = R('07-29');
+const nmPl = R('07-34');
+const nmRf = R('07-39');
+const nmHv = R('07-24');
+const nmGd = R('07-19');
+const [c1, c2, c3, c4, c5] = D.cities;
+
+// Guards: the figures quoted in the headline must be the ones in results.csv.
+if (`${pct(lg.value)}` !== '4.31' || int(total.value) !== '278,405') throw new Error('headline no longer matches results.csv');
+if (!title.includes(int(total.value)) || !heading.includes(`${pct(lg.value)}%`) || !heading.includes(int(total.value))) throw new Error('title/H1 figures out of sync with data');
+
+const tierA = D.trades.reduce((a, t) => a + t.flagged, 0);
+const tierB = D.trades.reduce((a, t) => a + t.tierB.flagged, 0);
+const times = ratio(lg.value, core.value);
+const statesN = D.states.length;
+
+const description = `We analyzed ${int(total.value)} US contractor listings in open map data. ${pct(lg.value)}% of locksmith and garage-door listings use brand-less keyword names. Data and method inside.`;
+
+const ch = Object.fromEntries(charts.map((c) => [c.id, c]));
+const OG = `${SITE_URL}${ASSET_DIR}/${D.slug}-og.png`;
+const CARD = `${ASSET_DIR}/${D.slug}-key-stat.png`;
+const CSV = `/research/${D.slug}.csv`;
+const year = PUBLISHED.slice(0, 4);
+
+const embed = `<a href="${PAGE_URL}"><img src="${SITE_URL}${ASSET_DIR}/${ch['chart-pooled'].file}" alt="${ch['chart-pooled'].alt}" width="1200"></a>\n<p>Source: <a href="${PAGE_URL}">${STUDY_NAME} by OnwardCraft</a></p>`;
+const citation = `OnwardCraft. (${year}). ${title}. OnwardCraft. ${PAGE_URL}`;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    alternativeHeadline: heading,
+    description,
+    image: OG,
+    author: { '@type': 'Organization', name: 'The OnwardCraft Desk', url: `${SITE_URL}/about/` },
+    publisher: { '@type': 'Organization', name: 'OnwardCraft', logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` } },
+    datePublished: PUBLISHED,
+    dateModified: PUBLISHED,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
+    about: ['Local search spam', 'Google Business Profile naming', 'Business listing data'],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: `${STUDY_NAME}: keyword-style names in ${int(total.value)} US contractor listings`,
+    description: `Counts and shares of US home-service listings whose name is only a service plus a place (for example a trade, a city and a state code), by trade, by state and by city. Built from Overture Maps Foundation Places release ${D.release} (read ${D.dataRead}): ${int(total.value)} open or unknown-status, named listings in eight trades. Franchise brands are never counted. Aggregate figures only; no business is named.`,
+    url: PAGE_URL,
+    creator: { '@type': 'Organization', name: 'OnwardCraft', url: `${SITE_URL}/` },
+    isBasedOn: `https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/${D.release}/theme=places/type=place/`,
+    spatialCoverage: 'United States',
+    datePublished: PUBLISHED,
+    variableMeasured: ['Share of listings with a keyword-style name', 'Listings with "near me" in the name', 'Listings per trade, state and city'],
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE_URL}${CSV}` }],
+  },
+];
+
+const toc = [
+  ['answers', 'Quick answers: common questions'],
+  ['finding-1', '1. Locksmith and garage-door listings use keyword names far more often'],
+  ['finding-2', '2. Garage door service has the highest rate'],
+  ['finding-3', '3. Texas leads the states'],
+  ['finding-4', '4. "Near me" shows up in business names too'],
+  ['finding-5', '5. One generic name repeats across 1,445 cities'],
+  ['finding-6', '6. What this means for business owners'],
+  ['methods', 'How we did this'],
+  ['use-the-data', 'Download, cite and embed'],
+];
+
+function fig(id, caption) {
+  const c = ch[id];
+  return { c, caption };
+}
+const figs = {
+  pooled: fig('chart-pooled', `Locksmith and garage-door listings: ${pct(lg.value)}% keyword-style names; plumbing, HVAC, roofing and electrical: ${pct(core.value)}%.`),
+  trades: fig('chart-trades', `Tier A share by trade, highest to lowest. Locksmith and garage door highlighted.`),
+  states: fig('chart-states', `States with at least 500 locksmith and garage-door listings. Hatched bars mark states whose code the rule could not use.`),
+  cities: fig('chart-cities', `Counts, not shares. Cities as recorded in the listing.`),
+  nearme: fig('chart-nearme', `Listings with "near me" in the name, all trades.`),
+  repeat: fig('chart-repeat', `The repeated name is withheld. Some repeated names in the data belong to real chains, so this is a pattern, not a count of fake listings.`),
+  rule: fig('chart-rule', `The rule was written before any counting. Examples are invented.`),
+};
+---
+
+<BlogPostLayout
+  title={title}
+  heading={heading}
+  description={description}
+  category="Local SEO"
+  tags={['Local SEO', 'Google Business Profile', 'Original research', 'Business listings']}
+  schema={schema}
+  ogImage={OG}
+  noYear
+>
+<style is:inline set:html={chartCss}></style>
+
+<p class="lead">Keyword-stuffed business names, such as a listing called only "Locksmith" plus a city and a state code, are a known local search spam tactic. We counted how common they are in public listing data. OnwardCraft analyzed {int(total.value)} US locksmith, garage-door, restoration, plumbing, HVAC, roofing and electrical listings in the Overture Maps Foundation's open places data and found that <strong>{pct(lg.value)}%</strong> of the {int(lg.n)} locksmith and garage-door listings carry a brand-less, search-query-style name, against <strong>{pct(core.value)}%</strong> of the {int(core.n)} plumbing, HVAC, roofing and electrical listings. Below: where these names cluster by trade, state and city, and exactly how we counted.</p>
+
+<div class="callout callout-info">
+<p><strong>How we did this</strong></p>
+<p>Data: Overture Maps Places, release {D.release}, read {D.dataRead}. Scope: {int(total.value)} named US listings in eight trades, open or unknown status. A name counts only if nothing distinctive is left once the service, the listing's own city or "near me", state names and generic words are removed. Franchise and chain brands on our list are never counted. We checked a random sample of {int(val.value)} flagged names by hand. This is public listing data, not Google Business Profiles. <a href="#methods">Full method</a> · <a href={CSV} download>Download the data (CSV)</a></p>
+</div>
+
+<div class="kc-keystat" role="group" aria-label="Featured statistic">
+  <div class="kc-keystat__item is-hl"><span class="kc-keystat__num">{pct(lg.value)}%</span><span class="kc-keystat__label">of locksmith and garage-door listings use keyword-style names ({int(lg.flagged)} of {int(lg.n)})</span></div>
+  <div class="kc-keystat__item"><span class="kc-keystat__num">{pct(core.value)}%</span><span class="kc-keystat__label">of plumbing, HVAC, roofing and electrical listings ({int(core.flagged)} of {int(core.n)})</span></div>
+</div>
+
+<h2 id="summary">Key findings</h2>
+<ul>
+  <li>An OnwardCraft analysis of {int(total.value)} US contractor listings in Overture Maps' open places data found that <strong>{pct(lg.value)}%</strong> of {int(lg.n)} locksmith and garage-door listings have brand-less, search-query-style names.</li>
+  <li>Garage door service has the highest rate of any trade studied: <strong>{pct(gd.value)}%</strong> ({int(gd.flagged)} of {int(gd.n)} listings).</li>
+  <li>Locksmiths follow at <strong>{pct(lk.value)}%</strong> ({int(lk.flagged)} of {int(lk.n)}).</li>
+  <li>Plumbing, HVAC, roofing and electrical listings combined: <strong>{pct(core.value)}%</strong> ({int(core.flagged)} of {int(core.n)}), so the rate for locksmith and garage-door listings is <strong>{times} times</strong> higher.</li>
+  <li>Texas has the highest state rate: <strong>{pct(tx.value)}%</strong> of {int(tx.n)} locksmith and garage-door listings ({int(tx.flagged)} names).</li>
+  <li>Arizona is second at <strong>{pct(az.value)}%</strong> ({int(az.flagged)} of {int(az.n)}).</li>
+  <li><strong>{int(nmLk.value)}</strong> locksmith listings have "near me" inside the business name.</li>
+  <li>One brand-less garage-door name appears in <strong>{int(rep.value)}</strong> different US cities.</li>
+</ul>
+
+<nav class="toc" aria-label="On this page">
+  <h2>On this page</h2>
+  <ol>
+    {toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
+  </ol>
+</nav>
+
+<h2 id="answers">Quick Answers: Common Questions About Keyword-Stuffed Names</h2>
+
+<h3>How common are keyword-stuffed locksmith and garage-door business names?</h3>
+<p>In OnwardCraft's December 2026 analysis of {int(lg.n)} US locksmith and garage-door listings in Overture Maps' open data, <strong>{pct(lg.value)}%</strong> had brand-less, service-plus-place names.</p>
+
+<h3>Which state has the most keyword-stuffed locksmith and garage-door names?</h3>
+<p>Texas, where <strong>{pct(tx.value)}%</strong> of {int(tx.n)} locksmith and garage-door listings had keyword-style names, the highest of the {statesN} states with at least 500 such listings (OnwardCraft, December 2026).</p>
+
+<h3>Are plumbing listings keyword-stuffed too?</h3>
+<p>Less often: <strong>{pct(pl.value)}%</strong> of {int(pl.n)} US plumbing listings matched the same rule in OnwardCraft's December 2026 analysis, against {pct(gd.value)}% of garage-door listings.</p>
+
+<h3>How many locksmith listings are fake?</h3>
+<p>This study does not measure fake listings. It found that <strong>{pct(lk.value)}%</strong> of {int(lk.n)} US locksmith listings ({int(lk.flagged)}) carry keyword-style names, a pattern that can break Google's naming rules but does not by itself prove a listing is fake.</p>
+
+<h2 id="finding-1">1. Locksmith and Garage-Door Listings Use Keyword Names {times} Times as Often</h2>
+<p>Locksmith and garage-door repair are the trades most often linked to fake and lead-generation listings. Sterling Sky's <a href="https://www.sterlingsky.ca/google-maps-spam-study/" target="_blank" rel="noopener noreferrer">Google Maps spam study</a> found garage door repair had the highest rate of listings removed as fake among the industries it tracked, and in May 2026 the FTC and the Illinois Attorney General sued a company over fake home-repair listings and fake reviews (<a href="https://www.dlapiper.com/en/insights/publications/2026/07/ftcs-2026-enforcement-approach-to-fake-reviews-takes-shape-takeaways-for-companies" target="_blank" rel="noopener noreferrer">DLA Piper summary</a>).</p>
+<p><strong>{pct(lg.value)}%</strong> of the {int(lg.n)} US locksmith and garage-door listings in Overture Maps' open data have a name that is only a service plus a place, compared with <strong>{pct(core.value)}%</strong> of the {int(core.n)} plumbing, HVAC, roofing and electrical listings. That is {int(lg.flagged)} listings against {int(core.flagged)}, and a rate {times} times higher.</p>
+
+<figure class="kc-fig">
+  <Fragment set:html={figs.pooled.c.html()} />
+  <figcaption>{figs.pooled.caption} <a href={`${ASSET_DIR}/${figs.pooled.c.file}`} download>Download PNG</a></figcaption>
+</figure>
+
+<p>The pattern agrees with Sterling Sky's removal data, but it comes from an open dataset that anyone can download and re-run. It measures how listings are named, not whether they are real businesses. A keyword name breaks Google's naming guidelines when it is not the business's real name, though some may be registered trade names.</p>
+
+<h2 id="finding-2">2. Garage Door Service Has the Highest Rate ({pct(gd.value)}%)</h2>
+<p>Garage door service is the worst single trade in the data: <strong>{pct(gd.value)}%</strong> of {int(gd.n)} US garage-door listings ({int(gd.flagged)}) have keyword-style names. Locksmiths follow at <strong>{pct(lk.value)}%</strong>, then plumbing at {pct(pl.value)}%, damage restoration {pct(rs.value)}%, roofing {pct(rf.value)}%, fire and water restoration {pct(fw.value)}%, HVAC {pct(hv.value)}% and electricians {pct(el.value)}%.</p>
+
+<figure class="kc-fig">
+  <Fragment set:html={figs.trades.c.html()} />
+  <figcaption>{figs.trades.caption} <a href={`${ASSET_DIR}/${figs.trades.c.file}`} download>Download PNG</a></figcaption>
+</figure>
+
+<p>Plumbing, at {pct(pl.value)}%, is the only one of the four largest trades in the data (plumbing, HVAC, roofing and electrical) above 1%. We also counted a looser group, "tier B": names that are just a city plus a trade, such as "Anytown Garage Door". Those are often genuine legal names, so they are kept out of the headline. Tier B is {pct(gdB.value)}% of garage-door listings and {pct(lkB.value)}% of locksmith listings.</p>
+
+<h2 id="finding-3">3. Texas Leads at {pct(tx.value)}%</h2>
+<p>Among the {statesN} states with at least 500 locksmith and garage-door listings, Texas has the highest share of keyword-style names: <strong>{pct(tx.value)}%</strong>, or {int(tx.flagged)} of {int(tx.n)} listings. Arizona is second at <strong>{pct(az.value)}%</strong>, followed by Utah ({pct(ut.value)}%), Maryland ({pct(md.value)}%), Indiana ({pct(ind.value)}%) and Colorado ({pct(co.value)}%). California is at {pct(ca.value)}%, Florida {pct(fl.value)}% and New York {pct(ny.value)}%.</p>
+
+<figure class="kc-fig">
+  <Fragment set:html={figs.states.c.html()} />
+  <figcaption>{figs.states.caption} <a href={`${ASSET_DIR}/${figs.states.c.file}`} download>Download PNG</a></figcaption>
+</figure>
+
+<p>Read the bottom of this list with care. Some state codes, such as CO, IN, OR, OK, PA, OH, LA and AL, are also everyday words or abbreviations ("Co" for company, for example), so the rule does not treat them as state codes. Names in those states are flagged only through the city or the word order, which under-counts them. Alabama's {pct(al.value)}% reflects that rule, not evidence of clean listings.</p>
+
+<p>By city, the largest counts are in {c1.city} ({int(c1.count)}), {c2.city} ({int(c2.count)}), {c3.city} ({int(c3.count)}), {c4.city} ({int(c4.count)}) and {c5.city} ({int(c5.count)}).</p>
+
+<figure class="kc-fig">
+  <Fragment set:html={figs.cities.c.html()} />
+  <figcaption>{figs.cities.caption} <a href={`${ASSET_DIR}/${figs.cities.c.file}`} download>Download PNG</a></figcaption>
+</figure>
+
+<h2 id="finding-4">4. "Near Me" Shows Up in Business Names Too</h2>
+<p>"Near me" is how people search, not what businesses are called, which is why it stands out in a business name. <strong>{int(nmLk.value)}</strong> locksmith listings have "near me" in the name, followed by {int(nmPl.value)} plumbing, {int(nmRf.value)} roofing, {int(nmHv.value)} HVAC and {int(nmGd.value)} garage-door listings.</p>
+
+<figure class="kc-fig">
+  <Fragment set:html={figs.nearme.c.html()} />
+  <figcaption>{figs.nearme.caption} <a href={`${ASSET_DIR}/${figs.nearme.c.file}`} download>Download PNG</a></figcaption>
+</figure>
+
+<p>These are small numbers next to the {int(tierA)} tier A names overall. Most keyword-style names use a city and a state code instead.</p>
+
+<h2 id="finding-5">5. One Generic Name Repeats Across {int(rep.value)} Cities</h2>
+<p>The same exact, brand-less garage-door listing name appears in <strong>{int(rep.value)}</strong> distinct US cities in the data. It is not on our list of franchise brands. We do not publish the name: one name in many cities is a pattern worth knowing about, but this data cannot show who is behind those listings.</p>
+
+<figure class="kc-fig">
+  <Fragment set:html={figs.repeat.c.html()} />
+  <figcaption>{figs.repeat.caption} <a href={`${ASSET_DIR}/${figs.repeat.c.file}`} download>Download PNG</a></figcaption>
+</figure>
+
+<h2 id="finding-6">6. What This Means for Business Owners</h2>
+<p>For a locksmith or garage-door company, the map results you compete in contain far more keyword-named listings than a plumber's or an electrician's do. Adding keywords to your own name to keep up is not the answer: Google's guidelines say the name on your profile should be your real-world business name, and service or location words that are not part of it can get a profile suspended. Our <a href="/blog/google-business-profile-suspended/">guide to Business Profile suspensions</a> covers the naming rule and how appeals work, and the <a href="/blog/google-business-profile-guide/">Google Business Profile guide</a> covers setup for service-area businesses.</p>
+<p>For homeowners, a business name tells you little either way; checking the company's license with the state is the more reliable step.</p>
+<p>For anyone measuring local search spam: the tier A share is a floor, not a full count. It misses keyword names that include a made-up brand word, and it says nothing about fake addresses or reviews.</p>
+
+<h2 id="methods">How We Did This</h2>
+
+<figure class="kc-fig">
+  <Fragment set:html={figs.rule.c.html()} />
+  <figcaption>{figs.rule.caption} <a href={`${ASSET_DIR}/${figs.rule.c.file}`} download>Download PNG</a></figcaption>
+</figure>
+
+<h3>Data</h3>
+<p>We used the Overture Maps Foundation's Places theme, <a href={`https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/${D.release}/theme=places/type=place/`} target="_blank" rel="noopener noreferrer">release {D.release}</a>, read in full on {D.dataRead}. Overture combines place data from several contributors and publishes it under open licenses that vary by source (see the <a href="https://docs.overturemaps.org/guides/places" target="_blank" rel="noopener noreferrer">Overture places guide</a>). We did not use Google's own listing data or its Places API (see Google's <a href="https://developers.google.com/maps/documentation/places/web-service/policies" target="_blank" rel="noopener noreferrer">Places API policies</a>); this study covers open data only.</p>
+
+<h3>Population</h3>
+<p>US listings (first address in the US) whose primary category is one of eight trades: locksmith, garage door service, damage restoration, fire and water damage restoration, plumbing, HVAC, roofing and electrician. We kept listings with an open or blank operating status and a name: <strong>{int(total.value)}</strong> listings.</p>
+
+<h3>The rule</h3>
+<ul>
+  <li><strong>Tier A (the headline figure):</strong> after removing service words, the listing's own city, state names and two-letter state codes, and generic words (pros, experts, best, 24/7, repair, service, LLC, Co, Inc and similar), nothing distinctive is left. The name must also include the listing's city or "near me", and either contain a state code or name, or start with the service word. {int(tierA)} listings met it.</li>
+  <li><strong>Tier B (reported separately):</strong> brand-less "city + trade" names that could be a real legal name. {int(tierB)} listings.</li>
+  <li><strong>Never counted:</strong> names matching a list of franchise and chain brands (SERVPRO, Roto-Rooter, Precision Door, Mister Sparky and others). Two-letter codes that are also words or company suffixes (CO, IN, OR, ME, HI, OK, DE, LA, PA, MA, ID, OH, AL) are not read as state codes in tier A.</li>
+</ul>
+<p>The rules were fixed before the counting. An earlier, looser rule (any service word plus the listing's own city) flagged legitimate names such as "[Town] Plumbing" and was dropped.</p>
+
+<h3>Validation</h3>
+<p>{int(val.value)} randomly drawn tier A names were read one by one. All {int(val.value)} were service-and-place phrases with no brand word, and none was a recognisable franchise. This shows the rule does what it says. It does not show that any listing is fake.</p>
+
+<h3>Limitations</h3>
+<ul>
+  <li>Overture names come from several data feeds. They are not Google Business Profile names, so every claim here is about public business-listing data.</li>
+  <li>Some keyword-style names may be registered trade names. A name pattern is not proof of a fake or unlicensed business.</li>
+  <li>States whose codes are on the ambiguous list are under-counted, so their rank should not be read as low.</li>
+  <li>The data is a snapshot of one release ({D.release}). Listings change, and other releases will give different counts.</li>
+</ul>
+
+<h3>Use of AI</h3>
+<p>An AI assistant (Claude, by Anthropic) wrote the extraction and flagging scripts and read the {int(val.value)}-name validation sample. Every count comes from those scripts. Every figure on this page is read from the study's results file when the page is built, and the build stops if the headline figures no longer match.</p>
+
+<h2 id="use-the-data">Download, Cite and Embed</h2>
+<p>The figures on this page are free to use with a link to this page. The CSV holds every count and share on the page by trade, state and city. Named chains that appear in the raw results are left out, and the repeated generic name is withheld.</p>
+<ul>
+  <li><a href={CSV} download>Download the data (CSV)</a></li>
+  <li>Charts: use the "Download PNG" link under each chart.</li>
+  <li><a href={CARD} download>Download the key-stat card (PNG, 1200 × 630)</a></li>
+</ul>
+
+<img src={CARD} alt={`${pct(lg.value)}% of US locksmith and garage-door listings use keyword-style names, vs ${pct(core.value)}% in four other trades`} width="1200" height="630" loading="lazy" decoding="async" />
+
+<h3>Cite this study</h3>
+<pre><code>{citation}</code></pre>
+
+<h3>Embed the main chart</h3>
+<pre><code>{embed}</code></pre>
+
+<h3>Sources</h3>
+<ul>
+  <li>Overture Maps Foundation, Places theme, release {D.release}: <a href={`https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/${D.release}/theme=places/type=place/`} target="_blank" rel="noopener noreferrer">data files</a> and <a href="https://docs.overturemaps.org/guides/places" target="_blank" rel="noopener noreferrer">places guide</a>.</li>
+  <li>Sterling Sky, <a href="https://www.sterlingsky.ca/google-maps-spam-study/" target="_blank" rel="noopener noreferrer">Google Maps Spam Study</a> (updated June 2024).</li>
+  <li>BrightLocal, <a href="https://www.brightlocal.com/research/google-business-profile-spam/" target="_blank" rel="noopener noreferrer">Google Business Profile spam guide</a>.</li>
+  <li>DLA Piper, <a href="https://www.dlapiper.com/en/insights/publications/2026/07/ftcs-2026-enforcement-approach-to-fake-reviews-takes-shape-takeaways-for-companies" target="_blank" rel="noopener noreferrer">FTC's 2026 enforcement approach to fake reviews</a> (July 2026).</li>
+  <li>Google, <a href="https://developers.google.com/maps/documentation/places/web-service/policies" target="_blank" rel="noopener noreferrer">Places API policies</a>.</li>
+</ul>
+
+<p>More local search data: <a href="/blog/local-seo-statistics/">local SEO statistics</a>, and the naming rules in practice in <a href="/blog/seo-for-plumbers/">SEO for plumbers</a> and <a href="/blog/local-seo-mistakes-contractors/">local SEO mistakes contractors make</a>.</p>
+
+<p>What is your main takeaway from this data? <a href="/contact/">Tell the desk</a>; we read every message.</p>
+</BlogPostLayout>
+
+<style is:global>
+  .prose .kc-fig { margin: 30px 0 34px; }
+  .prose .kc-fig figcaption { font-family: var(--font-ui); font-size: 14px; line-height: 1.5; color: var(--ink-3); margin-top: 10px; }
+  .prose .kc-fig figcaption a { font-weight: 600; white-space: nowrap; }
+  .prose .kc-keystat { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 8px 0 36px; }
+  .prose .kc-keystat__item { background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+  .prose .kc-keystat__item.is-hl { background: var(--accent-soft); border-color: transparent; }
+  .prose .kc-keystat__num { font-family: var(--font-display); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -0.02em; color: var(--ink-2); }
+  .prose .kc-keystat__item.is-hl .kc-keystat__num { color: var(--accent); }
+  .prose .kc-keystat__label { font-family: var(--font-ui); font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+  .prose pre { white-space: pre-wrap; word-break: break-word; }
+  @media (max-width: 640px) {
+    .prose .kc-keystat { grid-template-columns: 1fr; }
+    .prose .kc-keystat__num { font-size: 34px; }
+  }
+</style>

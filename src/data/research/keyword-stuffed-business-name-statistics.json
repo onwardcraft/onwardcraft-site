@@ -1,0 +1,1235 @@
+{
+  "slug": "keyword-stuffed-business-name-statistics",
+  "source": "analysis/results.csv, study 07-keyword-stuffed-contractor-names (onwardcraft.com), Overture Maps Places release 2026-11-18.0, read 2026-12-13",
+  "release": "2026-11-18.0",
+  "dataRead": "2026-12-13",
+  "rows": {
+    "07-01": {
+      "id": "07-01",
+      "metric": "strict_keyword_stuffed_share",
+      "value": 0.65,
+      "n": 9011,
+      "unit": "% of open/unknown-status US listings",
+      "segment": "damage_restoration",
+      "flagged": 59
+    },
+    "07-02": {
+      "id": "07-02",
+      "metric": "tierB_city_plus_trade_share",
+      "value": 1.02,
+      "n": 9011,
+      "unit": "%",
+      "segment": "damage_restoration",
+      "flagged": 92
+    },
+    "07-03": {
+      "id": "07-03",
+      "metric": "loose_rule_share",
+      "value": 5.15,
+      "n": 9011,
+      "unit": "%",
+      "segment": "damage_restoration",
+      "flagged": 464
+    },
+    "07-04": {
+      "id": "07-04",
+      "metric": "near_me_names",
+      "value": 1,
+      "n": 9011,
+      "unit": "count",
+      "segment": "damage_restoration",
+      "flagged": null
+    },
+    "07-05": {
+      "id": "07-05",
+      "metric": "repeated_generic_name_listings",
+      "value": 188,
+      "n": 9011,
+      "unit": "count",
+      "segment": "damage_restoration",
+      "flagged": null
+    },
+    "07-06": {
+      "id": "07-06",
+      "metric": "strict_keyword_stuffed_share",
+      "value": 0.1,
+      "n": 42080,
+      "unit": "% of open/unknown-status US listings",
+      "segment": "electrician",
+      "flagged": 40
+    },
+    "07-07": {
+      "id": "07-07",
+      "metric": "tierB_city_plus_trade_share",
+      "value": 1.2,
+      "n": 42080,
+      "unit": "%",
+      "segment": "electrician",
+      "flagged": 504
+    },
+    "07-08": {
+      "id": "07-08",
+      "metric": "loose_rule_share",
+      "value": 3.25,
+      "n": 42080,
+      "unit": "%",
+      "segment": "electrician",
+      "flagged": 1369
+    },
+    "07-09": {
+      "id": "07-09",
+      "metric": "near_me_names",
+      "value": 4,
+      "n": 42080,
+      "unit": "count",
+      "segment": "electrician",
+      "flagged": null
+    },
+    "07-10": {
+      "id": "07-10",
+      "metric": "repeated_generic_name_listings",
+      "value": 1893,
+      "n": 42080,
+      "unit": "count",
+      "segment": "electrician",
+      "flagged": null
+    },
+    "07-11": {
+      "id": "07-11",
+      "metric": "strict_keyword_stuffed_share",
+      "value": 0.18,
+      "n": 6111,
+      "unit": "% of open/unknown-status US listings",
+      "segment": "fire_and_water_damage_restoration",
+      "flagged": 11
+    },
+    "07-12": {
+      "id": "07-12",
+      "metric": "tierB_city_plus_trade_share",
+      "value": 0.64,
+      "n": 6111,
+      "unit": "%",
+      "segment": "fire_and_water_damage_restoration",
+      "flagged": 39
+    },
+    "07-13": {
+      "id": "07-13",
+      "metric": "loose_rule_share",
+      "value": 3.93,
+      "n": 6111,
+      "unit": "%",
+      "segment": "fire_and_water_damage_restoration",
+      "flagged": 240
+    },
+    "07-14": {
+      "id": "07-14",
+      "metric": "near_me_names",
+      "value": 1,
+      "n": 6111,
+      "unit": "count",
+      "segment": "fire_and_water_damage_restoration",
+      "flagged": null
+    },
+    "07-15": {
+      "id": "07-15",
+      "metric": "repeated_generic_name_listings",
+      "value": 371,
+      "n": 6111,
+      "unit": "count",
+      "segment": "fire_and_water_damage_restoration",
+      "flagged": null
+    },
+    "07-16": {
+      "id": "07-16",
+      "metric": "strict_keyword_stuffed_share",
+      "value": 5.24,
+      "n": 17310,
+      "unit": "% of open/unknown-status US listings",
+      "segment": "garage_door_service",
+      "flagged": 907
+    },
+    "07-17": {
+      "id": "07-17",
+      "metric": "tierB_city_plus_trade_share",
+      "value": 2.97,
+      "n": 17310,
+      "unit": "%",
+      "segment": "garage_door_service",
+      "flagged": 514
+    },
+    "07-18": {
+      "id": "07-18",
+      "metric": "loose_rule_share",
+      "value": 31.64,
+      "n": 17310,
+      "unit": "%",
+      "segment": "garage_door_service",
+      "flagged": 5477
+    },
+    "07-19": {
+      "id": "07-19",
+      "metric": "near_me_names",
+      "value": 6,
+      "n": 17310,
+      "unit": "count",
+      "segment": "garage_door_service",
+      "flagged": null
+    },
+    "07-20": {
+      "id": "07-20",
+      "metric": "repeated_generic_name_listings",
+      "value": 5879,
+      "n": 17310,
+      "unit": "count",
+      "segment": "garage_door_service",
+      "flagged": null
+    },
+    "07-21": {
+      "id": "07-21",
+      "metric": "strict_keyword_stuffed_share",
+      "value": 0.14,
+      "n": 64945,
+      "unit": "% of open/unknown-status US listings",
+      "segment": "hvac_service",
+      "flagged": 93
+    },
+    "07-22": {
+      "id": "07-22",
+      "metric": "tierB_city_plus_trade_share",
+      "value": 1.05,
+      "n": 64945,
+      "unit": "%",
+      "segment": "hvac_service",
+      "flagged": 680
+    },
+    "07-23": {
+      "id": "07-23",
+      "metric": "loose_rule_share",
+      "value": 8.09,
+      "n": 64945,
+      "unit": "%",
+      "segment": "hvac_service",
+      "flagged": 5256
+    },
+    "07-24": {
+      "id": "07-24",
+      "metric": "near_me_names",
+      "value": 9,
+      "n": 64945,
+      "unit": "count",
+      "segment": "hvac_service",
+      "flagged": null
+    },
+    "07-25": {
+      "id": "07-25",
+      "metric": "repeated_generic_name_listings",
+      "value": 2483,
+      "n": 64945,
+      "unit": "count",
+      "segment": "hvac_service",
+      "flagged": null
+    },
+    "07-26": {
+      "id": "07-26",
+      "metric": "strict_keyword_stuffed_share",
+      "value": 3.85,
+      "n": 34755,
+      "unit": "% of open/unknown-status US listings",
+      "segment": "key_and_locksmith",
+      "flagged": 1338
+    },
+    "07-27": {
+      "id": "07-27",
+      "metric": "tierB_city_plus_trade_share",
+      "value": 2.74,
+      "n": 34755,
+      "unit": "%",
+      "segment": "key_and_locksmith",
+      "flagged": 951
+    },
+    "07-28": {
+      "id": "07-28",
+      "metric": "loose_rule_share",
+      "value": 12.28,
+      "n": 34755,
+      "unit": "%",
+      "segment": "key_and_locksmith",
+      "flagged": 4269
+    },
+    "07-29": {
+      "id": "07-29",
+      "metric": "near_me_names",
+      "value": 39,
+      "n": 34755,
+      "unit": "count",
+      "segment": "key_and_locksmith",
+      "flagged": null
+    },
+    "07-30": {
+      "id": "07-30",
+      "metric": "repeated_generic_name_listings",
+      "value": 4271,
+      "n": 34755,
+      "unit": "count",
+      "segment": "key_and_locksmith",
+      "flagged": null
+    },
+    "07-31": {
+      "id": "07-31",
+      "metric": "strict_keyword_stuffed_share",
+      "value": 1.41,
+      "n": 47446,
+      "unit": "% of open/unknown-status US listings",
+      "segment": "plumbing",
+      "flagged": 671
+    },
+    "07-32": {
+      "id": "07-32",
+      "metric": "tierB_city_plus_trade_share",
+      "value": 1.76,
+      "n": 47446,
+      "unit": "%",
+      "segment": "plumbing",
+      "flagged": 835
+    },
+    "07-33": {
+      "id": "07-33",
+      "metric": "loose_rule_share",
+      "value": 11.96,
+      "n": 47446,
+      "unit": "%",
+      "segment": "plumbing",
+      "flagged": 5675
+    },
+    "07-34": {
+      "id": "07-34",
+      "metric": "near_me_names",
+      "value": 26,
+      "n": 47446,
+      "unit": "count",
+      "segment": "plumbing",
+      "flagged": null
+    },
+    "07-35": {
+      "id": "07-35",
+      "metric": "repeated_generic_name_listings",
+      "value": 2510,
+      "n": 47446,
+      "unit": "count",
+      "segment": "plumbing",
+      "flagged": null
+    },
+    "07-36": {
+      "id": "07-36",
+      "metric": "strict_keyword_stuffed_share",
+      "value": 0.21,
+      "n": 56747,
+      "unit": "% of open/unknown-status US listings",
+      "segment": "roofing",
+      "flagged": 122
+    },
+    "07-37": {
+      "id": "07-37",
+      "metric": "tierB_city_plus_trade_share",
+      "value": 1.11,
+      "n": 56747,
+      "unit": "%",
+      "segment": "roofing",
+      "flagged": 629
+    },
+    "07-38": {
+      "id": "07-38",
+      "metric": "loose_rule_share",
+      "value": 4.55,
+      "n": 56747,
+      "unit": "%",
+      "segment": "roofing",
+      "flagged": 2583
+    },
+    "07-39": {
+      "id": "07-39",
+      "metric": "near_me_names",
+      "value": 17,
+      "n": 56747,
+      "unit": "count",
+      "segment": "roofing",
+      "flagged": null
+    },
+    "07-40": {
+      "id": "07-40",
+      "metric": "repeated_generic_name_listings",
+      "value": 4804,
+      "n": 56747,
+      "unit": "count",
+      "segment": "roofing",
+      "flagged": null
+    },
+    "07-41": {
+      "id": "07-41",
+      "metric": "top_repeated_name",
+      "value": 1445,
+      "n": null,
+      "unit": "distinct cities",
+      "segment": "garage_door_service",
+      "flagged": null
+    },
+    "07-51": {
+      "id": "07-51",
+      "metric": "strict_share_locksmith_plus_garage",
+      "value": 4.31,
+      "n": 52065,
+      "unit": "%",
+      "segment": "locksmith+garage door",
+      "flagged": 2245
+    },
+    "07-52": {
+      "id": "07-52",
+      "metric": "strict_share_core4",
+      "value": 0.44,
+      "n": 211218,
+      "unit": "%",
+      "segment": "plumbing+hvac+roofing+electrician",
+      "flagged": 926
+    },
+    "07-53": {
+      "id": "07-53",
+      "metric": "state_strict_share_lock_garage",
+      "value": 13,
+      "n": 5484,
+      "unit": "%",
+      "segment": "US-TX",
+      "flagged": 713
+    },
+    "07-54": {
+      "id": "07-54",
+      "metric": "state_strict_share_lock_garage",
+      "value": 10.24,
+      "n": 1601,
+      "unit": "%",
+      "segment": "US-AZ",
+      "flagged": 164
+    },
+    "07-55": {
+      "id": "07-55",
+      "metric": "state_strict_share_lock_garage",
+      "value": 8.32,
+      "n": 553,
+      "unit": "%",
+      "segment": "US-UT",
+      "flagged": 46
+    },
+    "07-56": {
+      "id": "07-56",
+      "metric": "state_strict_share_lock_garage",
+      "value": 7.98,
+      "n": 1166,
+      "unit": "%",
+      "segment": "US-MD",
+      "flagged": 93
+    },
+    "07-57": {
+      "id": "07-57",
+      "metric": "state_strict_share_lock_garage",
+      "value": 7.75,
+      "n": 1265,
+      "unit": "%",
+      "segment": "US-IN",
+      "flagged": 98
+    },
+    "07-58": {
+      "id": "07-58",
+      "metric": "state_strict_share_lock_garage",
+      "value": 7.11,
+      "n": 1462,
+      "unit": "%",
+      "segment": "US-CO",
+      "flagged": 104
+    },
+    "07-59": {
+      "id": "07-59",
+      "metric": "state_strict_share_lock_garage",
+      "value": 6.51,
+      "n": 1397,
+      "unit": "%",
+      "segment": "US-MI",
+      "flagged": 91
+    },
+    "07-60": {
+      "id": "07-60",
+      "metric": "state_strict_share_lock_garage",
+      "value": 5.94,
+      "n": 1885,
+      "unit": "%",
+      "segment": "US-GA",
+      "flagged": 112
+    },
+    "07-61": {
+      "id": "07-61",
+      "metric": "state_strict_share_lock_garage",
+      "value": 5.71,
+      "n": 1995,
+      "unit": "%",
+      "segment": "US-IL",
+      "flagged": 114
+    },
+    "07-62": {
+      "id": "07-62",
+      "metric": "state_strict_share_lock_garage",
+      "value": 5.43,
+      "n": 976,
+      "unit": "%",
+      "segment": "US-MA",
+      "flagged": 53
+    },
+    "07-63": {
+      "id": "07-63",
+      "metric": "state_strict_share_lock_garage",
+      "value": 5.18,
+      "n": 1447,
+      "unit": "%",
+      "segment": "US-WA",
+      "flagged": 75
+    },
+    "07-64": {
+      "id": "07-64",
+      "metric": "state_strict_share_lock_garage",
+      "value": 3.96,
+      "n": 7415,
+      "unit": "%",
+      "segment": "US-CA",
+      "flagged": 294
+    },
+    "07-65": {
+      "id": "07-65",
+      "metric": "state_strict_share_lock_garage",
+      "value": 2.42,
+      "n": 579,
+      "unit": "%",
+      "segment": "US-OR",
+      "flagged": 14
+    },
+    "07-66": {
+      "id": "07-66",
+      "metric": "state_strict_share_lock_garage",
+      "value": 2.27,
+      "n": 881,
+      "unit": "%",
+      "segment": "US-MO",
+      "flagged": 20
+    },
+    "07-67": {
+      "id": "07-67",
+      "metric": "state_strict_share_lock_garage",
+      "value": 1.97,
+      "n": 4006,
+      "unit": "%",
+      "segment": "US-FL",
+      "flagged": 79
+    },
+    "07-68": {
+      "id": "07-68",
+      "metric": "state_strict_share_lock_garage",
+      "value": 1.42,
+      "n": 1128,
+      "unit": "%",
+      "segment": "US-NJ",
+      "flagged": 16
+    },
+    "07-69": {
+      "id": "07-69",
+      "metric": "state_strict_share_lock_garage",
+      "value": 1.1,
+      "n": 1186,
+      "unit": "%",
+      "segment": "US-NC",
+      "flagged": 13
+    },
+    "07-70": {
+      "id": "07-70",
+      "metric": "state_strict_share_lock_garage",
+      "value": 0.91,
+      "n": 1096,
+      "unit": "%",
+      "segment": "US-VA",
+      "flagged": 10
+    },
+    "07-71": {
+      "id": "07-71",
+      "metric": "state_strict_share_lock_garage",
+      "value": 0.72,
+      "n": 1656,
+      "unit": "%",
+      "segment": "US-OH",
+      "flagged": 12
+    },
+    "07-72": {
+      "id": "07-72",
+      "metric": "state_strict_share_lock_garage",
+      "value": 0.65,
+      "n": 773,
+      "unit": "%",
+      "segment": "US-MN",
+      "flagged": 5
+    },
+    "07-73": {
+      "id": "07-73",
+      "metric": "state_strict_share_lock_garage",
+      "value": 0.55,
+      "n": 903,
+      "unit": "%",
+      "segment": "US-TN",
+      "flagged": 5
+    },
+    "07-74": {
+      "id": "07-74",
+      "metric": "state_strict_share_lock_garage",
+      "value": 0.54,
+      "n": 553,
+      "unit": "%",
+      "segment": "US-KY",
+      "flagged": 3
+    },
+    "07-75": {
+      "id": "07-75",
+      "metric": "state_strict_share_lock_garage",
+      "value": 0.46,
+      "n": 2167,
+      "unit": "%",
+      "segment": "US-NY",
+      "flagged": 10
+    },
+    "07-76": {
+      "id": "07-76",
+      "metric": "state_strict_share_lock_garage",
+      "value": 0.46,
+      "n": 1536,
+      "unit": "%",
+      "segment": "US-PA",
+      "flagged": 7
+    },
+    "07-77": {
+      "id": "07-77",
+      "metric": "state_strict_share_lock_garage",
+      "value": 0.39,
+      "n": 763,
+      "unit": "%",
+      "segment": "US-WI",
+      "flagged": 3
+    },
+    "07-78": {
+      "id": "07-78",
+      "metric": "state_strict_share_lock_garage",
+      "value": 0.32,
+      "n": 628,
+      "unit": "%",
+      "segment": "US-OK",
+      "flagged": 2
+    },
+    "07-79": {
+      "id": "07-79",
+      "metric": "state_strict_share_lock_garage",
+      "value": 0.19,
+      "n": 519,
+      "unit": "%",
+      "segment": "US-LA",
+      "flagged": 1
+    },
+    "07-80": {
+      "id": "07-80",
+      "metric": "state_strict_share_lock_garage",
+      "value": 0.18,
+      "n": 544,
+      "unit": "%",
+      "segment": "US-SC",
+      "flagged": 1
+    },
+    "07-81": {
+      "id": "07-81",
+      "metric": "state_strict_share_lock_garage",
+      "value": 0,
+      "n": 579,
+      "unit": "%",
+      "segment": "US-AL",
+      "flagged": 0
+    },
+    "07-82": {
+      "id": "07-82",
+      "metric": "city_strict_count_lock_garage",
+      "value": 62,
+      "n": 415,
+      "unit": "count",
+      "segment": "San Antonio",
+      "flagged": null
+    },
+    "07-83": {
+      "id": "07-83",
+      "metric": "city_strict_count_lock_garage",
+      "value": 61,
+      "n": 687,
+      "unit": "count",
+      "segment": "Houston",
+      "flagged": null
+    },
+    "07-84": {
+      "id": "07-84",
+      "metric": "city_strict_count_lock_garage",
+      "value": 46,
+      "n": 450,
+      "unit": "count",
+      "segment": "Los Angeles",
+      "flagged": null
+    },
+    "07-85": {
+      "id": "07-85",
+      "metric": "city_strict_count_lock_garage",
+      "value": 37,
+      "n": 121,
+      "unit": "count",
+      "segment": "Spring",
+      "flagged": null
+    },
+    "07-86": {
+      "id": "07-86",
+      "metric": "city_strict_count_lock_garage",
+      "value": 33,
+      "n": 388,
+      "unit": "count",
+      "segment": "Austin",
+      "flagged": null
+    },
+    "07-87": {
+      "id": "07-87",
+      "metric": "city_strict_count_lock_garage",
+      "value": 25,
+      "n": 295,
+      "unit": "count",
+      "segment": "Denver",
+      "flagged": null
+    },
+    "07-88": {
+      "id": "07-88",
+      "metric": "city_strict_count_lock_garage",
+      "value": 25,
+      "n": 358,
+      "unit": "count",
+      "segment": "Phoenix",
+      "flagged": null
+    },
+    "07-89": {
+      "id": "07-89",
+      "metric": "city_strict_count_lock_garage",
+      "value": 24,
+      "n": 285,
+      "unit": "count",
+      "segment": "Indianapolis",
+      "flagged": null
+    },
+    "07-90": {
+      "id": "07-90",
+      "metric": "city_strict_count_lock_garage",
+      "value": 23,
+      "n": 98,
+      "unit": "count",
+      "segment": "Katy",
+      "flagged": null
+    },
+    "07-91": {
+      "id": "07-91",
+      "metric": "city_strict_count_lock_garage",
+      "value": 22,
+      "n": 134,
+      "unit": "count",
+      "segment": "Plano",
+      "flagged": null
+    },
+    "07-92": {
+      "id": "07-92",
+      "metric": "tierA_validation_sample",
+      "value": 80,
+      "n": 80,
+      "unit": "names read",
+      "segment": "all",
+      "flagged": null
+    },
+    "07-93": {
+      "id": "07-93",
+      "metric": "frame_listings_total",
+      "value": 278405,
+      "n": 278405,
+      "unit": "listings",
+      "segment": "all",
+      "flagged": null
+    }
+  },
+  "trades": [
+    {
+      "id": "07-16",
+      "key": "garage_door_service",
+      "label": "Garage door service",
+      "share": 5.24,
+      "n": 17310,
+      "flagged": 907,
+      "tierB": {
+        "id": "07-17",
+        "metric": "tierB_city_plus_trade_share",
+        "value": 2.97,
+        "n": 17310,
+        "unit": "%",
+        "segment": "garage_door_service",
+        "flagged": 514
+      },
+      "nearMe": 6
+    },
+    {
+      "id": "07-26",
+      "key": "key_and_locksmith",
+      "label": "Locksmith",
+      "share": 3.85,
+      "n": 34755,
+      "flagged": 1338,
+      "tierB": {
+        "id": "07-27",
+        "metric": "tierB_city_plus_trade_share",
+        "value": 2.74,
+        "n": 34755,
+        "unit": "%",
+        "segment": "key_and_locksmith",
+        "flagged": 951
+      },
+      "nearMe": 39
+    },
+    {
+      "id": "07-31",
+      "key": "plumbing",
+      "label": "Plumbing",
+      "share": 1.41,
+      "n": 47446,
+      "flagged": 671,
+      "tierB": {
+        "id": "07-32",
+        "metric": "tierB_city_plus_trade_share",
+        "value": 1.76,
+        "n": 47446,
+        "unit": "%",
+        "segment": "plumbing",
+        "flagged": 835
+      },
+      "nearMe": 26
+    },
+    {
+      "id": "07-01",
+      "key": "damage_restoration",
+      "label": "Damage restoration",
+      "share": 0.65,
+      "n": 9011,
+      "flagged": 59,
+      "tierB": {
+        "id": "07-02",
+        "metric": "tierB_city_plus_trade_share",
+        "value": 1.02,
+        "n": 9011,
+        "unit": "%",
+        "segment": "damage_restoration",
+        "flagged": 92
+      },
+      "nearMe": 1
+    },
+    {
+      "id": "07-36",
+      "key": "roofing",
+      "label": "Roofing",
+      "share": 0.21,
+      "n": 56747,
+      "flagged": 122,
+      "tierB": {
+        "id": "07-37",
+        "metric": "tierB_city_plus_trade_share",
+        "value": 1.11,
+        "n": 56747,
+        "unit": "%",
+        "segment": "roofing",
+        "flagged": 629
+      },
+      "nearMe": 17
+    },
+    {
+      "id": "07-11",
+      "key": "fire_and_water_damage_restoration",
+      "label": "Fire and water restoration",
+      "share": 0.18,
+      "n": 6111,
+      "flagged": 11,
+      "tierB": {
+        "id": "07-12",
+        "metric": "tierB_city_plus_trade_share",
+        "value": 0.64,
+        "n": 6111,
+        "unit": "%",
+        "segment": "fire_and_water_damage_restoration",
+        "flagged": 39
+      },
+      "nearMe": 1
+    },
+    {
+      "id": "07-21",
+      "key": "hvac_service",
+      "label": "HVAC",
+      "share": 0.14,
+      "n": 64945,
+      "flagged": 93,
+      "tierB": {
+        "id": "07-22",
+        "metric": "tierB_city_plus_trade_share",
+        "value": 1.05,
+        "n": 64945,
+        "unit": "%",
+        "segment": "hvac_service",
+        "flagged": 680
+      },
+      "nearMe": 9
+    },
+    {
+      "id": "07-06",
+      "key": "electrician",
+      "label": "Electrician",
+      "share": 0.1,
+      "n": 42080,
+      "flagged": 40,
+      "tierB": {
+        "id": "07-07",
+        "metric": "tierB_city_plus_trade_share",
+        "value": 1.2,
+        "n": 42080,
+        "unit": "%",
+        "segment": "electrician",
+        "flagged": 504
+      },
+      "nearMe": 4
+    }
+  ],
+  "states": [
+    {
+      "id": "07-53",
+      "code": "TX",
+      "name": "Texas",
+      "share": 13,
+      "n": 5484,
+      "flagged": 713,
+      "ambiguous": false
+    },
+    {
+      "id": "07-54",
+      "code": "AZ",
+      "name": "Arizona",
+      "share": 10.24,
+      "n": 1601,
+      "flagged": 164,
+      "ambiguous": false
+    },
+    {
+      "id": "07-55",
+      "code": "UT",
+      "name": "Utah",
+      "share": 8.32,
+      "n": 553,
+      "flagged": 46,
+      "ambiguous": false
+    },
+    {
+      "id": "07-56",
+      "code": "MD",
+      "name": "Maryland",
+      "share": 7.98,
+      "n": 1166,
+      "flagged": 93,
+      "ambiguous": false
+    },
+    {
+      "id": "07-57",
+      "code": "IN",
+      "name": "Indiana",
+      "share": 7.75,
+      "n": 1265,
+      "flagged": 98,
+      "ambiguous": true
+    },
+    {
+      "id": "07-58",
+      "code": "CO",
+      "name": "Colorado",
+      "share": 7.11,
+      "n": 1462,
+      "flagged": 104,
+      "ambiguous": true
+    },
+    {
+      "id": "07-59",
+      "code": "MI",
+      "name": "Michigan",
+      "share": 6.51,
+      "n": 1397,
+      "flagged": 91,
+      "ambiguous": false
+    },
+    {
+      "id": "07-60",
+      "code": "GA",
+      "name": "Georgia",
+      "share": 5.94,
+      "n": 1885,
+      "flagged": 112,
+      "ambiguous": false
+    },
+    {
+      "id": "07-61",
+      "code": "IL",
+      "name": "Illinois",
+      "share": 5.71,
+      "n": 1995,
+      "flagged": 114,
+      "ambiguous": false
+    },
+    {
+      "id": "07-62",
+      "code": "MA",
+      "name": "Massachusetts",
+      "share": 5.43,
+      "n": 976,
+      "flagged": 53,
+      "ambiguous": true
+    },
+    {
+      "id": "07-63",
+      "code": "WA",
+      "name": "Washington",
+      "share": 5.18,
+      "n": 1447,
+      "flagged": 75,
+      "ambiguous": false
+    },
+    {
+      "id": "07-64",
+      "code": "CA",
+      "name": "California",
+      "share": 3.96,
+      "n": 7415,
+      "flagged": 294,
+      "ambiguous": false
+    },
+    {
+      "id": "07-65",
+      "code": "OR",
+      "name": "Oregon",
+      "share": 2.42,
+      "n": 579,
+      "flagged": 14,
+      "ambiguous": true
+    },
+    {
+      "id": "07-66",
+      "code": "MO",
+      "name": "Missouri",
+      "share": 2.27,
+      "n": 881,
+      "flagged": 20,
+      "ambiguous": false
+    },
+    {
+      "id": "07-67",
+      "code": "FL",
+      "name": "Florida",
+      "share": 1.97,
+      "n": 4006,
+      "flagged": 79,
+      "ambiguous": false
+    },
+    {
+      "id": "07-68",
+      "code": "NJ",
+      "name": "New Jersey",
+      "share": 1.42,
+      "n": 1128,
+      "flagged": 16,
+      "ambiguous": false
+    },
+    {
+      "id": "07-69",
+      "code": "NC",
+      "name": "North Carolina",
+      "share": 1.1,
+      "n": 1186,
+      "flagged": 13,
+      "ambiguous": false
+    },
+    {
+      "id": "07-70",
+      "code": "VA",
+      "name": "Virginia",
+      "share": 0.91,
+      "n": 1096,
+      "flagged": 10,
+      "ambiguous": false
+    },
+    {
+      "id": "07-71",
+      "code": "OH",
+      "name": "Ohio",
+      "share": 0.72,
+      "n": 1656,
+      "flagged": 12,
+      "ambiguous": true
+    },
+    {
+      "id": "07-72",
+      "code": "MN",
+      "name": "Minnesota",
+      "share": 0.65,
+      "n": 773,
+      "flagged": 5,
+      "ambiguous": false
+    },
+    {
+      "id": "07-73",
+      "code": "TN",
+      "name": "Tennessee",
+      "share": 0.55,
+      "n": 903,
+      "flagged": 5,
+      "ambiguous": false
+    },
+    {
+      "id": "07-74",
+      "code": "KY",
+      "name": "Kentucky",
+      "share": 0.54,
+      "n": 553,
+      "flagged": 3,
+      "ambiguous": false
+    },
+    {
+      "id": "07-75",
+      "code": "NY",
+      "name": "New York",
+      "share": 0.46,
+      "n": 2167,
+      "flagged": 10,
+      "ambiguous": false
+    },
+    {
+      "id": "07-76",
+      "code": "PA",
+      "name": "Pennsylvania",
+      "share": 0.46,
+      "n": 1536,
+      "flagged": 7,
+      "ambiguous": true
+    },
+    {
+      "id": "07-77",
+      "code": "WI",
+      "name": "Wisconsin",
+      "share": 0.39,
+      "n": 763,
+      "flagged": 3,
+      "ambiguous": false
+    },
+    {
+      "id": "07-78",
+      "code": "OK",
+      "name": "Oklahoma",
+      "share": 0.32,
+      "n": 628,
+      "flagged": 2,
+      "ambiguous": true
+    },
+    {
+      "id": "07-79",
+      "code": "LA",
+      "name": "Louisiana",
+      "share": 0.19,
+      "n": 519,
+      "flagged": 1,
+      "ambiguous": true
+    },
+    {
+      "id": "07-80",
+      "code": "SC",
+      "name": "South Carolina",
+      "share": 0.18,
+      "n": 544,
+      "flagged": 1,
+      "ambiguous": false
+    },
+    {
+      "id": "07-81",
+      "code": "AL",
+      "name": "Alabama",
+      "share": 0,
+      "n": 579,
+      "flagged": 0,
+      "ambiguous": true
+    }
+  ],
+  "cities": [
+    {
+      "id": "07-82",
+      "city": "San Antonio",
+      "count": 62,
+      "n": 415
+    },
+    {
+      "id": "07-83",
+      "city": "Houston",
+      "count": 61,
+      "n": 687
+    },
+    {
+      "id": "07-84",
+      "city": "Los Angeles",
+      "count": 46,
+      "n": 450
+    },
+    {
+      "id": "07-85",
+      "city": "Spring",
+      "count": 37,
+      "n": 121
+    },
+    {
+      "id": "07-86",
+      "city": "Austin",
+      "count": 33,
+      "n": 388
+    },
+    {
+      "id": "07-87",
+      "city": "Denver",
+      "count": 25,
+      "n": 295
+    },
+    {
+      "id": "07-88",
+      "city": "Phoenix",
+      "count": 25,
+      "n": 358
+    },
+    {
+      "id": "07-89",
+      "city": "Indianapolis",
+      "count": 24,
+      "n": 285
+    },
+    {
+      "id": "07-90",
+      "city": "Katy",
+      "count": 23,
+      "n": 98
+    },
+    {
+      "id": "07-91",
+      "city": "Plano",
+      "count": 22,
+      "n": 134
+    }
+  ]
+}
