@@ -1,0 +1,170 @@
+---
+import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
+import { D, R, int, pct, charts, chartCss, fail, scanned, attempted, rules, trades, states, SCANNED, PAGE_URL, ASSET_DIR, STUDY_NAME } from '../../data/research/crawl/contractor-website-accessibility-statistics-charts.mjs';
+import { SITE_URL } from '../../data/research/oc-study-kit.mjs';
+
+// Release date. The release script rewrites this line; posts.js reads it for the byline.
+const PUBLISHED = '2026-12-24';
+
+const median = R('04-A05');
+const [r1, r2, r3] = rules;
+const vp = rules.find((r) => r.key === 'meta-viewport'), lang = rules.find((r) => r.key === 'html-has-lang');
+const hv = trades[0], el = trades[trades.length - 1];
+const WCAG = 'https://www.w3.org/TR/WCAG21/';
+const AXE = 'https://github.com/dequelabs/axe-core';
+
+const title = 'Contractor Website Accessibility Statistics (3,242 Sites)';
+const heading = `We Scanned ${int(fail.n)} Contractor Websites: ${pct(fail.value)}% Fail an Accessibility Check`;
+if (!title.includes(int(fail.n))) throw new Error('title out of sync with results.csv');
+const description = `${pct(fail.value)}% of ${int(fail.n)} US contractor homepages fail at least one automated WCAG A/AA check; low contrast leads at ${pct(r1.v)}%. Trade and state data.`;
+const ch = Object.fromEntries(charts.map((c) => [c.id, c]));
+const OG = `${SITE_URL}${ASSET_DIR}/${D.slug}-og.png`;
+const BANNER = `${ASSET_DIR}/${D.slug}-banner.png`;
+const CARD = `${ASSET_DIR}/${D.slug}-key-stat.png`;
+const CSV = `/research/${D.slug}.csv`;
+const year = PUBLISHED.slice(0, 4);
+const embed = `<a href="${PAGE_URL}"><img src="${SITE_URL}${ASSET_DIR}/${ch['chart-fail'].file}" alt="${ch['chart-fail'].alt}" width="1200"></a>\n<p>Source: <a href="${PAGE_URL}">${STUDY_NAME} by OnwardCraft</a></p>`;
+const citation = `OnwardCraft. (${year}). ${title}. OnwardCraft. ${PAGE_URL}`;
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, alternativeHeadline: heading, description, image: OG,
+    author: { '@type': 'Organization', name: 'The OnwardCraft Desk', url: `${SITE_URL}/about/` },
+    publisher: { '@type': 'Organization', name: 'OnwardCraft', logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` } },
+    datePublished: PUBLISHED, dateModified: PUBLISHED, mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
+    about: ['Web accessibility', 'WCAG', 'Contractor websites'] },
+  { '@context': 'https://schema.org', '@type': 'Dataset', name: `${STUDY_NAME}: automated WCAG checks on ${int(fail.n)} US contractor homepages`,
+    description: `Share of US plumbing, HVAC, roofing and electrical homepages failing at least one automated WCAG 2.0/2.1 level A or AA check (axe-core 4.10.3), the most common failing rules, and failure rates by trade and by state, from a random sample of Overture Maps Places release ${D.release} websites scanned ${SCANNED}. Aggregate figures only; no business is named.`,
+    url: PAGE_URL, creator: { '@type': 'Organization', name: 'OnwardCraft', url: `${SITE_URL}/` }, spatialCoverage: 'United States', temporalCoverage: SCANNED, datePublished: PUBLISHED,
+    variableMeasured: ['Share failing an automated WCAG A/AA check', 'Share failing each axe-core rule'],
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE_URL}${CSV}` }] },
+];
+const toc = [
+  ['answers', 'Quick answers'],
+  ['finding-1', `1. ${pct(fail.value)}% fail a check`],
+  ['finding-2', `2. Low contrast on ${pct(r1.v)}%`],
+  ['finding-3', '3. Every trade above 80%'],
+  ['finding-4', '4. California highest of seven states'],
+  ['methods', 'How we did this'],
+  ['use-the-data', 'Download, cite and embed'],
+];
+const fig = (id) => ch[id];
+---
+
+<BlogPostLayout title={title} heading={heading} description={description} category="Local SEO" tags={['Web accessibility', 'Contractor websites', 'Original research']} schema={schema} ogImage={OG} noYear>
+<style is:inline set:html={chartCss}></style>
+
+<img class="kc-banner" src={BANNER} alt={`Contractor website accessibility statistics: ${pct(fail.value)}% of ${int(fail.n)} homepages fail an automated check`} width="1200" height="675" decoding="async" />
+
+<p class="lead">Accessibility decides whether people using screen readers, keyboards or zoom can use a website. OnwardCraft drew a random sample of US plumbing, HVAC, roofing and electrical websites from open business-listing data and ran an automated accessibility checker on {int(fail.n)} homepages. <strong>{pct(fail.value)}%</strong> failed at least one WCAG level A or AA check. The most common failures, and the split by trade and state, follow; the method box explains what an automated scan can and cannot catch.</p>
+
+<div class="callout callout-info">
+<p><strong>How we did this</strong></p>
+<p>Sample: contractor websites from Overture Maps Places release {D.release}, 1,500 per trade, that loaded in our {D.crawled} crawl. Scan: {SCANNED}, homepage only, axe-core 4.10.3 in a desktop browser, WCAG 2.0 and 2.1 level A and AA rules. {int(fail.n)} of {int(attempted.value)} homepages scanned successfully. Automated checks find only part of all accessibility problems. <a href="#methods">Full method</a> · <a href={CSV} download>Download the data (CSV)</a></p>
+</div>
+
+<div class="kc-keystat" role="group" aria-label="Featured statistic">
+  <div class="kc-keystat__item is-hl"><span class="kc-keystat__num">{pct(fail.value)}%</span><span class="kc-keystat__label">of US contractor homepages fail at least one automated WCAG A/AA check ({int(fail.count)} of {int(fail.n)})</span></div>
+  <div class="kc-keystat__item"><span class="kc-keystat__num">{pct(r1.v)}%</span><span class="kc-keystat__label">have text with too little colour contrast</span></div>
+</div>
+
+<h2 id="summary">Key findings</h2>
+<ul>
+  <li>In OnwardCraft's December 2026 scan, <strong>{pct(fail.value)}%</strong> of {int(fail.n)} US contractor homepages failed at least one automated WCAG A/AA check.</li>
+  <li>Low colour contrast was the most common failure (<strong>{pct(r1.v)}%</strong>), followed by links with no readable name ({pct(r2.v)}%) and images with no alt text ({pct(r3.v)}%).</li>
+  <li>The median scanned homepage broke {median.value} different rules.</li>
+  <li>All four trades were above 80%: HVAC <strong>{pct(hv.v)}%</strong>, electrical lowest at {pct(el.v)}%.</li>
+  <li>Of seven states with at least 100 scanned sites, California had the highest failure rate (<strong>{pct(states[0].v)}%</strong>) and Ohio the lowest ({pct(states[states.length - 1].v)}%).</li>
+  <li>{pct(vp.v)}% of {int(vp.n)} US contractor homepages blocked or limited zooming on mobile, according to OnwardCraft's December 2026 scan.</li>
+</ul>
+
+<figure class="kc-fig kc-fig--card">
+  <img src={CARD} alt={`${pct(fail.value)}% of US contractor homepages fail an automated accessibility check`} width="1200" height="630" loading="lazy" decoding="async" />
+  <figcaption>Key-stat card. <a href={CARD} download>Download PNG</a></figcaption>
+</figure>
+
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ol>{toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol></nav>
+
+<h2 id="answers">Quick Answers: Common Questions About Contractor Website Accessibility</h2>
+<h3>How many contractor websites have accessibility errors?</h3>
+<p>{pct(fail.value)}% of {int(fail.n)} US plumbing, HVAC, roofing and electrical homepages failed at least one automated WCAG A/AA check in OnwardCraft's December 2026 scan.</p>
+<h3>What is the most common accessibility error on contractor websites?</h3>
+<p>Low colour contrast: {pct(r1.v)}% of {int(r1.n)} US contractor homepages had text that failed the WCAG contrast check in OnwardCraft's December 2026 scan.</p>
+<h3>How many contractor websites are missing image alt text?</h3>
+<p>{pct(r3.v)}% of {int(r3.n)} US contractor homepages had images with no alt text, according to OnwardCraft's December 2026 accessibility scan.</p>
+
+<h2 id="finding-1">1. {pct(fail.value)}% of Contractor Homepages Fail an Automated Accessibility Check</h2>
+<p>The W3C's <a href={WCAG} target="_blank" rel="noopener noreferrer">Web Content Accessibility Guidelines (WCAG) 2.1</a> are the standard most accessibility audits measure against. This scan used its level A and AA success criteria.</p>
+<p>OnwardCraft found that <strong>{pct(fail.value)}%</strong> of {int(fail.n)} US contractor homepages ({int(fail.count)} sites) failed at least one level A or AA rule in an automated scan.</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-fail').html()} /><figcaption>Homepages with and without an automated WCAG failure. <a href={`${ASSET_DIR}/${fig('chart-fail').file}`} download>Download PNG</a></figcaption></figure>
+<p>A homepage that passes every automated rule is not necessarily accessible, because automated tools cannot judge things like whether alt text is meaningful. The {pct(fail.value)}% is therefore a floor, not a full count.</p>
+
+<h2 id="finding-2">2. Low Colour Contrast Appears on {pct(r1.v)}% of Sites</h2>
+<p>We counted which rules failed most often, since each points to a specific fix.</p>
+<p><strong>{pct(r1.v)}%</strong> of {int(r1.n)} homepages had text with too little contrast against its background. {pct(r2.v)}% had links with no readable name (often icon-only links), {pct(r3.v)}% had images with no alt text, and {pct(lang.v)}% did not declare the page language.</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-rules').html()} /><figcaption>Most common failing rules. <a href={`${ASSET_DIR}/${fig('chart-rules').file}`} download>Download PNG</a></figcaption></figure>
+<p>These are among the simplest failures to fix: a darker text colour, a label on an icon link, a sentence of alt text. {pct(vp.v)}% of homepages also blocked or limited pinch-zoom on phones through their viewport setting.</p>
+
+<h2 id="finding-3">3. Every Trade Is Above 80%; HVAC Highest ({pct(hv.v)}%)</h2>
+<p>We compared the four trades to see whether any does markedly better.</p>
+<p><strong>{pct(hv.v)}%</strong> of {int(hv.n)} HVAC homepages failed at least one check, against {pct(trades[1].v)}% for {trades[1].label.toLowerCase()}, {pct(trades[2].v)}% for {trades[2].label.toLowerCase()} and <strong>{pct(el.v)}%</strong> for electrical.</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-trades').html()} /><figcaption>Automated WCAG failures by trade. <a href={`${ASSET_DIR}/${fig('chart-trades').file}`} download>Download PNG</a></figcaption></figure>
+<p>The gap between trades is small next to the overall rate: in every trade, more than four in five homepages fail.</p>
+
+<h2 id="finding-4">4. California Has the Highest Failure Rate of Seven Large States ({pct(states[0].v)}%)</h2>
+<p>A state view helps local reporters compare their own market.</p>
+<p>Of seven states with at least 100 scanned homepages, California had the highest share failing an automated check (<strong>{pct(states[0].v)}%</strong>), and Ohio the lowest ({pct(states[states.length - 1].v)}%).</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-states').html()} /><figcaption>States with at least 100 scanned homepages. <a href={`${ASSET_DIR}/${fig('chart-states').file}`} download>Download PNG</a></figcaption></figure>
+<div class="table-scroll"><table><thead><tr><th>State</th><th>Fail a check</th><th>Scanned sites</th></tr></thead><tbody>{states.map((s) => <tr><td>{s.label}</td><td>{pct(s.v)}%</td><td>{int(s.n)}</td></tr>)}</tbody></table></div>
+<p>State samples are small (111 to 310 sites), so differences of a few points are within normal sampling noise. No state is below 79%.</p>
+
+<h2 id="methods">How We Did This</h2>
+<h3>Sample</h3>
+<p>From the Overture Maps Foundation's Places theme, <a href={`https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/${D.release}/theme=places/type=place/`} target="_blank" rel="noopener noreferrer">release {D.release}</a>, we took US plumbing, HVAC, roofing and electrical listings with a website, removed chain and directory websites, and drew 1,500 per trade at random. The {int(attempted.value)} sites that loaded and were confirmed as contractors in our {D.crawled} crawl (robots.txt respected) were scanned.</p>
+<h3>Scan</h3>
+<p>On {SCANNED} each homepage was opened in headless Chromium at 1366×768 and checked with <a href={AXE} target="_blank" rel="noopener noreferrer">axe-core</a> 4.10.3 using its WCAG 2.0 and 2.1 level A and AA rules. {int(fail.n)} scans completed; {int(attempted.value - scanned.value)} failed (timeouts, certificate errors, error pages, or the page blocked the checker). Every failure axe reported in this scan was rated serious or critical.</p>
+<h3>Limitations</h3>
+<ul>
+  <li>Automated tools catch only part of accessibility problems; manual testing finds more.</li>
+  <li>Only the homepage was scanned, at one desktop size.</li>
+  <li>The scan measures technical rules, not whether a site meets any legal requirement.</li>
+</ul>
+<h3>Use of AI</h3>
+<p>An AI assistant (Claude, by Anthropic) wrote the sampling, crawling and scanning scripts. Every figure on this page is read from the study's results file when the page is built.</p>
+
+<h2 id="use-the-data">Download, Cite and Embed</h2>
+<p>You are free to use these charts and figures with a link to this page.</p>
+<ul>
+  <li><a href={CSV} download>Download the data (CSV)</a>.</li>
+  <li>Charts: the "Download PNG" link under each chart. <a href={CARD} download>Key-stat card (PNG)</a>.</li>
+</ul>
+<h3>Cite this study</h3>
+<pre><code>{citation}</code></pre>
+<h3>Embed the main chart</h3>
+<pre><code>{embed}</code></pre>
+<h3>Sources</h3>
+<ul>
+  <li>W3C, <a href={WCAG} target="_blank" rel="noopener noreferrer">Web Content Accessibility Guidelines 2.1</a>.</li>
+  <li>Deque, <a href={AXE} target="_blank" rel="noopener noreferrer">axe-core</a>.</li>
+  <li>Overture Maps Foundation, <a href="https://docs.overturemaps.org/guides/places" target="_blank" rel="noopener noreferrer">Places guide</a>.</li>
+</ul>
+<p>More data from the desk: <a href="/blog/keyword-stuffed-business-name-statistics/">keyword-stuffed business name statistics</a> and <a href="/blog/home-service-seo-statistics/">home service SEO statistics</a>.</p>
+<p>What is your main takeaway from this data? <a href="/contact/">Tell the desk</a>; we read every message.</p>
+</BlogPostLayout>
+<style is:global>
+  .prose .kc-banner { width: 100%; height: auto; border-radius: var(--radius); margin: 0 0 28px; display: block; }
+  .prose .kc-fig { margin: 30px 0 34px; }
+  .prose .kc-fig > img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: var(--radius); }
+  .prose .kc-fig figcaption { font-family: var(--font-ui); font-size: 14px; line-height: 1.5; color: var(--ink-3); margin-top: 10px; }
+  .prose .kc-fig figcaption a { font-weight: 600; white-space: nowrap; }
+  .prose .kc-keystat { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 8px 0 36px; }
+  .prose .kc-keystat__item { background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+  .prose .kc-keystat__item.is-hl { background: var(--accent-soft); border-color: transparent; }
+  .prose .kc-keystat__num { font-family: var(--font-display); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -0.02em; color: var(--ink-2); }
+  .prose .kc-keystat__item.is-hl .kc-keystat__num { color: var(--accent); }
+  .prose .kc-keystat__label { font-family: var(--font-ui); font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+  .prose pre { white-space: pre-wrap; word-break: break-word; }
+  .prose .kc-chart { overflow-x: auto; }
+  .prose .table-scroll { overflow-x: auto; }
+  .prose .table-scroll table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .prose .table-scroll th, .prose .table-scroll td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: left; }
+  @media (max-width: 640px) { .prose .kc-keystat { grid-template-columns: 1fr; } .prose .kc-keystat__num { font-size: 34px; } }
+</style>

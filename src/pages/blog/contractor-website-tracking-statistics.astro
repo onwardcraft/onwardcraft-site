@@ -1,0 +1,164 @@
+---
+import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
+import { D, R, int, pct, charts, chartCss, none, ga4, gtm, pixel, calls, chat, booking, ua, bookingTrades, vendors, vendorN, PAGE_URL, ASSET_DIR, STUDY_NAME } from '../../data/research/crawl/contractor-website-tracking-statistics-charts.mjs';
+import { SITE_URL } from '../../data/research/oc-study-kit.mjs';
+
+// Release date. The release script rewrites this line; posts.js reads it for the byline.
+const PUBLISHED = '2026-12-24';
+
+const sampled = R('11-C01');
+const hv = bookingTrades[0], rf = bookingTrades[bookingTrades.length - 1];
+const [v1, v2, v3] = vendors;
+const elCalls = R('11-C26');
+
+const title = 'Contractor Website Tracking Statistics (3,466 Sites)';
+const heading = `We Checked ${int(none.n)} Contractor Websites: ${pct(none.value)}% Show No Analytics Tag`;
+if (!title.includes(int(none.n))) throw new Error('title out of sync with results.csv');
+const description = `${pct(none.value)}% of ${int(none.n)} US contractor websites show no analytics or ad tag; ${pct(ga4.value)}% use GA4 and ${pct(booking.value)}% offer online booking.`;
+const ch = Object.fromEntries(charts.map((c) => [c.id, c]));
+const OG = `${SITE_URL}${ASSET_DIR}/${D.slug}-og.png`;
+const BANNER = `${ASSET_DIR}/${D.slug}-banner.png`;
+const CARD = `${ASSET_DIR}/${D.slug}-key-stat.png`;
+const CSV = `/research/${D.slug}.csv`;
+const year = PUBLISHED.slice(0, 4);
+const embed = `<a href="${PAGE_URL}"><img src="${SITE_URL}${ASSET_DIR}/${ch['chart-none'].file}" alt="${ch['chart-none'].alt}" width="1200"></a>\n<p>Source: <a href="${PAGE_URL}">${STUDY_NAME} by OnwardCraft</a></p>`;
+const citation = `OnwardCraft. (${year}). ${title}. OnwardCraft. ${PAGE_URL}`;
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, alternativeHeadline: heading, description, image: OG,
+    author: { '@type': 'Organization', name: 'The OnwardCraft Desk', url: `${SITE_URL}/about/` },
+    publisher: { '@type': 'Organization', name: 'OnwardCraft', logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` } },
+    datePublished: PUBLISHED, dateModified: PUBLISHED, mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
+    about: ['Website analytics', 'Online booking', 'Contractor websites'] },
+  { '@context': 'https://schema.org', '@type': 'Dataset', name: `${STUDY_NAME}: analytics, pixels and booking tools on ${int(none.n)} US contractor websites`,
+    description: `Share of US plumbing, HVAC, roofing and electrical homepages with a Google Analytics 4 tag, Google Tag Manager, Meta pixel, Universal Analytics tag, call-tracking script, chat widget or online booking, by trade, plus named booking-software shares, from a random sample of Overture Maps Places release ${D.release} websites crawled ${D.crawled}. Aggregate figures only; no business is named.`,
+    url: PAGE_URL, creator: { '@type': 'Organization', name: 'OnwardCraft', url: `${SITE_URL}/` }, spatialCoverage: 'United States', temporalCoverage: D.crawled, datePublished: PUBLISHED,
+    variableMeasured: ['Share with no analytics or ad tag', 'GA4 tag rate', 'Online booking rate', 'Booking software share', 'Call tracking rate'],
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE_URL}${CSV}` }] },
+];
+const toc = [
+  ['answers', 'Quick answers'],
+  ['finding-1', `1. ${pct(none.value)}% show no analytics tag`],
+  ['finding-2', `2. GA4 on ${pct(ga4.value)}%; call tracking on ${pct(calls.value)}%`],
+  ['finding-3', `3. ${pct(booking.value)}% offer online booking`],
+  ['finding-4', `4. ${v1.label} leads booking tools`],
+  ['methods', 'How we did this'],
+  ['use-the-data', 'Download, cite and embed'],
+];
+const fig = (id) => ch[id];
+---
+
+<BlogPostLayout title={title} heading={heading} description={description} category="Local SEO" tags={['Website analytics', 'Contractor websites', 'Original research']} schema={schema} ogImage={OG} noYear>
+<style is:inline set:html={chartCss}></style>
+
+<img class="kc-banner" src={BANNER} alt={`Contractor website tracking statistics: ${pct(none.value)}% of ${int(none.n)} websites show no analytics tag`} width="1200" height="675" decoding="async" />
+
+<p class="lead">A contractor cannot tell which marketing brings in calls without some way to measure visits and leads. OnwardCraft drew a random sample of {int(sampled.value)} US plumbing, HVAC, roofing and electrical websites from open business-listing data, read the {int(none.n)} that loaded, and checked each homepage for analytics tags, ad pixels, call tracking, chat and online booking. <strong>{pct(none.value)}%</strong> showed no analytics or ad tag at all. The detail follows; the method box explains what counted.</p>
+
+<div class="callout callout-info">
+<p><strong>How we did this</strong></p>
+<p>Sample: {int(sampled.value)} single-location contractor websites from Overture Maps Places release {D.release}, 1,500 per trade. Crawl: {D.crawled}, homepage plus up to four linked pages, robots.txt respected. We searched the delivered HTML for tag IDs and vendor scripts; tools loaded later by other scripts are not seen, so figures are minimums. <a href="#methods">Full method</a> · <a href={CSV} download>Download the data (CSV)</a></p>
+</div>
+
+<div class="kc-keystat" role="group" aria-label="Featured statistic">
+  <div class="kc-keystat__item is-hl"><span class="kc-keystat__num">{pct(none.value)}%</span><span class="kc-keystat__label">of US contractor websites show no analytics or ad tag ({int(none.count)} of {int(none.n)})</span></div>
+  <div class="kc-keystat__item"><span class="kc-keystat__num">{pct(booking.value)}%</span><span class="kc-keystat__label">offer online booking</span></div>
+</div>
+
+<h2 id="summary">Key findings</h2>
+<ul>
+  <li>In OnwardCraft's December 2026 crawl, <strong>{pct(none.value)}%</strong> of {int(none.n)} US contractor websites showed no GA4, Tag Manager, Meta pixel or Universal Analytics tag.</li>
+  <li><strong>{pct(ga4.value)}%</strong> carried a Google Analytics 4 tag and {pct(gtm.value)}% Google Tag Manager; {pct(ua.value)}% still had only the older Universal Analytics tag.</li>
+  <li><strong>{pct(booking.value)}%</strong> offered online booking, from {pct(hv.v)}% of HVAC sites to {pct(rf.v)}% of roofing sites.</li>
+  <li>Among {int(vendorN)} sites whose booking link named a software vendor, {v1.label} led with <strong>{pct(v1.v)}%</strong>, ahead of {v2.label} ({pct(v2.v)}%) and {v3.label} ({pct(v3.v)}%).</li>
+  <li>Only <strong>{pct(calls.value)}%</strong> of {int(calls.n)} US contractor websites carried a call-tracking script in OnwardCraft's December 2026 crawl.</li>
+</ul>
+
+<figure class="kc-fig kc-fig--card">
+  <img src={CARD} alt={`${pct(none.value)}% of US contractor websites show no analytics or ad tag`} width="1200" height="630" loading="lazy" decoding="async" />
+  <figcaption>Key-stat card. <a href={CARD} download>Download PNG</a></figcaption>
+</figure>
+
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ol>{toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol></nav>
+
+<h2 id="answers">Quick Answers: Common Questions About Contractor Website Tracking</h2>
+<h3>How many contractor websites use Google Analytics?</h3>
+<p>{pct(ga4.value)}% of {int(ga4.n)} US contractor websites carried a Google Analytics 4 tag in their HTML in OnwardCraft's December 2026 crawl.</p>
+<h3>What share of contractor websites offer online booking?</h3>
+<p>{pct(booking.value)}% of {int(booking.n)} US plumbing, HVAC, roofing and electrical websites offered online booking in OnwardCraft's December 2026 crawl.</p>
+<h3>Which booking software do contractor websites use most?</h3>
+<p>{v1.label}: {pct(v1.v)}% of {int(vendorN)} US contractor websites with a named booking tool used it in OnwardCraft's December 2026 crawl, ahead of {v2.label} ({pct(v2.v)}%).</p>
+
+<h2 id="finding-1">1. {pct(none.value)}% of Contractor Websites Show No Analytics or Ad Tag</h2>
+<p>Analytics and ad tags are how a business sees which visits and campaigns turn into calls and form fills. We checked for the four most common: a GA4 tag, Google Tag Manager, the Meta pixel and the older Universal Analytics tag.</p>
+<p>OnwardCraft found that <strong>{pct(none.value)}%</strong> of {int(none.n)} US contractor homepages ({int(none.count)} sites) showed none of the four in their HTML.</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-none').html()} /><figcaption>Contractor homepages with and without an analytics or ad tag. <a href={`${ASSET_DIR}/${fig('chart-none').file}`} download>Download PNG</a></figcaption></figure>
+<p>Some website builders load analytics through their own scripts, which this crawl cannot see, so the true share without measurement is lower than {pct(none.value)}%. Even so, about half of sites show no sign of the standard tags.</p>
+
+<h2 id="finding-2">2. GA4 Appears on {pct(ga4.value)}% of Sites; Call Tracking on {pct(calls.value)}%</h2>
+<p>We counted each tool separately to see which are common and which are rare.</p>
+<p><strong>{pct(ga4.value)}%</strong> of {int(ga4.n)} contractor homepages had a GA4 tag, {pct(gtm.value)}% Google Tag Manager, {pct(chat.value)}% a chat widget and {pct(pixel.value)}% a Meta pixel. Call-tracking scripts appeared on just <strong>{pct(calls.value)}%</strong>, and {pct(ua.value)}% had only a Universal Analytics tag.</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-tools').html()} /><figcaption>Marketing tools on coded contractor homepages. <a href={`${ASSET_DIR}/${fig('chart-tools').file}`} download>Download PNG</a></figcaption></figure>
+<p>Call tracking is the rarest tool in the sample. Among electrical websites it appeared on {pct(elCalls.value)}%.</p>
+
+<h2 id="finding-3">3. {pct(booking.value)}% Offer Online Booking; HVAC Most ({pct(hv.v)}%)</h2>
+<p>Online booking lets a customer pick a time without calling.</p>
+<p><strong>{pct(booking.value)}%</strong> of {int(booking.n)} contractor websites offered a "book online" button, scheduling link or booking-tool embed. By trade, {pct(hv.v)}% of HVAC sites did, against {pct(bookingTrades[1].v)}% of {bookingTrades[1].label.toLowerCase()}, {pct(bookingTrades[2].v)}% of {bookingTrades[2].label.toLowerCase()} and <strong>{pct(rf.v)}%</strong> of roofing sites.</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-booking').html()} /><figcaption>Online booking by trade. <a href={`${ASSET_DIR}/${fig('chart-booking').file}`} download>Download PNG</a></figcaption></figure>
+<p>The crawl shows which trades offer booking, not why; HVAC and plumbing sites were both above the average and roofing below it.</p>
+
+<h2 id="finding-4">4. {v1.label} Is the Most Common Booking Tool ({pct(v1.v)}%)</h2>
+<p>Where a booking link pointed to a named software vendor, we recorded which one.</p>
+<p>Of {int(vendorN)} contractor websites with a named booking tool, <strong>{pct(v1.v)}%</strong> used {v1.label}, {pct(v2.v)}% {v2.label}, {pct(v3.v)}% {v3.label} and {pct(vendors[3].v)}% {vendors[3].label}.</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-vendors').html()} /><figcaption>Booking software named on contractor websites. <a href={`${ASSET_DIR}/${fig('chart-vendors').file}`} download>Download PNG</a></figcaption></figure>
+<p>The top three are field-service software products; Calendly, a general scheduler, was fourth. Our <a href="/blog/local-seo-tips-contractors/">local SEO guide for contractors</a> covers how booking pages fit into a site.</p>
+
+<h2 id="methods">How We Did This</h2>
+<h3>Sample and crawl</h3>
+<p>From the Overture Maps Foundation's Places theme, <a href={`https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/${D.release}/theme=places/type=place/`} target="_blank" rel="noopener noreferrer">release {D.release}</a>, we took US plumbing, HVAC, roofing and electrical listings with a website, removed chain and directory websites, and drew 1,500 per trade at random. On {D.crawled} we fetched each homepage and up to four linked pages, honouring robots.txt. {int(none.n)} sites were read and coded; {int(R('11-C03').value)} did not load.</p>
+<h3>Rules</h3>
+<p>GA4: a gtag.js script with a G- ID or a quoted G- measurement ID. Tag Manager: gtm.js or a GTM- ID. Universal Analytics only: a UA- ID with no GA4 or Tag Manager. Meta pixel: the fbq function. Booking: a link or embed from a booking vendor, or button text such as "book online", "book now" or "schedule online". Vendor share uses only sites whose link named a vendor; getjobber and jobber.com links are combined as Jobber.</p>
+<h3>Limitations</h3>
+<ul>
+  <li>Tools loaded by other scripts (inside Tag Manager or by a website builder) are not seen, so every share is a minimum.</li>
+  <li>"Book now" button text counts as online booking even if it opens a contact form.</li>
+  <li>Call-tracking scripts can be loaded through Tag Manager, so that share is likely the most understated.</li>
+</ul>
+<h3>Use of AI</h3>
+<p>An AI assistant (Claude, by Anthropic) wrote the sampling, crawling and coding scripts. Every figure on this page is read from the study's results file when the page is built.</p>
+
+<h2 id="use-the-data">Download, Cite and Embed</h2>
+<p>You are free to use these charts and figures with a link to this page.</p>
+<ul>
+  <li><a href={CSV} download>Download the data (CSV)</a>.</li>
+  <li>Charts: the "Download PNG" link under each chart. <a href={CARD} download>Key-stat card (PNG)</a>.</li>
+</ul>
+<h3>Cite this study</h3>
+<pre><code>{citation}</code></pre>
+<h3>Embed the main chart</h3>
+<pre><code>{embed}</code></pre>
+<h3>Sources</h3>
+<ul>
+  <li>Overture Maps Foundation, <a href="https://docs.overturemaps.org/guides/places" target="_blank" rel="noopener noreferrer">Places guide</a>.</li>
+</ul>
+<p>More data from the desk: <a href="/blog/keyword-stuffed-business-name-statistics/">keyword-stuffed business name statistics</a> and <a href="/blog/home-service-seo-statistics/">home service SEO statistics</a>.</p>
+<p>What is your main takeaway from this data? <a href="/contact/">Tell the desk</a>; we read every message.</p>
+</BlogPostLayout>
+<style is:global>
+  .prose .kc-banner { width: 100%; height: auto; border-radius: var(--radius); margin: 0 0 28px; display: block; }
+  .prose .kc-fig { margin: 30px 0 34px; }
+  .prose .kc-fig > img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: var(--radius); }
+  .prose .kc-fig figcaption { font-family: var(--font-ui); font-size: 14px; line-height: 1.5; color: var(--ink-3); margin-top: 10px; }
+  .prose .kc-fig figcaption a { font-weight: 600; white-space: nowrap; }
+  .prose .kc-keystat { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 8px 0 36px; }
+  .prose .kc-keystat__item { background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+  .prose .kc-keystat__item.is-hl { background: var(--accent-soft); border-color: transparent; }
+  .prose .kc-keystat__num { font-family: var(--font-display); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -0.02em; color: var(--ink-2); }
+  .prose .kc-keystat__item.is-hl .kc-keystat__num { color: var(--accent); }
+  .prose .kc-keystat__label { font-family: var(--font-ui); font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+  .prose pre { white-space: pre-wrap; word-break: break-word; }
+  .prose .kc-chart { overflow-x: auto; }
+  .prose .table-scroll { overflow-x: auto; }
+  .prose .table-scroll table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .prose .table-scroll th, .prose .table-scroll td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: left; }
+  @media (max-width: 640px) { .prose .kc-keystat { grid-template-columns: 1fr; } .prose .kc-keystat__num { font-size: 34px; } }
+</style>

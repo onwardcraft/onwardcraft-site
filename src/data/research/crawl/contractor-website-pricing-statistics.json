@@ -1,0 +1,430 @@
+{
+ "slug": "contractor-website-pricing-statistics",
+ "release": "2026-11-18.0",
+ "crawled": "2026-12-23",
+ "rows": {
+  "01-C01": {
+   "id": "01-C01",
+   "metric": "sample_national_sampled",
+   "value": 5969,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 5969
+  },
+  "01-C02": {
+   "id": "01-C02",
+   "metric": "sample_coded",
+   "value": 3466,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 3466
+  },
+  "01-C03": {
+   "id": "01-C03",
+   "metric": "sample_unreachable",
+   "value": 1799,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 1799
+  },
+  "01-C04": {
+   "id": "01-C04",
+   "metric": "sample_robots_disallow",
+   "value": 89,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 89
+  },
+  "01-C05": {
+   "id": "01-C05",
+   "metric": "sample_parked_or_empty",
+   "value": 448,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 448
+  },
+  "01-C06": {
+   "id": "01-C06",
+   "metric": "sample_non_contractor",
+   "value": 167,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 167
+  },
+  "01-C07": {
+   "id": "01-C07",
+   "metric": "price_cat_price_shown",
+   "value": 12.58,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 436
+  },
+  "01-C08": {
+   "id": "01-C08",
+   "metric": "price_cat_price_shown",
+   "value": 13.26,
+   "n": 860,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 114
+  },
+  "01-C09": {
+   "id": "01-C09",
+   "metric": "price_cat_price_shown",
+   "value": 18.69,
+   "n": 899,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 168
+  },
+  "01-C10": {
+   "id": "01-C10",
+   "metric": "price_cat_price_shown",
+   "value": 12.11,
+   "n": 859,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 104
+  },
+  "01-C11": {
+   "id": "01-C11",
+   "metric": "price_cat_price_shown",
+   "value": 5.9,
+   "n": 848,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 50
+  },
+  "01-C12": {
+   "id": "01-C12",
+   "metric": "price_cat_coupon_only",
+   "value": 11.22,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 389
+  },
+  "01-C13": {
+   "id": "01-C13",
+   "metric": "price_cat_coupon_only",
+   "value": 13.26,
+   "n": 860,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 114
+  },
+  "01-C14": {
+   "id": "01-C14",
+   "metric": "price_cat_coupon_only",
+   "value": 18.13,
+   "n": 899,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 163
+  },
+  "01-C15": {
+   "id": "01-C15",
+   "metric": "price_cat_coupon_only",
+   "value": 6.98,
+   "n": 859,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 60
+  },
+  "01-C16": {
+   "id": "01-C16",
+   "metric": "price_cat_coupon_only",
+   "value": 6.13,
+   "n": 848,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 52
+  },
+  "01-C17": {
+   "id": "01-C17",
+   "metric": "price_cat_financing_only",
+   "value": 13.24,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 459
+  },
+  "01-C18": {
+   "id": "01-C18",
+   "metric": "price_cat_financing_only",
+   "value": 5.7,
+   "n": 860,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 49
+  },
+  "01-C19": {
+   "id": "01-C19",
+   "metric": "price_cat_financing_only",
+   "value": 21.58,
+   "n": 899,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 194
+  },
+  "01-C20": {
+   "id": "01-C20",
+   "metric": "price_cat_financing_only",
+   "value": 19.44,
+   "n": 859,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 167
+  },
+  "01-C21": {
+   "id": "01-C21",
+   "metric": "price_cat_financing_only",
+   "value": 5.78,
+   "n": 848,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 49
+  },
+  "01-C22": {
+   "id": "01-C22",
+   "metric": "price_cat_none",
+   "value": 62.95,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 2182
+  },
+  "01-C23": {
+   "id": "01-C23",
+   "metric": "price_cat_none",
+   "value": 67.79,
+   "n": 860,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 583
+  },
+  "01-C24": {
+   "id": "01-C24",
+   "metric": "price_cat_none",
+   "value": 41.6,
+   "n": 899,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 374
+  },
+  "01-C25": {
+   "id": "01-C25",
+   "metric": "price_cat_none",
+   "value": 61.47,
+   "n": 859,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 528
+  },
+  "01-C26": {
+   "id": "01-C26",
+   "metric": "price_cat_none",
+   "value": 82.19,
+   "n": 848,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 697
+  },
+  "01-C27": {
+   "id": "01-C27",
+   "metric": "upfront_claim_no_price",
+   "value": 14.37,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 498
+  },
+  "01-C28": {
+   "id": "01-C28",
+   "metric": "upfront_claim_no_price",
+   "value": 19.53,
+   "n": 860,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 168
+  },
+  "01-C29": {
+   "id": "01-C29",
+   "metric": "upfront_claim_no_price",
+   "value": 16.24,
+   "n": 899,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 146
+  },
+  "01-C30": {
+   "id": "01-C30",
+   "metric": "upfront_claim_no_price",
+   "value": 10.24,
+   "n": 859,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 88
+  },
+  "01-C31": {
+   "id": "01-C31",
+   "metric": "upfront_claim_no_price",
+   "value": 11.32,
+   "n": 848,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 96
+  },
+  "01-C32": {
+   "id": "01-C32",
+   "metric": "free_estimate_offer",
+   "value": 49.34,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 1710
+  },
+  "01-C33": {
+   "id": "01-C33",
+   "metric": "free_estimate_offer",
+   "value": 41.51,
+   "n": 860,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 357
+  },
+  "01-C34": {
+   "id": "01-C34",
+   "metric": "free_estimate_offer",
+   "value": 47.16,
+   "n": 899,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 424
+  },
+  "01-C35": {
+   "id": "01-C35",
+   "metric": "free_estimate_offer",
+   "value": 73.34,
+   "n": 859,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 630
+  },
+  "01-C36": {
+   "id": "01-C36",
+   "metric": "free_estimate_offer",
+   "value": 35.26,
+   "n": 848,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 299
+  },
+  "01-C37": {
+   "id": "01-C37",
+   "metric": "financing_mention_any",
+   "value": 26.37,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 914
+  },
+  "01-C38": {
+   "id": "01-C38",
+   "metric": "financing_mention_any",
+   "value": 16.05,
+   "n": 860,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 138
+  },
+  "01-C39": {
+   "id": "01-C39",
+   "metric": "financing_mention_any",
+   "value": 48.05,
+   "n": 899,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 432
+  },
+  "01-C40": {
+   "id": "01-C40",
+   "metric": "financing_mention_any",
+   "value": 31.2,
+   "n": 859,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 268
+  },
+  "01-C41": {
+   "id": "01-C41",
+   "metric": "financing_mention_any",
+   "value": 8.96,
+   "n": 848,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 76
+  },
+  "01-C42": {
+   "id": "01-C42",
+   "metric": "coupon_mention_any",
+   "value": 16.99,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 589
+  },
+  "01-C43": {
+   "id": "01-C43",
+   "metric": "coupon_mention_any",
+   "value": 20.81,
+   "n": 860,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 179
+  },
+  "01-C44": {
+   "id": "01-C44",
+   "metric": "coupon_mention_any",
+   "value": 29.92,
+   "n": 899,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 269
+  },
+  "01-C45": {
+   "id": "01-C45",
+   "metric": "coupon_mention_any",
+   "value": 8.61,
+   "n": 859,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 74
+  },
+  "01-C46": {
+   "id": "01-C46",
+   "metric": "coupon_mention_any",
+   "value": 7.9,
+   "n": 848,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 67
+  },
+  "01-V01": {
+   "id": "01-V01",
+   "metric": "price_shown_precision_handcheck",
+   "value": 82.5,
+   "n": 40,
+   "unit": "percent",
+   "segment": "all",
+   "count": 33
+  }
+ }
+}

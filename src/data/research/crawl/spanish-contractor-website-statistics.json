@@ -1,0 +1,403 @@
+{
+ "slug": "spanish-contractor-website-statistics",
+ "release": "2026-11-18.0",
+ "crawled": "2026-12-23",
+ "rows": {
+  "03-C01": {
+   "id": "03-C01",
+   "metric": "sample_national_sampled",
+   "value": 5969,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 5969
+  },
+  "03-C02": {
+   "id": "03-C02",
+   "metric": "sample_coded",
+   "value": 3466,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 3466
+  },
+  "03-C03": {
+   "id": "03-C03",
+   "metric": "sample_unreachable",
+   "value": 1799,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 1799
+  },
+  "03-C04": {
+   "id": "03-C04",
+   "metric": "sample_robots_disallow",
+   "value": 89,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 89
+  },
+  "03-C05": {
+   "id": "03-C05",
+   "metric": "sample_parked_or_empty",
+   "value": 448,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 448
+  },
+  "03-C06": {
+   "id": "03-C06",
+   "metric": "sample_non_contractor",
+   "value": 167,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 167
+  },
+  "03-C07": {
+   "id": "03-C07",
+   "metric": "spanish_any",
+   "value": 2.54,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 88
+  },
+  "03-C08": {
+   "id": "03-C08",
+   "metric": "spanish_any",
+   "value": 2.44,
+   "n": 860,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 21
+  },
+  "03-C09": {
+   "id": "03-C09",
+   "metric": "spanish_any",
+   "value": 2,
+   "n": 899,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 18
+  },
+  "03-C10": {
+   "id": "03-C10",
+   "metric": "spanish_any",
+   "value": 3.96,
+   "n": 859,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 34
+  },
+  "03-C11": {
+   "id": "03-C11",
+   "metric": "spanish_any",
+   "value": 1.77,
+   "n": 848,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 15
+  },
+  "03-C12": {
+   "id": "03-C12",
+   "metric": "spanish_link",
+   "value": 2.08,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 72
+  },
+  "03-C13": {
+   "id": "03-C13",
+   "metric": "spanish_text",
+   "value": 0.09,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 3
+  },
+  "03-C14": {
+   "id": "03-C14",
+   "metric": "spanish_html_lang",
+   "value": 0.92,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 32
+  },
+  "03-C15": {
+   "id": "03-C15",
+   "metric": "spanish_any_by_state",
+   "value": 4.76,
+   "n": 336,
+   "unit": "percent",
+   "segment": "US-CA",
+   "count": 16
+  },
+  "03-C16": {
+   "id": "03-C16",
+   "metric": "spanish_any_by_state",
+   "value": 2.3,
+   "n": 304,
+   "unit": "percent",
+   "segment": "US-FL",
+   "count": 7
+  },
+  "03-C17": {
+   "id": "03-C17",
+   "metric": "spanish_any_by_state",
+   "value": 2.7,
+   "n": 111,
+   "unit": "percent",
+   "segment": "US-GA",
+   "count": 3
+  },
+  "03-C18": {
+   "id": "03-C18",
+   "metric": "spanish_any_by_state",
+   "value": 1.72,
+   "n": 116,
+   "unit": "percent",
+   "segment": "US-IL",
+   "count": 2
+  },
+  "03-C19": {
+   "id": "03-C19",
+   "metric": "spanish_any_by_state",
+   "value": 1.96,
+   "n": 102,
+   "unit": "percent",
+   "segment": "US-MA",
+   "count": 2
+  },
+  "03-C20": {
+   "id": "03-C20",
+   "metric": "spanish_any_by_state",
+   "value": 0.98,
+   "n": 102,
+   "unit": "percent",
+   "segment": "US-NJ",
+   "count": 1
+  },
+  "03-C21": {
+   "id": "03-C21",
+   "metric": "spanish_any_by_state",
+   "value": 0,
+   "n": 141,
+   "unit": "percent",
+   "segment": "US-NY",
+   "count": 0
+  },
+  "03-C22": {
+   "id": "03-C22",
+   "metric": "spanish_any_by_state",
+   "value": 0,
+   "n": 125,
+   "unit": "percent",
+   "segment": "US-OH",
+   "count": 0
+  },
+  "03-C23": {
+   "id": "03-C23",
+   "metric": "spanish_any_by_state",
+   "value": 0.82,
+   "n": 122,
+   "unit": "percent",
+   "segment": "US-PA",
+   "count": 1
+  },
+  "03-C24": {
+   "id": "03-C24",
+   "metric": "spanish_any_by_state",
+   "value": 4.75,
+   "n": 337,
+   "unit": "percent",
+   "segment": "US-TX",
+   "count": 16
+  },
+  "03-C25": {
+   "id": "03-C25",
+   "metric": "spanish_any_group",
+   "value": 4.23,
+   "n": 1065,
+   "unit": "percent",
+   "segment": "TX_CA_FL_AZ_NM",
+   "count": 45
+  },
+  "03-C26": {
+   "id": "03-C26",
+   "metric": "spanish_any_group",
+   "value": 1.79,
+   "n": 2397,
+   "unit": "percent",
+   "segment": "other_states",
+   "count": 43
+  },
+  "03-V01": {
+   "id": "03-V01",
+   "metric": "spanish_offer_verified",
+   "value": 2.19,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 76
+  },
+  "03-A01": {
+   "id": "03-A01",
+   "metric": "us_spanish_at_home_share",
+   "value": 13.6,
+   "n": 316142548,
+   "unit": "percent",
+   "segment": "United States",
+   "count": 42869908
+  },
+  "03-V02": {
+   "id": "03-V02",
+   "metric": "spanish_offer_verified",
+   "value": 1.86,
+   "n": 860,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 16
+  },
+  "03-V03": {
+   "id": "03-V03",
+   "metric": "spanish_offer_verified",
+   "value": 2,
+   "n": 899,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 18
+  },
+  "03-V04": {
+   "id": "03-V04",
+   "metric": "spanish_offer_verified",
+   "value": 3.38,
+   "n": 859,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 29
+  },
+  "03-V05": {
+   "id": "03-V05",
+   "metric": "spanish_offer_verified",
+   "value": 1.53,
+   "n": 848,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 13
+  },
+  "03-V06": {
+   "id": "03-V06",
+   "metric": "spanish_offer_verified_by_state",
+   "value": 4.17,
+   "n": 336,
+   "unit": "percent",
+   "segment": "US-CA",
+   "count": 14
+  },
+  "03-V07": {
+   "id": "03-V07",
+   "metric": "spanish_offer_verified_by_state",
+   "value": 2.3,
+   "n": 304,
+   "unit": "percent",
+   "segment": "US-FL",
+   "count": 7
+  },
+  "03-V08": {
+   "id": "03-V08",
+   "metric": "spanish_offer_verified_by_state",
+   "value": 1.8,
+   "n": 111,
+   "unit": "percent",
+   "segment": "US-GA",
+   "count": 2
+  },
+  "03-V09": {
+   "id": "03-V09",
+   "metric": "spanish_offer_verified_by_state",
+   "value": 0.86,
+   "n": 116,
+   "unit": "percent",
+   "segment": "US-IL",
+   "count": 1
+  },
+  "03-V10": {
+   "id": "03-V10",
+   "metric": "spanish_offer_verified_by_state",
+   "value": 1.96,
+   "n": 102,
+   "unit": "percent",
+   "segment": "US-MA",
+   "count": 2
+  },
+  "03-V11": {
+   "id": "03-V11",
+   "metric": "spanish_offer_verified_by_state",
+   "value": 0.98,
+   "n": 102,
+   "unit": "percent",
+   "segment": "US-NJ",
+   "count": 1
+  },
+  "03-V12": {
+   "id": "03-V12",
+   "metric": "spanish_offer_verified_by_state",
+   "value": 0,
+   "n": 141,
+   "unit": "percent",
+   "segment": "US-NY",
+   "count": 0
+  },
+  "03-V13": {
+   "id": "03-V13",
+   "metric": "spanish_offer_verified_by_state",
+   "value": 0,
+   "n": 125,
+   "unit": "percent",
+   "segment": "US-OH",
+   "count": 0
+  },
+  "03-V14": {
+   "id": "03-V14",
+   "metric": "spanish_offer_verified_by_state",
+   "value": 0.82,
+   "n": 122,
+   "unit": "percent",
+   "segment": "US-PA",
+   "count": 1
+  },
+  "03-V15": {
+   "id": "03-V15",
+   "metric": "spanish_offer_verified_by_state",
+   "value": 4.15,
+   "n": 337,
+   "unit": "percent",
+   "segment": "US-TX",
+   "count": 14
+  },
+  "03-V16": {
+   "id": "03-V16",
+   "metric": "spanish_offer_verified_group",
+   "value": 3.66,
+   "n": 1065,
+   "unit": "percent",
+   "segment": "TX_CA_FL_AZ_NM",
+   "count": 39
+  },
+  "03-V17": {
+   "id": "03-V17",
+   "metric": "spanish_offer_verified_group",
+   "value": 1.54,
+   "n": 2397,
+   "unit": "percent",
+   "segment": "other_states",
+   "count": 37
+  }
+ }
+}

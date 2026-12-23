@@ -1,0 +1,493 @@
+{
+ "slug": "contractor-website-tracking-statistics",
+ "release": "2026-11-18.0",
+ "crawled": "2026-12-23",
+ "rows": {
+  "11-C01": {
+   "id": "11-C01",
+   "metric": "sample_national_sampled",
+   "value": 5969,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 5969
+  },
+  "11-C02": {
+   "id": "11-C02",
+   "metric": "sample_coded",
+   "value": 3466,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 3466
+  },
+  "11-C03": {
+   "id": "11-C03",
+   "metric": "sample_unreachable",
+   "value": 1799,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 1799
+  },
+  "11-C04": {
+   "id": "11-C04",
+   "metric": "sample_robots_disallow",
+   "value": 89,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 89
+  },
+  "11-C05": {
+   "id": "11-C05",
+   "metric": "sample_parked_or_empty",
+   "value": 448,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 448
+  },
+  "11-C06": {
+   "id": "11-C06",
+   "metric": "sample_non_contractor",
+   "value": 167,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 167
+  },
+  "11-C07": {
+   "id": "11-C07",
+   "metric": "ga4",
+   "value": 28.13,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 975
+  },
+  "11-C08": {
+   "id": "11-C08",
+   "metric": "ga4",
+   "value": 27.44,
+   "n": 860,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 236
+  },
+  "11-C09": {
+   "id": "11-C09",
+   "metric": "ga4",
+   "value": 31.81,
+   "n": 899,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 286
+  },
+  "11-C10": {
+   "id": "11-C10",
+   "metric": "ga4",
+   "value": 30.03,
+   "n": 859,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 258
+  },
+  "11-C11": {
+   "id": "11-C11",
+   "metric": "ga4",
+   "value": 23,
+   "n": 848,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 195
+  },
+  "11-C12": {
+   "id": "11-C12",
+   "metric": "gtm",
+   "value": 23.66,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 820
+  },
+  "11-C13": {
+   "id": "11-C13",
+   "metric": "gtm",
+   "value": 21.51,
+   "n": 860,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 185
+  },
+  "11-C14": {
+   "id": "11-C14",
+   "metric": "gtm",
+   "value": 30.81,
+   "n": 899,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 277
+  },
+  "11-C15": {
+   "id": "11-C15",
+   "metric": "gtm",
+   "value": 25.84,
+   "n": 859,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 222
+  },
+  "11-C16": {
+   "id": "11-C16",
+   "metric": "gtm",
+   "value": 16.04,
+   "n": 848,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 136
+  },
+  "11-C17": {
+   "id": "11-C17",
+   "metric": "meta_pixel",
+   "value": 7.18,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 249
+  },
+  "11-C18": {
+   "id": "11-C18",
+   "metric": "meta_pixel",
+   "value": 6.05,
+   "n": 860,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 52
+  },
+  "11-C19": {
+   "id": "11-C19",
+   "metric": "meta_pixel",
+   "value": 8.23,
+   "n": 899,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 74
+  },
+  "11-C20": {
+   "id": "11-C20",
+   "metric": "meta_pixel",
+   "value": 9.31,
+   "n": 859,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 80
+  },
+  "11-C21": {
+   "id": "11-C21",
+   "metric": "meta_pixel",
+   "value": 5.07,
+   "n": 848,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 43
+  },
+  "11-C22": {
+   "id": "11-C22",
+   "metric": "call_tracking",
+   "value": 3.38,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 117
+  },
+  "11-C23": {
+   "id": "11-C23",
+   "metric": "call_tracking",
+   "value": 3.84,
+   "n": 860,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 33
+  },
+  "11-C24": {
+   "id": "11-C24",
+   "metric": "call_tracking",
+   "value": 5.34,
+   "n": 899,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 48
+  },
+  "11-C25": {
+   "id": "11-C25",
+   "metric": "call_tracking",
+   "value": 3.14,
+   "n": 859,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 27
+  },
+  "11-C26": {
+   "id": "11-C26",
+   "metric": "call_tracking",
+   "value": 1.06,
+   "n": 848,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 9
+  },
+  "11-C27": {
+   "id": "11-C27",
+   "metric": "chat_widget",
+   "value": 7.53,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 261
+  },
+  "11-C28": {
+   "id": "11-C28",
+   "metric": "chat_widget",
+   "value": 4.07,
+   "n": 860,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 35
+  },
+  "11-C29": {
+   "id": "11-C29",
+   "metric": "chat_widget",
+   "value": 12.12,
+   "n": 899,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 109
+  },
+  "11-C30": {
+   "id": "11-C30",
+   "metric": "chat_widget",
+   "value": 8.03,
+   "n": 859,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 69
+  },
+  "11-C31": {
+   "id": "11-C31",
+   "metric": "chat_widget",
+   "value": 5.66,
+   "n": 848,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 48
+  },
+  "11-C32": {
+   "id": "11-C32",
+   "metric": "online_booking",
+   "value": 17.2,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 596
+  },
+  "11-C33": {
+   "id": "11-C33",
+   "metric": "online_booking",
+   "value": 19.53,
+   "n": 860,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 168
+  },
+  "11-C34": {
+   "id": "11-C34",
+   "metric": "online_booking",
+   "value": 22.47,
+   "n": 899,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 202
+  },
+  "11-C35": {
+   "id": "11-C35",
+   "metric": "online_booking",
+   "value": 12.11,
+   "n": 859,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 104
+  },
+  "11-C36": {
+   "id": "11-C36",
+   "metric": "online_booking",
+   "value": 14.39,
+   "n": 848,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 122
+  },
+  "11-C37": {
+   "id": "11-C37",
+   "metric": "ua_only",
+   "value": 6.26,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 217
+  },
+  "11-C38": {
+   "id": "11-C38",
+   "metric": "ua_only",
+   "value": 6.51,
+   "n": 860,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 56
+  },
+  "11-C39": {
+   "id": "11-C39",
+   "metric": "ua_only",
+   "value": 4.89,
+   "n": 899,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 44
+  },
+  "11-C40": {
+   "id": "11-C40",
+   "metric": "ua_only",
+   "value": 4.77,
+   "n": 859,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 41
+  },
+  "11-C41": {
+   "id": "11-C41",
+   "metric": "ua_only",
+   "value": 8.96,
+   "n": 848,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 76
+  },
+  "11-C42": {
+   "id": "11-C42",
+   "metric": "no_analytics_or_pixel_detected",
+   "value": 49.6,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 1719
+  },
+  "11-C43": {
+   "id": "11-C43",
+   "metric": "booking_vendor_share",
+   "value": 40.3,
+   "n": 263,
+   "unit": "percent",
+   "segment": "housecallpro",
+   "count": 106
+  },
+  "11-C44": {
+   "id": "11-C44",
+   "metric": "booking_vendor_share",
+   "value": 25.1,
+   "n": 263,
+   "unit": "percent",
+   "segment": "servicetitan",
+   "count": 66
+  },
+  "11-C45": {
+   "id": "11-C45",
+   "metric": "booking_vendor_share",
+   "value": 11.79,
+   "n": 263,
+   "unit": "percent",
+   "segment": "getjobber",
+   "count": 31
+  },
+  "11-C46": {
+   "id": "11-C46",
+   "metric": "booking_vendor_share",
+   "value": 8.75,
+   "n": 263,
+   "unit": "percent",
+   "segment": "calendly",
+   "count": 23
+  },
+  "11-C47": {
+   "id": "11-C47",
+   "metric": "booking_vendor_share",
+   "value": 4.56,
+   "n": 263,
+   "unit": "percent",
+   "segment": "scheduleengine",
+   "count": 12
+  },
+  "11-C48": {
+   "id": "11-C48",
+   "metric": "booking_vendor_share",
+   "value": 3.42,
+   "n": 263,
+   "unit": "percent",
+   "segment": "jobber.com",
+   "count": 9
+  },
+  "11-C49": {
+   "id": "11-C49",
+   "metric": "booking_vendor_share",
+   "value": 2.66,
+   "n": 263,
+   "unit": "percent",
+   "segment": "acuityscheduling",
+   "count": 7
+  },
+  "11-C50": {
+   "id": "11-C50",
+   "metric": "booking_vendor_share",
+   "value": 1.14,
+   "n": 263,
+   "unit": "percent",
+   "segment": "fieldedge",
+   "count": 3
+  },
+  "11-C51": {
+   "id": "11-C51",
+   "metric": "booking_vendor_share",
+   "value": 0.76,
+   "n": 263,
+   "unit": "percent",
+   "segment": "setmore",
+   "count": 2
+  },
+  "11-C52": {
+   "id": "11-C52",
+   "metric": "booking_vendor_share",
+   "value": 0.76,
+   "n": 263,
+   "unit": "percent",
+   "segment": "squareup.com/appointments",
+   "count": 2
+  },
+  "11-C53": {
+   "id": "11-C53",
+   "metric": "booking_vendor_share",
+   "value": 0.38,
+   "n": 263,
+   "unit": "percent",
+   "segment": "servicefusion",
+   "count": 1
+  },
+  "11-C54": {
+   "id": "11-C54",
+   "metric": "booking_vendor_share",
+   "value": 0.38,
+   "n": 263,
+   "unit": "percent",
+   "segment": "workiz",
+   "count": 1
+  }
+ }
+}

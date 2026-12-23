@@ -1,0 +1,158 @@
+---
+import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
+import { D, R, int, pct, charts, chartCss, has, cur, y25, old, y22, y19, oldTrades, y19Trades, PAGE_URL, ASSET_DIR, STUDY_NAME } from '../../data/research/crawl/contractor-website-copyright-year-statistics-charts.mjs';
+import { SITE_URL } from '../../data/research/oc-study-kit.mjs';
+
+// Release date. The release script rewrites this line; posts.js reads it for the byline.
+const PUBLISHED = '2026-12-24';
+
+const sampled = R('08-C01');
+const el = oldTrades[0], hvLow = oldTrades[oldTrades.length - 1];
+const el19 = y19Trades[0], rf19 = y19Trades[y19Trades.length - 1];
+
+const title = 'Contractor Website Copyright Year Statistics (2,408 Sites)';
+const heading = `We Checked ${int(R('08-C02').value)} Contractor Websites: ${pct(old.value)}% Show a 2024 or Older Copyright Year`;
+if (!title.includes(int(old.n))) throw new Error('title out of sync with results.csv');
+const description = `${pct(old.value)}% of ${int(old.n)} US contractor websites with a footer copyright show 2024 or earlier; ${pct(y19.value)}% show 2019 or earlier. Trade data.`;
+const ch = Object.fromEntries(charts.map((c) => [c.id, c]));
+const OG = `${SITE_URL}${ASSET_DIR}/${D.slug}-og.png`;
+const BANNER = `${ASSET_DIR}/${D.slug}-banner.png`;
+const CARD = `${ASSET_DIR}/${D.slug}-key-stat.png`;
+const CSV = `/research/${D.slug}.csv`;
+const year = PUBLISHED.slice(0, 4);
+const embed = `<a href="${PAGE_URL}"><img src="${SITE_URL}${ASSET_DIR}/${ch['chart-buckets'].file}" alt="${ch['chart-buckets'].alt}" width="1200"></a>\n<p>Source: <a href="${PAGE_URL}">${STUDY_NAME} by OnwardCraft</a></p>`;
+const citation = `OnwardCraft. (${year}). ${title}. OnwardCraft. ${PAGE_URL}`;
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, alternativeHeadline: heading, description, image: OG,
+    author: { '@type': 'Organization', name: 'The OnwardCraft Desk', url: `${SITE_URL}/about/` },
+    publisher: { '@type': 'Organization', name: 'OnwardCraft', logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` } },
+    datePublished: PUBLISHED, dateModified: PUBLISHED, mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
+    about: ['Website maintenance', 'Contractor websites', 'Copyright notice'] },
+  { '@context': 'https://schema.org', '@type': 'Dataset', name: `${STUDY_NAME}: footer copyright years on ${int(old.n)} US contractor websites`,
+    description: `Distribution of the latest footer copyright year on US plumbing, HVAC, roofing and electrical websites, with shares showing 2026, 2025, 2024 or earlier, 2022 or earlier and 2019 or earlier, by trade, from a random sample of Overture Maps Places release ${D.release} websites crawled ${D.crawled}. Aggregate figures only; no business is named.`,
+    url: PAGE_URL, creator: { '@type': 'Organization', name: 'OnwardCraft', url: `${SITE_URL}/` }, spatialCoverage: 'United States', temporalCoverage: D.crawled, datePublished: PUBLISHED,
+    variableMeasured: ['Footer copyright year', 'Share of sites showing a copyright year of 2024 or earlier'],
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE_URL}${CSV}` }] },
+];
+const toc = [
+  ['answers', 'Quick answers'],
+  ['finding-1', `1. ${pct(old.value)}% show 2024 or earlier`],
+  ['finding-2', `2. ${pct(y19.value)}% show 2019 or earlier`],
+  ['finding-3', '3. Electrical sites lag most'],
+  ['methods', 'How we did this'],
+  ['use-the-data', 'Download, cite and embed'],
+];
+const fig = (id) => ch[id];
+---
+
+<BlogPostLayout title={title} heading={heading} description={description} category="Local SEO" tags={['Website maintenance', 'Contractor websites', 'Original research']} schema={schema} ogImage={OG} noYear>
+<style is:inline set:html={chartCss}></style>
+
+<img class="kc-banner" src={BANNER} alt={`Contractor website copyright year statistics: ${pct(old.value)}% show 2024 or earlier`} width="1200" height="675" decoding="async" />
+
+<p class="lead">The copyright line in a website's footer is one of the few dates a visitor sees on every page. OnwardCraft drew a random sample of {int(sampled.value)} US plumbing, HVAC, roofing and electrical websites from open business-listing data, read the {int(R('08-C02').value)} that loaded, and recorded the latest year in each footer. Of the {int(old.n)} sites that show a year, <strong>{pct(old.value)}%</strong> show 2024 or earlier. The detail by year and trade follows; the method box explains what counted.</p>
+
+<div class="callout callout-info">
+<p><strong>How we did this</strong></p>
+<p>Sample: {int(sampled.value)} single-location contractor websites from Overture Maps Places release {D.release}, 1,500 per trade. Crawl: {D.crawled}, homepage HTML, robots.txt respected. We took the latest year after "©" or "Copyright" in the homepage text; {pct(has.value)}% of coded sites showed one. Percentages use those {int(old.n)} sites. <a href="#methods">Full method</a> · <a href={CSV} download>Download the data (CSV)</a></p>
+</div>
+
+<div class="kc-keystat" role="group" aria-label="Featured statistic">
+  <div class="kc-keystat__item is-hl"><span class="kc-keystat__num">{pct(old.value)}%</span><span class="kc-keystat__label">of contractor websites with a copyright year show 2024 or earlier ({int(old.count)} of {int(old.n)})</span></div>
+  <div class="kc-keystat__item"><span class="kc-keystat__num">{pct(y19.value)}%</span><span class="kc-keystat__label">show 2019 or earlier ({int(y19.count)} sites)</span></div>
+</div>
+
+<h2 id="summary">Key findings</h2>
+<ul>
+  <li>In OnwardCraft's December 2026 crawl, <strong>{pct(old.value)}%</strong> of {int(old.n)} US contractor websites showing a copyright year showed 2024 or earlier.</li>
+  <li><strong>{pct(y19.value)}%</strong> showed 2019 or earlier, and {pct(y22.value)}% showed 2022 or earlier.</li>
+  <li><strong>{pct(cur.value)}%</strong> showed 2026 and {pct(y25.value)}% showed 2025.</li>
+  <li>Electrical contractor websites were most likely to show 2024 or earlier (<strong>{pct(el.v)}%</strong>); HVAC least ({pct(hvLow.v)}%).</li>
+  <li>{pct(el19.v)}% of electrical contractor websites with a copyright year still showed 2019 or earlier in OnwardCraft's December 2026 crawl, against {pct(rf19.v)}% of roofing sites.</li>
+</ul>
+
+<figure class="kc-fig kc-fig--card">
+  <img src={CARD} alt={`${pct(old.value)}% of contractor websites show a copyright year of 2024 or earlier`} width="1200" height="630" loading="lazy" decoding="async" />
+  <figcaption>Key-stat card. <a href={CARD} download>Download PNG</a></figcaption>
+</figure>
+
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ol>{toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol></nav>
+
+<h2 id="answers">Quick Answers: Common Questions About Copyright Years on Contractor Websites</h2>
+<h3>How many contractor websites have an outdated copyright year?</h3>
+<p>{pct(old.value)}% of {int(old.n)} US contractor websites showing a copyright year showed 2024 or earlier in OnwardCraft's December 2026 crawl.</p>
+<h3>How many contractor websites show a copyright year from 2019 or earlier?</h3>
+<p>{pct(y19.value)}% of {int(old.n)} US contractor websites with a footer copyright showed 2019 or earlier, according to OnwardCraft's December 2026 crawl.</p>
+<h3>What share of contractor websites display a copyright year?</h3>
+<p>{pct(has.value)}% of {int(R('08-C02').value)} US contractor websites displayed a copyright year on the homepage in OnwardCraft's December 2026 crawl.</p>
+
+<h2 id="finding-1">1. {pct(old.value)}% of Contractor Websites Show a 2024 or Older Copyright Year</h2>
+<p>A visitor cannot see when a site's content was last changed, but the footer year is visible on every page, and an old year can read as a sign the business has not kept its site up.</p>
+<p>OnwardCraft found that <strong>{pct(old.value)}%</strong> of {int(old.n)} US contractor websites with a footer copyright ({int(old.count)} sites) showed 2024 or earlier. {pct(cur.value)}% showed 2026 and {pct(y25.value)}% showed 2025.</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-buckets').html()} /><figcaption>Latest footer copyright year, grouped. <a href={`${ASSET_DIR}/${fig('chart-buckets').file}`} download>Download PNG</a></figcaption></figure>
+<p>Many sites fill the year in automatically, so a current year does not prove recent updates. An old year is the clearer signal: it means nobody has edited the footer, or the template, since then.</p>
+
+<h2 id="finding-2">2. {pct(y19.value)}% Still Show 2019 or Earlier</h2>
+<p>We looked at the full spread of years to see how far back the old footers go.</p>
+<p><strong>{pct(y19.value)}%</strong> of {int(old.n)} contractor websites with a copyright year ({int(y19.count)} sites) showed 2019 or earlier, and <strong>{pct(y22.value)}%</strong> showed 2022 or earlier.</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-years').html()} /><figcaption>Share of sites by footer copyright year. Years 2024 and earlier are highlighted. <a href={`${ASSET_DIR}/${fig('chart-years').file}`} download>Download PNG</a></figcaption></figure>
+<p>A footer year of 2019 or earlier means the site has gone at least seven years without that line being touched.</p>
+
+<h2 id="finding-3">3. Electrical Contractor Websites Lag Most ({pct(el.v)}%)</h2>
+<p>We compared the four trades to see whether any is more likely to leave its website untouched.</p>
+<p><strong>{pct(el.v)}%</strong> of {int(el.n)} electrical contractor websites with a copyright year showed 2024 or earlier, against {pct(oldTrades[1].v)}% for {oldTrades[1].label.toLowerCase()}, {pct(oldTrades[2].v)}% for {oldTrades[2].label.toLowerCase()} and {pct(hvLow.v)}% for HVAC.</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-trades').html()} /><figcaption>Share showing 2024 or earlier, by trade. <a href={`${ASSET_DIR}/${fig('chart-trades').file}`} download>Download PNG</a></figcaption></figure>
+<p>The pattern holds for the oldest footers too: {pct(el19.v)}% of electrical sites show 2019 or earlier, against {pct(rf19.v)}% of roofing sites.</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-trades19').html()} /><figcaption>Share showing 2019 or earlier, by trade. <a href={`${ASSET_DIR}/${fig('chart-trades19').file}`} download>Download PNG</a></figcaption></figure>
+<p>Updating a footer year is a small job. Our <a href="/blog/local-seo-tips-contractors/">local SEO guide for contractors</a> lists other quick website checks.</p>
+
+<h2 id="methods">How We Did This</h2>
+<h3>Sample and crawl</h3>
+<p>From the Overture Maps Foundation's Places theme, <a href={`https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/${D.release}/theme=places/type=place/`} target="_blank" rel="noopener noreferrer">release {D.release}</a>, we took US plumbing, HVAC, roofing and electrical listings with a website, removed chain and directory websites, and drew 1,500 per trade at random. On {D.crawled} we fetched each homepage, honouring robots.txt. {int(R('08-C02').value)} sites were read and coded; {int(R('08-C03').value)} did not load.</p>
+<h3>Copyright rule</h3>
+<p>We searched the homepage text for "©", "(c)" or "Copyright" followed within 40 characters by a year. Where a range was given (for example 2015–2024) we took the later year. Years after 2027 were ignored. {int(R('08-C33').count)} sites showed 2027 and are counted as current.</p>
+<h3>Limitations</h3>
+<ul>
+  <li>Many sites insert the current year automatically, so a current year does not show recent edits.</li>
+  <li>Only server-delivered HTML was read; years added later by JavaScript are not seen.</li>
+  <li>Sites without a footer year ({pct(100 - has.value)}% of coded sites) are not in the percentages.</li>
+</ul>
+<h3>Use of AI</h3>
+<p>An AI assistant (Claude, by Anthropic) wrote the sampling, crawling and coding scripts. Every figure on this page is read from the study's results file when the page is built.</p>
+
+<h2 id="use-the-data">Download, Cite and Embed</h2>
+<p>You are free to use these charts and figures with a link to this page.</p>
+<ul>
+  <li><a href={CSV} download>Download the data (CSV)</a>.</li>
+  <li>Charts: the "Download PNG" link under each chart. <a href={CARD} download>Key-stat card (PNG)</a>.</li>
+</ul>
+<h3>Cite this study</h3>
+<pre><code>{citation}</code></pre>
+<h3>Embed the main chart</h3>
+<pre><code>{embed}</code></pre>
+<h3>Sources</h3>
+<ul>
+  <li>Overture Maps Foundation, <a href="https://docs.overturemaps.org/guides/places" target="_blank" rel="noopener noreferrer">Places guide</a>.</li>
+</ul>
+<p>More data from the desk: <a href="/blog/keyword-stuffed-business-name-statistics/">keyword-stuffed business name statistics</a> and <a href="/blog/home-service-seo-statistics/">home service SEO statistics</a>.</p>
+<p>What is your main takeaway from this data? <a href="/contact/">Tell the desk</a>; we read every message.</p>
+</BlogPostLayout>
+<style is:global>
+  .prose .kc-banner { width: 100%; height: auto; border-radius: var(--radius); margin: 0 0 28px; display: block; }
+  .prose .kc-fig { margin: 30px 0 34px; }
+  .prose .kc-fig > img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: var(--radius); }
+  .prose .kc-fig figcaption { font-family: var(--font-ui); font-size: 14px; line-height: 1.5; color: var(--ink-3); margin-top: 10px; }
+  .prose .kc-fig figcaption a { font-weight: 600; white-space: nowrap; }
+  .prose .kc-keystat { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 8px 0 36px; }
+  .prose .kc-keystat__item { background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+  .prose .kc-keystat__item.is-hl { background: var(--accent-soft); border-color: transparent; }
+  .prose .kc-keystat__num { font-family: var(--font-display); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -0.02em; color: var(--ink-2); }
+  .prose .kc-keystat__item.is-hl .kc-keystat__num { color: var(--accent); }
+  .prose .kc-keystat__label { font-family: var(--font-ui); font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+  .prose pre { white-space: pre-wrap; word-break: break-word; }
+  .prose .kc-chart { overflow-x: auto; }
+  .prose .table-scroll { overflow-x: auto; }
+  .prose .table-scroll table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .prose .table-scroll th, .prose .table-scroll td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: left; }
+  @media (max-width: 640px) { .prose .kc-keystat { grid-template-columns: 1fr; } .prose .kc-keystat__num { font-size: 34px; } }
+</style>

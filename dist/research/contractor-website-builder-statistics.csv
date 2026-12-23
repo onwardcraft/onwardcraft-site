@@ -1,0 +1,84 @@
+id,data_point,value,n,unit,segment,count
+09-C01,sample_national_sampled,5969,5969,sites,"all",5969
+09-C02,sample_coded,3466,5969,sites,"all",3466
+09-C03,sample_unreachable,1799,5969,sites,"all",1799
+09-C04,sample_robots_disallow,89,5969,sites,"all",89
+09-C05,sample_parked_or_empty,448,5969,sites,"all",448
+09-C06,sample_non_contractor,167,5969,sites,"all",167
+09-C07,cms_share,38.98,3466,percent,"WordPress",1351
+09-C08,cms_share,28.94,3466,percent,"Other/unknown",1003
+09-C09,cms_share,9.38,3466,percent,"Duda",325
+09-C10,cms_share,8.08,3466,percent,"Wix",280
+09-C11,cms_share,7.44,3466,percent,"GoDaddy Website Builder",258
+09-C12,cms_share,4.27,3466,percent,"Squarespace",148
+09-C13,cms_share,1.13,3466,percent,"Webflow",39
+09-C14,cms_share,1.04,3466,percent,"Weebly/Square Online",36
+09-C15,cms_share,0.29,3466,percent,"Drupal",10
+09-C16,cms_share,0.26,3466,percent,"Shopify",9
+09-C17,cms_share,0.2,3466,percent,"Joomla",7
+09-C18,cms_share_by_trade,36.98,860,percent,"plumbing|WordPress",318
+09-C19,cms_share_by_trade,29.19,860,percent,"plumbing|Other/unknown",251
+09-C20,cms_share_by_trade,11.74,860,percent,"plumbing|Duda",101
+09-C21,cms_share_by_trade,8.6,860,percent,"plumbing|Wix",74
+09-C22,cms_share_by_trade,7.09,860,percent,"plumbing|GoDaddy Website Builder",61
+09-C23,cms_share_by_trade,3.6,860,percent,"plumbing|Squarespace",31
+09-C24,cms_share_by_trade,1.16,860,percent,"plumbing|Webflow",10
+09-C25,cms_share_by_trade,0.81,860,percent,"plumbing|Weebly/Square Online",7
+09-C26,cms_share_by_trade,0.47,860,percent,"plumbing|Joomla",4
+09-C27,cms_share_by_trade,0.23,860,percent,"plumbing|Drupal",2
+09-C28,cms_share_by_trade,0.12,860,percent,"plumbing|Shopify",1
+09-C29,cms_share_by_trade,43.94,899,percent,"hvac_service|WordPress",395
+09-C30,cms_share_by_trade,26.47,899,percent,"hvac_service|Other/unknown",238
+09-C31,cms_share_by_trade,9.57,899,percent,"hvac_service|Duda",86
+09-C32,cms_share_by_trade,6.9,899,percent,"hvac_service|Wix",62
+09-C33,cms_share_by_trade,6.45,899,percent,"hvac_service|GoDaddy Website Builder",58
+09-C34,cms_share_by_trade,4.0,899,percent,"hvac_service|Squarespace",36
+09-C35,cms_share_by_trade,1.11,899,percent,"hvac_service|Webflow",10
+09-C36,cms_share_by_trade,0.56,899,percent,"hvac_service|Drupal",5
+09-C37,cms_share_by_trade,0.56,899,percent,"hvac_service|Weebly/Square Online",5
+09-C38,cms_share_by_trade,0.44,899,percent,"hvac_service|Shopify",4
+09-C39,cms_share_by_trade,38.65,859,percent,"roofing|WordPress",332
+09-C40,cms_share_by_trade,30.27,859,percent,"roofing|Other/unknown",260
+09-C41,cms_share_by_trade,9.43,859,percent,"roofing|Duda",81
+09-C42,cms_share_by_trade,8.73,859,percent,"roofing|Wix",75
+09-C43,cms_share_by_trade,6.52,859,percent,"roofing|GoDaddy Website Builder",56
+09-C44,cms_share_by_trade,3.38,859,percent,"roofing|Squarespace",29
+09-C45,cms_share_by_trade,1.4,859,percent,"roofing|Weebly/Square Online",12
+09-C46,cms_share_by_trade,1.05,859,percent,"roofing|Webflow",9
+09-C47,cms_share_by_trade,0.35,859,percent,"roofing|Drupal",3
+09-C48,cms_share_by_trade,0.12,859,percent,"roofing|Joomla",1
+09-C49,cms_share_by_trade,0.12,859,percent,"roofing|Shopify",1
+09-C50,cms_share_by_trade,36.08,848,percent,"electrician|WordPress",306
+09-C51,cms_share_by_trade,29.95,848,percent,"electrician|Other/unknown",254
+09-C52,cms_share_by_trade,9.79,848,percent,"electrician|GoDaddy Website Builder",83
+09-C53,cms_share_by_trade,8.14,848,percent,"electrician|Wix",69
+09-C54,cms_share_by_trade,6.72,848,percent,"electrician|Duda",57
+09-C55,cms_share_by_trade,6.13,848,percent,"electrician|Squarespace",52
+09-C56,cms_share_by_trade,1.42,848,percent,"electrician|Weebly/Square Online",12
+09-C57,cms_share_by_trade,1.18,848,percent,"electrician|Webflow",10
+09-C58,cms_share_by_trade,0.35,848,percent,"electrician|Shopify",3
+09-C59,cms_share_by_trade,0.24,848,percent,"electrician|Joomla",2
+09-X01,schema_localbusiness_by_cms,43.89,1351,percent,"WordPress",593
+09-X02,schema_localbusiness_by_cms,46.16,1003,percent,"Other/unknown",463
+09-X03,schema_localbusiness_by_cms,64.92,325,percent,"Duda",211
+09-X04,schema_localbusiness_by_cms,54.29,280,percent,"Wix",152
+09-X05,schema_localbusiness_by_cms,48.06,258,percent,"GoDaddy Website Builder",124
+09-X06,schema_localbusiness_by_cms,46.62,148,percent,"Squarespace",69
+09-X07,ga4_by_cms,33.75,1351,percent,"WordPress",456
+09-X08,ga4_by_cms,25.12,1003,percent,"Other/unknown",252
+09-X09,ga4_by_cms,39.38,325,percent,"Duda",128
+09-X10,ga4_by_cms,3.21,280,percent,"Wix",9
+09-X11,ga4_by_cms,21.32,258,percent,"GoDaddy Website Builder",55
+09-X12,ga4_by_cms,25.68,148,percent,"Squarespace",38
+09-X13,online_booking_by_cms,17.54,1351,percent,"WordPress",237
+09-X14,online_booking_by_cms,11.76,1003,percent,"Other/unknown",118
+09-X15,online_booking_by_cms,12.0,325,percent,"Duda",39
+09-X16,online_booking_by_cms,46.79,280,percent,"Wix",131
+09-X17,online_booking_by_cms,12.79,258,percent,"GoDaddy Website Builder",33
+09-X18,online_booking_by_cms,16.89,148,percent,"Squarespace",25
+09-X19,viewport_by_cms,99.33,1351,percent,"WordPress",1342
+09-X20,viewport_by_cms,87.54,1003,percent,"Other/unknown",878
+09-X21,viewport_by_cms,100.0,325,percent,"Duda",325
+09-X22,viewport_by_cms,100.0,280,percent,"Wix",280
+09-X23,viewport_by_cms,91.86,258,percent,"GoDaddy Website Builder",237
+09-X24,viewport_by_cms,97.97,148,percent,"Squarespace",145

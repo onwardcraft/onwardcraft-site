@@ -1,0 +1,172 @@
+---
+import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
+import { D, R, int, pct, charts, chartCss, states, trades, grp, PAGE_URL, ASSET_DIR, STUDY_NAME } from '../../data/research/crawl/spanish-contractor-website-statistics-charts.mjs';
+import { SITE_URL } from '../../data/research/oc-study-kit.mjs';
+
+// Release date. The release script rewrites this line; posts.js reads it for the byline.
+const PUBLISHED = '2026-12-24';
+
+const v = R('03-V01'), acs = R('03-A01'), hits = R('03-C07'), sampled = R('03-C01');
+const hi = grp.TX_CA_FL_AZ_NM, lo = grp.other_states;
+const ca = states.find((s) => s.key === 'US-CA'), tx = states.find((s) => s.key === 'US-TX'), fl = states.find((s) => s.key === 'US-FL'), ny = states.find((s) => s.key === 'US-NY'), oh = states.find((s) => s.key === 'US-OH');
+const rf = trades.find((t) => t.key === 'roofing'), el = trades.find((t) => t.key === 'electrician'), hv = trades.find((t) => t.key === 'hvac_service'), pl = trades.find((t) => t.key === 'plumbing');
+const ratio = (acs.value / v.value).toFixed(1);
+
+const title = 'Spanish-Language Contractor Website Statistics (3,466 Sites)';
+const heading = `We Checked ${int(v.n)} Contractor Websites: ${pct(v.value)}% Offer Spanish`;
+if (!title.includes(int(v.n))) throw new Error('title out of sync with results.csv');
+const description = `${pct(v.value)}% of ${int(v.n)} US contractor websites offer Spanish, while ${pct(acs.value)}% of US residents speak it at home. State and trade data.`;
+const ch = Object.fromEntries(charts.map((c) => [c.id, c]));
+const OG = `${SITE_URL}${ASSET_DIR}/${D.slug}-og.png`;
+const BANNER = `${ASSET_DIR}/${D.slug}-banner.png`;
+const CARD = `${ASSET_DIR}/${D.slug}-key-stat.png`;
+const CSV = `/research/${D.slug}.csv`;
+const ACS = 'https://data.census.gov/table/ACSDT5Y2024.C16001';
+const year = PUBLISHED.slice(0, 4);
+const embed = `<a href="${PAGE_URL}"><img src="${SITE_URL}${ASSET_DIR}/${ch['chart-headline'].file}" alt="${ch['chart-headline'].alt}" width="1200"></a>\n<p>Source: <a href="${PAGE_URL}">${STUDY_NAME} by OnwardCraft</a></p>`;
+const citation = `OnwardCraft. (${year}). ${title}. OnwardCraft. ${PAGE_URL}`;
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, alternativeHeadline: heading, description, image: OG,
+    author: { '@type': 'Organization', name: 'The OnwardCraft Desk', url: `${SITE_URL}/about/` },
+    publisher: { '@type': 'Organization', name: 'OnwardCraft', logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` } },
+    datePublished: PUBLISHED, dateModified: PUBLISHED, mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
+    about: ['Spanish-language marketing', 'Contractor websites', 'Hispanic homeowners'] },
+  { '@context': 'https://schema.org', '@type': 'Dataset', name: `${STUDY_NAME}: Spanish on ${int(v.n)} US contractor websites`,
+    description: `Share of US plumbing, HVAC, roofing and electrical websites offering Spanish (a Spanish page, language switch, Spanish page language or a "se habla español" line), by trade and by state, from a random sample of Overture Maps Places release ${D.release} websites crawled ${D.crawled}. Every rule match was checked by hand. Aggregate figures only; no business is named.`,
+    url: PAGE_URL, creator: { '@type': 'Organization', name: 'OnwardCraft', url: `${SITE_URL}/` }, spatialCoverage: 'United States', temporalCoverage: D.crawled, datePublished: PUBLISHED,
+    variableMeasured: ['Share of contractor websites offering Spanish'],
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE_URL}${CSV}` }] },
+];
+const toc = [
+  ['answers', 'Quick answers'],
+  ['finding-1', `1. ${pct(v.value)}% of contractor websites offer Spanish`],
+  ['finding-2', '2. Higher in the five most Spanish-speaking states'],
+  ['finding-3', '3. California and Texas lead'],
+  ['finding-4', '4. Roofing websites offer Spanish most'],
+  ['methods', 'How we did this'],
+  ['use-the-data', 'Download, cite and embed'],
+];
+const fig = (id) => ch[id];
+---
+
+<BlogPostLayout title={title} heading={heading} description={description} category="Local SEO" tags={['Spanish-language marketing', 'Contractor websites', 'Original research']} schema={schema} ogImage={OG} noYear>
+<style is:inline set:html={chartCss}></style>
+
+<img class="kc-banner" src={BANNER} alt={`Spanish-language contractor website statistics: ${pct(v.value)}% of ${int(v.n)} websites offer Spanish`} width="1200" height="675" decoding="async" />
+
+<p class="lead">More than one in eight US residents speak Spanish at home, according to the Census Bureau. We checked how many contractor websites speak to them. OnwardCraft drew a random sample of {int(sampled.value)} US plumbing, HVAC, roofing and electrical websites from open business-listing data, read the {int(v.n)} that loaded, and found that <strong>{pct(v.value)}%</strong> offer Spanish in any form. The breakdown by state and trade follows; the method box explains what counted.</p>
+
+<div class="callout callout-info">
+<p><strong>How we did this</strong></p>
+<p>Sample: {int(sampled.value)} single-location contractor websites from Overture Maps Places release {D.release}, 1,500 per trade. Crawl: {D.crawled}, homepage plus up to four linked pages, robots.txt respected. "Offers Spanish" means a Spanish page or language switch, a Spanish page language, or a line such as "se habla español". All {int(hits.count)} rule matches were read by hand and {int(hits.count - v.count)} false matches removed. Benchmark: Census ACS 2024 5-year, table C16001. <a href="#methods">Full method</a> · <a href={CSV} download>Download the data (CSV)</a></p>
+</div>
+
+<div class="kc-keystat" role="group" aria-label="Featured statistic">
+  <div class="kc-keystat__item is-hl"><span class="kc-keystat__num">{pct(v.value)}%</span><span class="kc-keystat__label">of US contractor websites offer Spanish ({int(v.count)} of {int(v.n)})</span></div>
+  <div class="kc-keystat__item"><span class="kc-keystat__num">{pct(acs.value)}%</span><span class="kc-keystat__label">of US residents aged 5+ speak Spanish at home (Census ACS 2024)</span></div>
+</div>
+
+<h2 id="summary">Key findings</h2>
+<ul>
+  <li>In OnwardCraft's December 2026 crawl, <strong>{pct(v.value)}%</strong> of {int(v.n)} US contractor websites offered Spanish.</li>
+  <li>That compares with <strong>{pct(acs.value)}%</strong> of US residents aged 5 and over who speak Spanish at home, about {ratio} times the website rate.</li>
+  <li>In Texas, California, Florida, Arizona and New Mexico, <strong>{pct(hi.value)}%</strong> of contractor websites offered Spanish, against <strong>{pct(lo.value)}%</strong> elsewhere.</li>
+  <li>California (<strong>{pct(ca.v)}%</strong>) and Texas (<strong>{pct(tx.v)}%</strong>) had the highest rates of the 10 states with at least 100 coded sites.</li>
+  <li>Roofing websites offered Spanish most often (<strong>{pct(rf.v)}%</strong>); electrical contractors least ({pct(el.v)}%).</li>
+  <li>OnwardCraft found no Spanish offer on any of the {int(ny.n)} New York or {int(oh.n)} Ohio contractor websites coded in its December 2026 sample.</li>
+</ul>
+
+<figure class="kc-fig kc-fig--card">
+  <img src={CARD} alt={`${pct(v.value)}% of US contractor websites offer Spanish vs ${pct(acs.value)}% of residents who speak it at home`} width="1200" height="630" loading="lazy" decoding="async" />
+  <figcaption>Key-stat card. <a href={CARD} download>Download PNG</a></figcaption>
+</figure>
+
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ol>{toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol></nav>
+
+<h2 id="answers">Quick Answers: Common Questions About Spanish on Contractor Websites</h2>
+<h3>How many contractor websites are available in Spanish?</h3>
+<p>{pct(v.value)}% of {int(v.n)} US plumbing, HVAC, roofing and electrical websites offered Spanish in OnwardCraft's December 2026 crawl.</p>
+<h3>Which states have the most Spanish-language contractor websites?</h3>
+<p>California ({pct(ca.v)}%) and Texas ({pct(tx.v)}%) led the 10 states with at least 100 coded sites in OnwardCraft's December 2026 sample.</p>
+<h3>What percentage of Americans speak Spanish at home?</h3>
+<p>{pct(acs.value)}% of US residents aged 5 and over speak Spanish at home, according to the Census Bureau's American Community Survey 2024 5-year estimates (table C16001).</p>
+
+<h2 id="finding-1">1. {pct(v.value)}% of Contractor Websites Offer Spanish</h2>
+<p>The Census Bureau's <a href={ACS} target="_blank" rel="noopener noreferrer">American Community Survey</a> counts {int(acs.count)} US residents aged 5 and over who speak Spanish at home, <strong>{pct(acs.value)}%</strong> of that population.</p>
+<p>OnwardCraft found that <strong>{pct(v.value)}%</strong> of {int(v.n)} US contractor websites ({int(v.count)} sites) offer Spanish: a Spanish version of the site, a language switch, a Spanish page language, or a line such as "se habla español" or "hablamos español".</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-headline').html()} /><figcaption>Contractor websites vs residents who speak Spanish at home. <a href={`${ASSET_DIR}/${fig('chart-headline').file}`} download>Download PNG</a></figcaption></figure>
+<p>The two figures measure different things: many Spanish speakers at home also read English, and a business can serve Spanish speakers by phone without saying so online. Still, the population share is about {ratio} times the website share.</p>
+
+<h2 id="finding-2">2. In the Five Most Spanish-Speaking States, {pct(hi.value)}% Offer Spanish</h2>
+<p>We grouped five states with large Spanish-speaking populations to see whether contractor websites there offer Spanish more often.</p>
+<p>In Texas, California, Florida, Arizona and New Mexico combined, <strong>{pct(hi.value)}%</strong> of {int(hi.n)} contractor websites offered Spanish. In all other states the share was <strong>{pct(lo.value)}%</strong> of {int(lo.n)}.</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-region').html()} /><figcaption>National random sample, split by state group. <a href={`${ASSET_DIR}/${fig('chart-region').file}`} download>Download PNG</a></figcaption></figure>
+<p>Websites do follow the population, but the gap stays wide even where Spanish is most common: in these five states fewer than one contractor site in 25 offers it.</p>
+
+<h2 id="finding-3">3. California ({pct(ca.v)}%) and Texas ({pct(tx.v)}%) Lead; New York and Ohio Had None</h2>
+<p>A state-level view helps local reporters and contractors compare their own market.</p>
+<p>Among the 10 states with at least 100 coded websites, California (<strong>{pct(ca.v)}%</strong>) and Texas (<strong>{pct(tx.v)}%</strong>) had the highest share offering Spanish, followed by Florida ({pct(fl.v)}%). None of the {int(ny.n)} New York or {int(oh.n)} Ohio websites coded offered Spanish.</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-states').html()} /><figcaption>States with at least 100 coded websites. <a href={`${ASSET_DIR}/${fig('chart-states').file}`} download>Download PNG</a></figcaption></figure>
+<div class="table-scroll"><table><thead><tr><th>State</th><th>Offer Spanish</th><th>Coded sites</th></tr></thead><tbody>{states.map((s) => <tr><td>{s.label}</td><td>{pct(s.v)}%</td><td>{int(s.n)}</td></tr>)}</tbody></table></div>
+<p>State samples are small (100 to 337 sites), so differences of a point or two between states are within normal sampling noise. The gap between California or Texas and New York is larger than that.</p>
+
+<h2 id="finding-4">4. Roofing Websites Offer Spanish Most Often ({pct(rf.v)}%)</h2>
+<p>We also compared the four trades, since each serves a different mix of jobs and customers.</p>
+<p>By trade, <strong>{pct(rf.v)}%</strong> of {int(rf.n)} roofing websites offered Spanish, followed by HVAC ({pct(hv.v)}%), plumbing ({pct(pl.v)}%) and electrical (<strong>{pct(el.v)}%</strong>).</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-trades').html()} /><figcaption>Share of coded websites in each trade offering Spanish. <a href={`${ASSET_DIR}/${fig('chart-trades').file}`} download>Download PNG</a></figcaption></figure>
+<p>For any trade, a Spanish line or page is a small change next to the size of the audience. Our guides to <a href="/blog/local-seo-tips-contractors/">local SEO for contractors</a> and <a href="/blog/google-business-profile-guide/">Google Business Profile</a> cover how to describe services in more than one language.</p>
+
+<h2 id="methods">How We Did This</h2>
+<figure class="kc-fig"><Fragment set:html={fig('chart-check').html()} /><figcaption>How Spanish offers were detected and checked. <a href={`${ASSET_DIR}/${fig('chart-check').file}`} download>Download PNG</a></figcaption></figure>
+<h3>Sample and crawl</h3>
+<p>From the Overture Maps Foundation's Places theme, <a href={`https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/${D.release}/theme=places/type=place/`} target="_blank" rel="noopener noreferrer">release {D.release}</a>, we took US plumbing, HVAC, roofing and electrical listings with a website, removed chain and directory websites, and drew 1,500 per trade at random. On {D.crawled} we fetched each homepage and up to four linked pages, honouring robots.txt. {int(v.n)} sites were read and coded.</p>
+<h3>Rule and hand-check</h3>
+<p>A site matched if its pages contained a Spanish language link or switch ("Español", a /es/ page, a Spanish hreflang), declared Spanish as the page language, or used Spanish service words on the homepage. All {int(hits.count)} matches were read by hand. {int(hits.count - v.count)} were removed: street or town names (Española), code keys, an email address, and manufacturer, distributor, government or review-widget pages. Every figure on this page uses the {int(v.count)} confirmed sites.</p>
+<h3>Benchmark</h3>
+<p>Census Bureau, American Community Survey 2024 5-year estimates, <a href={ACS} target="_blank" rel="noopener noreferrer">table C16001</a> (language spoken at home, population 5 years and over), US total.</p>
+<h3>Limitations</h3>
+<ul>
+  <li>Translation widgets added only by JavaScript are not seen.</li>
+  <li>A business may serve Spanish speakers by phone without saying so on its site.</li>
+  <li>Sites that did not load for us ({int(R('03-C03').value)}) are not in the coded total.</li>
+</ul>
+<h3>Use of AI</h3>
+<p>An AI assistant (Claude, by Anthropic) wrote the sampling, crawling and coding scripts and read every rule match. Every figure on this page is read from the study's results file when the page is built.</p>
+
+<h2 id="use-the-data">Download, Cite and Embed</h2>
+<p>You are free to use these charts and figures with a link to this page.</p>
+<ul>
+  <li><a href={CSV} download>Download the data (CSV)</a>.</li>
+  <li>Charts: the "Download PNG" link under each chart. <a href={CARD} download>Key-stat card (PNG)</a>.</li>
+</ul>
+<h3>Cite this study</h3>
+<pre><code>{citation}</code></pre>
+<h3>Embed the main chart</h3>
+<pre><code>{embed}</code></pre>
+<h3>Sources</h3>
+<ul>
+  <li>US Census Bureau, <a href={ACS} target="_blank" rel="noopener noreferrer">ACS 2024 5-year, table C16001</a>.</li>
+  <li>Overture Maps Foundation, <a href="https://docs.overturemaps.org/guides/places" target="_blank" rel="noopener noreferrer">Places guide</a>.</li>
+</ul>
+<p>More data from the desk: <a href="/blog/keyword-stuffed-business-name-statistics/">keyword-stuffed business name statistics</a> and <a href="/blog/home-service-seo-statistics/">home service SEO statistics</a>.</p>
+<p>What is your main takeaway from this data? <a href="/contact/">Tell the desk</a>; we read every message.</p>
+</BlogPostLayout>
+<style is:global>
+  .prose .kc-banner { width: 100%; height: auto; border-radius: var(--radius); margin: 0 0 28px; display: block; }
+  .prose .kc-fig { margin: 30px 0 34px; }
+  .prose .kc-fig > img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: var(--radius); }
+  .prose .kc-fig figcaption { font-family: var(--font-ui); font-size: 14px; line-height: 1.5; color: var(--ink-3); margin-top: 10px; }
+  .prose .kc-fig figcaption a { font-weight: 600; white-space: nowrap; }
+  .prose .kc-keystat { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 8px 0 36px; }
+  .prose .kc-keystat__item { background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+  .prose .kc-keystat__item.is-hl { background: var(--accent-soft); border-color: transparent; }
+  .prose .kc-keystat__num { font-family: var(--font-display); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -0.02em; color: var(--ink-2); }
+  .prose .kc-keystat__item.is-hl .kc-keystat__num { color: var(--accent); }
+  .prose .kc-keystat__label { font-family: var(--font-ui); font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+  .prose pre { white-space: pre-wrap; word-break: break-word; }
+  .prose .kc-chart { overflow-x: auto; }
+  .prose .table-scroll { overflow-x: auto; }
+  .prose .table-scroll table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .prose .table-scroll th, .prose .table-scroll td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: left; }
+  @media (max-width: 640px) { .prose .kc-keystat { grid-template-columns: 1fr; } .prose .kc-keystat__num { font-size: 34px; } }
+</style>

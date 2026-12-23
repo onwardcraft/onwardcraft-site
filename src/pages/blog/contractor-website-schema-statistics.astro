@@ -1,0 +1,166 @@
+---
+import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
+import { D, R, int, pct, charts, chartCss, lb, jl, any, rating, vp, https, lbTrades, ratingTrades, PAGE_URL, ASSET_DIR, STUDY_NAME } from '../../data/research/crawl/contractor-website-schema-statistics-charts.mjs';
+import { SITE_URL } from '../../data/research/oc-study-kit.mjs';
+
+// Release date. The release script rewrites this line; posts.js reads it for the byline.
+const PUBLISHED = '2026-12-24';
+
+const sampled = R('10-C01');
+const top = lbTrades[0], low = lbTrades[lbTrades.length - 1];
+const rTop = ratingTrades[0], rLow = ratingTrades[ratingTrades.length - 1];
+const without = pct(100 - lb.value);
+const GOOGLE_LB = 'https://developers.google.com/search/docs/appearance/structured-data/local-business';
+
+const title = 'Contractor Website Schema Statistics (3,466 Sites)';
+const heading = `We Checked ${int(lb.n)} Contractor Websites: ${pct(lb.value)}% Use LocalBusiness Schema`;
+if (!title.includes(int(lb.n))) throw new Error('title out of sync with results.csv');
+const description = `${pct(lb.value)}% of ${int(lb.n)} US contractor websites use LocalBusiness schema, though ${pct(any.value)}% carry some structured data. Trade and rating data.`;
+const ch = Object.fromEntries(charts.map((c) => [c.id, c]));
+const OG = `${SITE_URL}${ASSET_DIR}/${D.slug}-og.png`;
+const BANNER = `${ASSET_DIR}/${D.slug}-banner.png`;
+const CARD = `${ASSET_DIR}/${D.slug}-key-stat.png`;
+const CSV = `/research/${D.slug}.csv`;
+const year = PUBLISHED.slice(0, 4);
+const embed = `<a href="${PAGE_URL}"><img src="${SITE_URL}${ASSET_DIR}/${ch['chart-types'].file}" alt="${ch['chart-types'].alt}" width="1200"></a>\n<p>Source: <a href="${PAGE_URL}">${STUDY_NAME} by OnwardCraft</a></p>`;
+const citation = `OnwardCraft. (${year}). ${title}. OnwardCraft. ${PAGE_URL}`;
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, alternativeHeadline: heading, description, image: OG,
+    author: { '@type': 'Organization', name: 'The OnwardCraft Desk', url: `${SITE_URL}/about/` },
+    publisher: { '@type': 'Organization', name: 'OnwardCraft', logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` } },
+    datePublished: PUBLISHED, dateModified: PUBLISHED, mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
+    about: ['Structured data', 'LocalBusiness schema', 'Contractor websites'] },
+  { '@context': 'https://schema.org', '@type': 'Dataset', name: `${STUDY_NAME}: structured data on ${int(lb.n)} US contractor homepages`,
+    description: `Share of US plumbing, HVAC, roofing and electrical homepages with any structured data, a JSON-LD block, LocalBusiness-type schema and AggregateRating markup, plus HTTPS and mobile viewport rates, by trade, from a random sample of Overture Maps Places release ${D.release} websites crawled ${D.crawled}. Aggregate figures only; no business is named.`,
+    url: PAGE_URL, creator: { '@type': 'Organization', name: 'OnwardCraft', url: `${SITE_URL}/` }, spatialCoverage: 'United States', temporalCoverage: D.crawled, datePublished: PUBLISHED,
+    variableMeasured: ['LocalBusiness schema rate', 'JSON-LD rate', 'AggregateRating markup rate', 'HTTPS rate', 'Mobile viewport rate'],
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE_URL}${CSV}` }] },
+];
+const toc = [
+  ['answers', 'Quick answers'],
+  ['finding-1', `1. ${pct(lb.value)}% use LocalBusiness schema`],
+  ['finding-2', `2. ${pct(any.value)}% have some structured data`],
+  ['finding-3', '3. Plumbing leads, electrical trails'],
+  ['finding-4', `4. ${pct(rating.value)}% carry rating markup`],
+  ['methods', 'How we did this'],
+  ['use-the-data', 'Download, cite and embed'],
+];
+const fig = (id) => ch[id];
+---
+
+<BlogPostLayout title={title} heading={heading} description={description} category="Local SEO" tags={['Structured data', 'Contractor websites', 'Original research']} schema={schema} ogImage={OG} noYear>
+<style is:inline set:html={chartCss}></style>
+
+<img class="kc-banner" src={BANNER} alt={`Contractor website schema statistics: ${pct(lb.value)}% of ${int(lb.n)} websites use LocalBusiness schema`} width="1200" height="675" decoding="async" />
+
+<p class="lead">LocalBusiness structured data gives search engines a business's name, address, phone and hours in a form they can read without guessing. OnwardCraft drew a random sample of {int(sampled.value)} US plumbing, HVAC, roofing and electrical websites from open business-listing data, read the {int(lb.n)} that loaded, and checked each homepage's structured data. <strong>{pct(lb.value)}%</strong> use LocalBusiness-type schema. The detail by trade follows; the method box explains what counted.</p>
+
+<div class="callout callout-info">
+<p><strong>How we did this</strong></p>
+<p>Sample: {int(sampled.value)} single-location contractor websites from Overture Maps Places release {D.release}, 1,500 per trade. Crawl: {D.crawled}, homepage HTML, robots.txt respected. LocalBusiness-type schema means a LocalBusiness, HomeAndConstructionBusiness, Plumber, HVACBusiness, Electrician, RoofingContractor or GeneralContractor type in JSON-LD or microdata. <a href="#methods">Full method</a> · <a href={CSV} download>Download the data (CSV)</a></p>
+</div>
+
+<div class="kc-keystat" role="group" aria-label="Featured statistic">
+  <div class="kc-keystat__item is-hl"><span class="kc-keystat__num">{pct(lb.value)}%</span><span class="kc-keystat__label">of US contractor homepages use LocalBusiness-type schema ({int(lb.count)} of {int(lb.n)})</span></div>
+  <div class="kc-keystat__item"><span class="kc-keystat__num">{pct(any.value)}%</span><span class="kc-keystat__label">carry some kind of structured data</span></div>
+</div>
+
+<h2 id="summary">Key findings</h2>
+<ul>
+  <li>In OnwardCraft's December 2026 crawl, <strong>{pct(lb.value)}%</strong> of {int(lb.n)} US contractor homepages used LocalBusiness-type schema; {without}% did not.</li>
+  <li><strong>{pct(any.value)}%</strong> carried some structured data and {pct(jl.value)}% had a JSON-LD block, so many sites have schema that does not describe the business.</li>
+  <li>Plumbing websites used LocalBusiness schema most often (<strong>{pct(top.v)}%</strong>); electrical least ({pct(low.v)}%).</li>
+  <li>For comparison, {pct(https.value)}% of the same sites used HTTPS and {pct(vp.value)}% declared a mobile viewport.</li>
+  <li>Only <strong>{pct(rating.value)}%</strong> of {int(rating.n)} US contractor homepages carried AggregateRating markup in OnwardCraft's December 2026 crawl.</li>
+</ul>
+
+<figure class="kc-fig kc-fig--card">
+  <img src={CARD} alt={`${pct(lb.value)}% of US contractor homepages use LocalBusiness schema`} width="1200" height="630" loading="lazy" decoding="async" />
+  <figcaption>Key-stat card. <a href={CARD} download>Download PNG</a></figcaption>
+</figure>
+
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ol>{toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol></nav>
+
+<h2 id="answers">Quick Answers: Common Questions About Schema on Contractor Websites</h2>
+<h3>How many contractor websites use LocalBusiness schema?</h3>
+<p>{pct(lb.value)}% of {int(lb.n)} US plumbing, HVAC, roofing and electrical homepages used LocalBusiness-type schema in OnwardCraft's December 2026 crawl.</p>
+<h3>What share of contractor websites have structured data?</h3>
+<p>{pct(any.value)}% of {int(lb.n)} US contractor homepages carried some structured data, and {pct(jl.value)}% had a JSON-LD block, according to OnwardCraft's December 2026 crawl.</p>
+<h3>How many contractor websites use HTTPS?</h3>
+<p>{pct(https.value)}% of {int(https.n)} US contractor websites were served over HTTPS in OnwardCraft's December 2026 crawl.</p>
+
+<h2 id="finding-1">1. {pct(lb.value)}% of Contractor Websites Use LocalBusiness Schema</h2>
+<p>Google's <a href={GOOGLE_LB} target="_blank" rel="noopener noreferrer">LocalBusiness structured data documentation</a> describes how a business can mark up its name, address, phone, hours and service area.</p>
+<p>OnwardCraft found that <strong>{pct(lb.value)}%</strong> of {int(lb.n)} US contractor homepages ({int(lb.count)} sites) carried LocalBusiness-type schema. The other {without}% did not.</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-types').html()} /><figcaption>Structured data on coded contractor homepages. <a href={`${ASSET_DIR}/${fig('chart-types').file}`} download>Download PNG</a></figcaption></figure>
+<p>Structured data is not a ranking guarantee, but it removes guesswork about who the business is and where it works.</p>
+
+<h2 id="finding-2">2. {pct(any.value)}% Have Some Structured Data, but Not All of It Describes the Business</h2>
+<p>Structured data can describe a website or a page (a WebSite or WebPage block, for example) without naming a business at all.</p>
+<p><strong>{pct(any.value)}%</strong> of {int(any.n)} contractor homepages carried some structured data and {pct(jl.value)}% had a JSON-LD block, against {pct(lb.value)}% with a LocalBusiness-type entity.</p>
+<p>That leaves about {pct(any.value - lb.value)} per cent of sites with schema that names no business type.</p>
+
+<h2 id="finding-3">3. Plumbing Sites Use LocalBusiness Schema Most ({pct(top.v)}%); Electrical Least ({pct(low.v)}%)</h2>
+<p>We compared the four trades to see whether any is ahead.</p>
+<p><strong>{pct(top.v)}%</strong> of {int(top.n)} plumbing homepages used LocalBusiness-type schema, followed by {lbTrades[1].label.toLowerCase()} ({pct(lbTrades[1].v)}%), {lbTrades[2].label === 'HVAC' ? 'HVAC' : lbTrades[2].label.toLowerCase()} ({pct(lbTrades[2].v)}%) and electrical (<strong>{pct(low.v)}%</strong>).</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-trades').html()} /><figcaption>LocalBusiness-type schema by trade. <a href={`${ASSET_DIR}/${fig('chart-trades').file}`} download>Download PNG</a></figcaption></figure>
+<p>Electrical websites also trail on HTTPS and mobile viewport in the CSV: {pct(R('10-C36').value)}% use HTTPS and {pct(R('10-C31').value)}% declare a viewport, the lowest of the four trades on both.</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-basics').html()} /><figcaption>HTTPS and mobile viewport on the same sites. <a href={`${ASSET_DIR}/${fig('chart-basics').file}`} download>Download PNG</a></figcaption></figure>
+
+<h2 id="finding-4">4. Only {pct(rating.value)}% Carry Rating Markup</h2>
+<p>Some sites add an AggregateRating (an average star rating and review count) to their schema.</p>
+<p>Only <strong>{pct(rating.value)}%</strong> of {int(rating.n)} contractor homepages ({int(rating.count)} sites) carried AggregateRating markup, from {pct(rTop.v)}% of {rTop.label.toLowerCase()} sites to {pct(rLow.v)}% of electrical sites.</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-rating').html()} /><figcaption>AggregateRating markup by trade. <a href={`${ASSET_DIR}/${fig('chart-rating').file}`} download>Download PNG</a></figcaption></figure>
+<p>This measures only whether a rating is written into the structured data, not whether a site shows reviews. Our <a href="/blog/local-seo-tips-contractors/">local SEO guide for contractors</a> covers the business details worth marking up first.</p>
+
+<h2 id="methods">How We Did This</h2>
+<h3>Sample and crawl</h3>
+<p>From the Overture Maps Foundation's Places theme, <a href={`https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/${D.release}/theme=places/type=place/`} target="_blank" rel="noopener noreferrer">release {D.release}</a>, we took US plumbing, HVAC, roofing and electrical listings with a website, removed chain and directory websites, and drew 1,500 per trade at random. On {D.crawled} we fetched each homepage, honouring robots.txt. {int(lb.n)} sites were read and coded; {int(R('10-C03').value)} did not load.</p>
+<h3>Rules</h3>
+<p>We read every JSON-LD block and microdata itemtype on the homepage. LocalBusiness-type means a LocalBusiness, HomeAndConstructionBusiness, Plumber, HVACBusiness, Electrician, RoofingContractor or GeneralContractor type. Rating markup means an AggregateRating anywhere in that data. HTTPS is the final URL after redirects; viewport is a meta viewport tag.</p>
+<h3>Limitations</h3>
+<ul>
+  <li>Only the homepage was checked; some sites put schema on a contact or location page.</li>
+  <li>Schema injected by JavaScript after the page loads (for example through a tag manager) is not seen.</li>
+  <li>We did not test whether the markup is valid or complete.</li>
+</ul>
+<h3>Use of AI</h3>
+<p>An AI assistant (Claude, by Anthropic) wrote the sampling, crawling and coding scripts. Every figure on this page is read from the study's results file when the page is built.</p>
+
+<h2 id="use-the-data">Download, Cite and Embed</h2>
+<p>You are free to use these charts and figures with a link to this page.</p>
+<ul>
+  <li><a href={CSV} download>Download the data (CSV)</a>.</li>
+  <li>Charts: the "Download PNG" link under each chart. <a href={CARD} download>Key-stat card (PNG)</a>.</li>
+</ul>
+<h3>Cite this study</h3>
+<pre><code>{citation}</code></pre>
+<h3>Embed the main chart</h3>
+<pre><code>{embed}</code></pre>
+<h3>Sources</h3>
+<ul>
+  <li>Google Search Central, <a href={GOOGLE_LB} target="_blank" rel="noopener noreferrer">LocalBusiness structured data</a>.</li>
+  <li>Overture Maps Foundation, <a href="https://docs.overturemaps.org/guides/places" target="_blank" rel="noopener noreferrer">Places guide</a>.</li>
+</ul>
+<p>More data from the desk: <a href="/blog/keyword-stuffed-business-name-statistics/">keyword-stuffed business name statistics</a> and <a href="/blog/home-service-seo-statistics/">home service SEO statistics</a>.</p>
+<p>What is your main takeaway from this data? <a href="/contact/">Tell the desk</a>; we read every message.</p>
+</BlogPostLayout>
+<style is:global>
+  .prose .kc-banner { width: 100%; height: auto; border-radius: var(--radius); margin: 0 0 28px; display: block; }
+  .prose .kc-fig { margin: 30px 0 34px; }
+  .prose .kc-fig > img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: var(--radius); }
+  .prose .kc-fig figcaption { font-family: var(--font-ui); font-size: 14px; line-height: 1.5; color: var(--ink-3); margin-top: 10px; }
+  .prose .kc-fig figcaption a { font-weight: 600; white-space: nowrap; }
+  .prose .kc-keystat { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 8px 0 36px; }
+  .prose .kc-keystat__item { background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+  .prose .kc-keystat__item.is-hl { background: var(--accent-soft); border-color: transparent; }
+  .prose .kc-keystat__num { font-family: var(--font-display); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -0.02em; color: var(--ink-2); }
+  .prose .kc-keystat__item.is-hl .kc-keystat__num { color: var(--accent); }
+  .prose .kc-keystat__label { font-family: var(--font-ui); font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+  .prose pre { white-space: pre-wrap; word-break: break-word; }
+  .prose .kc-chart { overflow-x: auto; }
+  .prose .table-scroll { overflow-x: auto; }
+  .prose .table-scroll table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .prose .table-scroll th, .prose .table-scroll td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: left; }
+  @media (max-width: 640px) { .prose .kc-keystat { grid-template-columns: 1fr; } .prose .kc-keystat__num { font-size: 34px; } }
+</style>

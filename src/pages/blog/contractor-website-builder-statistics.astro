@@ -1,0 +1,174 @@
+---
+import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
+import { D, R, int, pct, charts, chartCss, platforms, builders, wpTrades, schemaBy, viewportBy, PAGE_URL, ASSET_DIR, STUDY_NAME } from '../../data/research/crawl/contractor-website-builder-statistics-charts.mjs';
+import { SITE_URL } from '../../data/research/oc-study-kit.mjs';
+
+// Release date. The release script rewrites this line; posts.js reads it for the byline.
+const PUBLISHED = '2026-12-24';
+
+const wp = R('09-C07'), unk = R('09-C08'), sampled = R('09-C01');
+const get = (a, k) => a.find((x) => x.key === k);
+const duda = get(platforms, 'Duda'), wix = get(platforms, 'Wix'), gd = get(platforms, 'GoDaddy Website Builder'), sq = get(platforms, 'Squarespace');
+const sDuda = get(schemaBy, 'Duda'), sWp = get(schemaBy, 'WordPress'), sWix = get(schemaBy, 'Wix');
+const vUnk = get(viewportBy, 'Other/unknown'), vWp = get(viewportBy, 'WordPress');
+const noVp = (x) => pct(100 - x.v);
+const hv = wpTrades[0], el = wpTrades[wpTrades.length - 1];
+
+const title = 'Contractor Website Builder Statistics (3,466 Sites)';
+const heading = `We Checked ${int(wp.n)} Contractor Websites: ${pct(wp.value)}% Run on WordPress`;
+if (!title.includes(int(wp.n))) throw new Error('title out of sync with results.csv');
+const description = `${pct(wp.value)}% of ${int(wp.n)} US contractor websites run on WordPress; Duda, Wix, GoDaddy and Squarespace follow. Platform share, schema and mobile data.`;
+const ch = Object.fromEntries(charts.map((c) => [c.id, c]));
+const OG = `${SITE_URL}${ASSET_DIR}/${D.slug}-og.png`;
+const BANNER = `${ASSET_DIR}/${D.slug}-banner.png`;
+const CARD = `${ASSET_DIR}/${D.slug}-key-stat.png`;
+const CSV = `/research/${D.slug}.csv`;
+const year = PUBLISHED.slice(0, 4);
+const embed = `<a href="${PAGE_URL}"><img src="${SITE_URL}${ASSET_DIR}/${ch['chart-platforms'].file}" alt="${ch['chart-platforms'].alt}" width="1200"></a>\n<p>Source: <a href="${PAGE_URL}">${STUDY_NAME} by OnwardCraft</a></p>`;
+const citation = `OnwardCraft. (${year}). ${title}. OnwardCraft. ${PAGE_URL}`;
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, alternativeHeadline: heading, description, image: OG,
+    author: { '@type': 'Organization', name: 'The OnwardCraft Desk', url: `${SITE_URL}/about/` },
+    publisher: { '@type': 'Organization', name: 'OnwardCraft', logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` } },
+    datePublished: PUBLISHED, dateModified: PUBLISHED, mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
+    about: ['Website builders', 'Contractor websites', 'WordPress'] },
+  { '@context': 'https://schema.org', '@type': 'Dataset', name: `${STUDY_NAME}: platforms behind ${int(wp.n)} US contractor websites`,
+    description: `Share of US plumbing, HVAC, roofing and electrical websites by website platform (WordPress, Duda, Wix, GoDaddy Website Builder, Squarespace, Webflow, Weebly and others), by trade, plus LocalBusiness schema and mobile viewport rates by platform, from a random sample of Overture Maps Places release ${D.release} websites crawled ${D.crawled}. Aggregate figures only; no business is named.`,
+    url: PAGE_URL, creator: { '@type': 'Organization', name: 'OnwardCraft', url: `${SITE_URL}/` }, spatialCoverage: 'United States', temporalCoverage: D.crawled, datePublished: PUBLISHED,
+    variableMeasured: ['Website platform share', 'LocalBusiness schema rate by platform', 'Mobile viewport rate by platform'],
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE_URL}${CSV}` }] },
+];
+const toc = [
+  ['answers', 'Quick answers'],
+  ['finding-1', `1. ${pct(wp.value)}% run on WordPress`],
+  ['finding-2', `2. Hosted builders: ${pct(builders.v)}% combined`],
+  ['finding-3', '3. HVAC sites use WordPress most'],
+  ['finding-4', '4. Duda sites carry LocalBusiness schema most'],
+  ['finding-5', '5. Unidentified platforms miss the mobile tag'],
+  ['methods', 'How we did this'],
+  ['use-the-data', 'Download, cite and embed'],
+];
+const fig = (id) => ch[id];
+---
+
+<BlogPostLayout title={title} heading={heading} description={description} category="Local SEO" tags={['Website builders', 'Contractor websites', 'Original research']} schema={schema} ogImage={OG} noYear>
+<style is:inline set:html={chartCss}></style>
+
+<img class="kc-banner" src={BANNER} alt={`Contractor website builder statistics: ${pct(wp.value)}% of ${int(wp.n)} websites run on WordPress`} width="1200" height="675" decoding="async" />
+
+<p class="lead">Which platform does a typical plumber, HVAC company, roofer or electrician build its website on? OnwardCraft drew a random sample of {int(sampled.value)} US contractor websites from open business-listing data, read the {int(wp.n)} that loaded, and identified the platform from each homepage's code. <strong>{pct(wp.value)}%</strong> run on WordPress. The rest of the market, and what each platform tends to get right, follows; the method box explains what counted.</p>
+
+<div class="callout callout-info">
+<p><strong>How we did this</strong></p>
+<p>Sample: {int(sampled.value)} single-location contractor websites from Overture Maps Places release {D.release}, 1,500 per trade. Crawl: {D.crawled}, homepage HTML, robots.txt respected. Platform: identified from platform-specific file paths in the HTML. {pct(unk.value)}% of sites could not be matched to a named platform. <a href="#methods">Full method</a> · <a href={CSV} download>Download the data (CSV)</a></p>
+</div>
+
+<div class="kc-keystat" role="group" aria-label="Featured statistic">
+  <div class="kc-keystat__item is-hl"><span class="kc-keystat__num">{pct(wp.value)}%</span><span class="kc-keystat__label">of US contractor websites run on WordPress ({int(wp.count)} of {int(wp.n)})</span></div>
+  <div class="kc-keystat__item"><span class="kc-keystat__num">{pct(builders.v)}%</span><span class="kc-keystat__label">run on a hosted builder: Duda, Wix, GoDaddy, Squarespace, Webflow or Weebly</span></div>
+</div>
+
+<h2 id="summary">Key findings</h2>
+<ul>
+  <li>In OnwardCraft's December 2026 crawl, <strong>{pct(wp.value)}%</strong> of {int(wp.n)} US contractor websites ran on WordPress.</li>
+  <li>Hosted website builders together accounted for <strong>{pct(builders.v)}%</strong>: Duda {pct(duda.v)}%, Wix {pct(wix.v)}%, GoDaddy {pct(gd.v)}%, Squarespace {pct(sq.v)}%.</li>
+  <li>HVAC websites used WordPress most often (<strong>{pct(hv.v)}%</strong>); electrical contractors least ({pct(el.v)}%).</li>
+  <li>Duda sites carried LocalBusiness structured data on <strong>{pct(sDuda.v)}%</strong> of homepages, against {pct(sWp.v)}% on WordPress.</li>
+  <li>Of contractor websites whose platform OnwardCraft could not identify, <strong>{noVp(vUnk)}%</strong> lacked a mobile viewport tag in its December 2026 crawl, against {noVp(vWp)}% on WordPress.</li>
+</ul>
+
+<figure class="kc-fig kc-fig--card">
+  <img src={CARD} alt={`${pct(wp.value)}% of US contractor websites run on WordPress; ${pct(builders.v)}% on hosted builders`} width="1200" height="630" loading="lazy" decoding="async" />
+  <figcaption>Key-stat card. <a href={CARD} download>Download PNG</a></figcaption>
+</figure>
+
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ol>{toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol></nav>
+
+<h2 id="answers">Quick Answers: Common Questions About Contractor Website Platforms</h2>
+<h3>What platform do most contractor websites use?</h3>
+<p>WordPress: {pct(wp.value)}% of {int(wp.n)} US plumbing, HVAC, roofing and electrical websites ran on it in OnwardCraft's December 2026 crawl.</p>
+<h3>How many contractor websites are built on Wix?</h3>
+<p>{pct(wix.v)}% of {int(wp.n)} US contractor websites were built on Wix in OnwardCraft's December 2026 crawl, behind WordPress ({pct(wp.value)}%) and Duda ({pct(duda.v)}%).</p>
+<h3>What share of contractor websites use a website builder?</h3>
+<p>{pct(builders.v)}% of {int(wp.n)} US contractor websites ran on a hosted builder (Duda, Wix, GoDaddy, Squarespace, Webflow or Weebly) in OnwardCraft's December 2026 crawl.</p>
+
+<h2 id="finding-1">1. {pct(wp.value)}% of Contractor Websites Run on WordPress</h2>
+<p>Contractors choosing a website, and the agencies building them, usually start with the question of platform. We wanted the actual split for the trades.</p>
+<p>OnwardCraft found that <strong>{pct(wp.value)}%</strong> of {int(wp.n)} US contractor websites ({int(wp.count)} sites) run on WordPress, more than the next four named platforms combined.</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-platforms').html()} /><figcaption>Platform share of coded contractor websites. <a href={`${ASSET_DIR}/${fig('chart-platforms').file}`} download>Download PNG</a></figcaption></figure>
+<p>A further {pct(unk.value)}% of sites showed no recognisable platform signature: custom builds, platforms we did not test for, or sites that hide their generator. The WordPress share is therefore a floor rather than a ceiling.</p>
+
+<h2 id="finding-2">2. Hosted Builders Account for {pct(builders.v)}% Combined</h2>
+<p>Hosted builders bundle the site and its hosting in one subscription, so the owner does not manage software updates.</p>
+<p>Together, Duda (<strong>{pct(duda.v)}%</strong>), Wix ({pct(wix.v)}%), GoDaddy Website Builder ({pct(gd.v)}%), Squarespace ({pct(sq.v)}%), Webflow and Weebly accounted for <strong>{pct(builders.v)}%</strong> of {int(wp.n)} contractor websites.</p>
+<p>Duda ranks second among named platforms, ahead of Wix, GoDaddy and Squarespace. Webflow and Weebly each hold about one per cent.</p>
+
+<h2 id="finding-3">3. HVAC Websites Use WordPress Most Often ({pct(hv.v)}%)</h2>
+<p>We split the platform data by trade to see whether any trade leans on one platform.</p>
+<p><strong>{pct(hv.v)}%</strong> of {int(hv.n)} HVAC websites ran on WordPress, against {pct(wpTrades[1].v)}% for roofing, {pct(wpTrades[2].v)}% for plumbing and <strong>{pct(el.v)}%</strong> for electrical.</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-trades').html()} /><figcaption>WordPress share by trade. <a href={`${ASSET_DIR}/${fig('chart-trades').file}`} download>Download PNG</a></figcaption></figure>
+<p>The spread is about eight points. Across all four trades WordPress is the most common platform.</p>
+
+<h2 id="finding-4">4. Duda Sites Carry LocalBusiness Schema Most Often ({pct(sDuda.v)}%)</h2>
+<p>LocalBusiness structured data tells search engines a site's business name, address and phone in a machine-readable form; Google documents it in its <a href="https://developers.google.com/search/docs/appearance/structured-data/local-business" target="_blank" rel="noopener noreferrer">structured data guide</a>.</p>
+<p><strong>{pct(sDuda.v)}%</strong> of {int(sDuda.n)} Duda contractor homepages carried LocalBusiness-type schema, against {pct(sWix.v)}% on Wix and <strong>{pct(sWp.v)}%</strong> on WordPress.</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-schema').html()} /><figcaption>LocalBusiness schema by platform. <a href={`${ASSET_DIR}/${fig('chart-schema').file}`} download>Download PNG</a></figcaption></figure>
+<p>The crawl shows the difference but not its cause; on WordPress, structured data depends on the theme and plugins each site uses. Our <a href="/blog/local-seo-tips-contractors/">local SEO guide for contractors</a> covers the basics.</p>
+
+<h2 id="finding-5">5. {noVp(vUnk)}% of Unidentified-Platform Sites Lack a Mobile Viewport Tag</h2>
+<p>A viewport tag tells phones to fit the page to the screen. Without it, a site shows as a shrunken desktop page.</p>
+<p>Among {int(vUnk.n)} contractor websites with no identifiable platform, <strong>{noVp(vUnk)}%</strong> had no viewport tag, against {noVp(vWp)}% on WordPress and none on Duda or Wix.</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-viewport').html()} /><figcaption>Share of homepages with a mobile viewport tag, by platform. <a href={`${ASSET_DIR}/${fig('chart-viewport').file}`} download>Download PNG</a></figcaption></figure>
+<p>A missing viewport tag is one of the simplest checks a contractor can run on their own site: view the page source and search for "viewport".</p>
+
+<h2 id="methods">How We Did This</h2>
+<h3>Sample and crawl</h3>
+<p>From the Overture Maps Foundation's Places theme, <a href={`https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/${D.release}/theme=places/type=place/`} target="_blank" rel="noopener noreferrer">release {D.release}</a>, we took US plumbing, HVAC, roofing and electrical listings with a website, removed chain and directory websites, and drew 1,500 per trade at random. On {D.crawled} we fetched each homepage, honouring robots.txt. {int(wp.n)} sites were read and coded; {int(R('09-C03').value)} did not load and {int(R('09-C05').value)} were parked or empty.</p>
+<h3>Platform rule</h3>
+<p>Each homepage was matched against platform-specific asset paths and markers in its HTML (for example wp-content for WordPress, static.wixstatic.com for Wix, cdn-website.com for Duda). A site matching none was recorded as "Other/unknown".</p>
+<h3>Limitations</h3>
+<ul>
+  <li>Only server-delivered HTML was read; content added later by JavaScript is not seen.</li>
+  <li>Some WordPress sites hide their signature, so the WordPress share is a minimum.</li>
+  <li>Breakdowns by platform include only platforms with at least 100 coded sites.</li>
+</ul>
+<h3>Use of AI</h3>
+<p>An AI assistant (Claude, by Anthropic) wrote the sampling, crawling and coding scripts. Every figure on this page is read from the study's results file when the page is built.</p>
+
+<h2 id="use-the-data">Download, Cite and Embed</h2>
+<p>You are free to use these charts and figures with a link to this page.</p>
+<ul>
+  <li><a href={CSV} download>Download the data (CSV)</a>.</li>
+  <li>Charts: the "Download PNG" link under each chart. <a href={CARD} download>Key-stat card (PNG)</a>.</li>
+</ul>
+<h3>Cite this study</h3>
+<pre><code>{citation}</code></pre>
+<h3>Embed the main chart</h3>
+<pre><code>{embed}</code></pre>
+<h3>Sources</h3>
+<ul>
+  <li>Overture Maps Foundation, <a href="https://docs.overturemaps.org/guides/places" target="_blank" rel="noopener noreferrer">Places guide</a>.</li>
+  <li>Google Search Central, <a href="https://developers.google.com/search/docs/appearance/structured-data/local-business" target="_blank" rel="noopener noreferrer">LocalBusiness structured data</a>.</li>
+</ul>
+<p>More data from the desk: <a href="/blog/keyword-stuffed-business-name-statistics/">keyword-stuffed business name statistics</a> and <a href="/blog/home-service-seo-statistics/">home service SEO statistics</a>.</p>
+<p>What is your main takeaway from this data? <a href="/contact/">Tell the desk</a>; we read every message.</p>
+</BlogPostLayout>
+<style is:global>
+  .prose .kc-banner { width: 100%; height: auto; border-radius: var(--radius); margin: 0 0 28px; display: block; }
+  .prose .kc-fig { margin: 30px 0 34px; }
+  .prose .kc-fig > img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: var(--radius); }
+  .prose .kc-fig figcaption { font-family: var(--font-ui); font-size: 14px; line-height: 1.5; color: var(--ink-3); margin-top: 10px; }
+  .prose .kc-fig figcaption a { font-weight: 600; white-space: nowrap; }
+  .prose .kc-keystat { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 8px 0 36px; }
+  .prose .kc-keystat__item { background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+  .prose .kc-keystat__item.is-hl { background: var(--accent-soft); border-color: transparent; }
+  .prose .kc-keystat__num { font-family: var(--font-display); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -0.02em; color: var(--ink-2); }
+  .prose .kc-keystat__item.is-hl .kc-keystat__num { color: var(--accent); }
+  .prose .kc-keystat__label { font-family: var(--font-ui); font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+  .prose pre { white-space: pre-wrap; word-break: break-word; }
+  .prose .kc-chart { overflow-x: auto; }
+  .prose .table-scroll { overflow-x: auto; }
+  .prose .table-scroll table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .prose .table-scroll th, .prose .table-scroll td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: left; }
+  @media (max-width: 640px) { .prose .kc-keystat { grid-template-columns: 1fr; } .prose .kc-keystat__num { font-size: 34px; } }
+</style>

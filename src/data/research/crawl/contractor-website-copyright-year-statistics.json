@@ -1,0 +1,538 @@
+{
+ "slug": "contractor-website-copyright-year-statistics",
+ "release": "2026-11-18.0",
+ "crawled": "2026-12-23",
+ "rows": {
+  "08-C01": {
+   "id": "08-C01",
+   "metric": "sample_national_sampled",
+   "value": 5969,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 5969
+  },
+  "08-C02": {
+   "id": "08-C02",
+   "metric": "sample_coded",
+   "value": 3466,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 3466
+  },
+  "08-C03": {
+   "id": "08-C03",
+   "metric": "sample_unreachable",
+   "value": 1799,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 1799
+  },
+  "08-C04": {
+   "id": "08-C04",
+   "metric": "sample_robots_disallow",
+   "value": 89,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 89
+  },
+  "08-C05": {
+   "id": "08-C05",
+   "metric": "sample_parked_or_empty",
+   "value": 448,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 448
+  },
+  "08-C06": {
+   "id": "08-C06",
+   "metric": "sample_non_contractor",
+   "value": 167,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 167
+  },
+  "08-C07": {
+   "id": "08-C07",
+   "metric": "has_copyright_year",
+   "value": 69.47,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 2408
+  },
+  "08-C08": {
+   "id": "08-C08",
+   "metric": "copyright_year_dist",
+   "value": 0.04,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "1904",
+   "count": 1
+  },
+  "08-C09": {
+   "id": "08-C09",
+   "metric": "copyright_year_dist",
+   "value": 0.04,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "1992",
+   "count": 1
+  },
+  "08-C10": {
+   "id": "08-C10",
+   "metric": "copyright_year_dist",
+   "value": 0.08,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "1997",
+   "count": 2
+  },
+  "08-C11": {
+   "id": "08-C11",
+   "metric": "copyright_year_dist",
+   "value": 0.12,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "2001",
+   "count": 3
+  },
+  "08-C12": {
+   "id": "08-C12",
+   "metric": "copyright_year_dist",
+   "value": 0.04,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "2002",
+   "count": 1
+  },
+  "08-C13": {
+   "id": "08-C13",
+   "metric": "copyright_year_dist",
+   "value": 0.08,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "2006",
+   "count": 2
+  },
+  "08-C14": {
+   "id": "08-C14",
+   "metric": "copyright_year_dist",
+   "value": 0.12,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "2008",
+   "count": 3
+  },
+  "08-C15": {
+   "id": "08-C15",
+   "metric": "copyright_year_dist",
+   "value": 0.17,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "2009",
+   "count": 4
+  },
+  "08-C16": {
+   "id": "08-C16",
+   "metric": "copyright_year_dist",
+   "value": 0.25,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "2010",
+   "count": 6
+  },
+  "08-C17": {
+   "id": "08-C17",
+   "metric": "copyright_year_dist",
+   "value": 0.12,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "2011",
+   "count": 3
+  },
+  "08-C18": {
+   "id": "08-C18",
+   "metric": "copyright_year_dist",
+   "value": 0.37,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "2012",
+   "count": 9
+  },
+  "08-C19": {
+   "id": "08-C19",
+   "metric": "copyright_year_dist",
+   "value": 0.54,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "2013",
+   "count": 13
+  },
+  "08-C20": {
+   "id": "08-C20",
+   "metric": "copyright_year_dist",
+   "value": 0.29,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "2014",
+   "count": 7
+  },
+  "08-C21": {
+   "id": "08-C21",
+   "metric": "copyright_year_dist",
+   "value": 0.17,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "2015",
+   "count": 4
+  },
+  "08-C22": {
+   "id": "08-C22",
+   "metric": "copyright_year_dist",
+   "value": 0.71,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "2016",
+   "count": 17
+  },
+  "08-C23": {
+   "id": "08-C23",
+   "metric": "copyright_year_dist",
+   "value": 1.33,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "2017",
+   "count": 32
+  },
+  "08-C24": {
+   "id": "08-C24",
+   "metric": "copyright_year_dist",
+   "value": 1.87,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "2018",
+   "count": 45
+  },
+  "08-C25": {
+   "id": "08-C25",
+   "metric": "copyright_year_dist",
+   "value": 1.37,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "2019",
+   "count": 33
+  },
+  "08-C26": {
+   "id": "08-C26",
+   "metric": "copyright_year_dist",
+   "value": 1.83,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "2020",
+   "count": 44
+  },
+  "08-C27": {
+   "id": "08-C27",
+   "metric": "copyright_year_dist",
+   "value": 2.41,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "2021",
+   "count": 58
+  },
+  "08-C28": {
+   "id": "08-C28",
+   "metric": "copyright_year_dist",
+   "value": 2.37,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "2022",
+   "count": 57
+  },
+  "08-C29": {
+   "id": "08-C29",
+   "metric": "copyright_year_dist",
+   "value": 3.28,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "2023",
+   "count": 79
+  },
+  "08-C30": {
+   "id": "08-C30",
+   "metric": "copyright_year_dist",
+   "value": 4.03,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "2024",
+   "count": 97
+  },
+  "08-C31": {
+   "id": "08-C31",
+   "metric": "copyright_year_dist",
+   "value": 7.77,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "2025",
+   "count": 187
+  },
+  "08-C32": {
+   "id": "08-C32",
+   "metric": "copyright_year_dist",
+   "value": 70.39,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "2026",
+   "count": 1695
+  },
+  "08-C33": {
+   "id": "08-C33",
+   "metric": "copyright_year_dist",
+   "value": 0.21,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "2027",
+   "count": 5
+  },
+  "08-C34": {
+   "id": "08-C34",
+   "metric": "copyright_current_2026_or_later",
+   "value": 70.6,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "all",
+   "count": 1700
+  },
+  "08-C35": {
+   "id": "08-C35",
+   "metric": "copyright_current_2026_or_later",
+   "value": 68.05,
+   "n": 601,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 409
+  },
+  "08-C36": {
+   "id": "08-C36",
+   "metric": "copyright_current_2026_or_later",
+   "value": 74.38,
+   "n": 640,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 476
+  },
+  "08-C37": {
+   "id": "08-C37",
+   "metric": "copyright_current_2026_or_later",
+   "value": 72.79,
+   "n": 588,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 428
+  },
+  "08-C38": {
+   "id": "08-C38",
+   "metric": "copyright_current_2026_or_later",
+   "value": 66.84,
+   "n": 579,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 387
+  },
+  "08-C39": {
+   "id": "08-C39",
+   "metric": "copyright_2025",
+   "value": 7.77,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "all",
+   "count": 187
+  },
+  "08-C40": {
+   "id": "08-C40",
+   "metric": "copyright_2025",
+   "value": 9.15,
+   "n": 601,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 55
+  },
+  "08-C41": {
+   "id": "08-C41",
+   "metric": "copyright_2025",
+   "value": 6.56,
+   "n": 640,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 42
+  },
+  "08-C42": {
+   "id": "08-C42",
+   "metric": "copyright_2025",
+   "value": 7.48,
+   "n": 588,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 44
+  },
+  "08-C43": {
+   "id": "08-C43",
+   "metric": "copyright_2025",
+   "value": 7.94,
+   "n": 579,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 46
+  },
+  "08-C44": {
+   "id": "08-C44",
+   "metric": "copyright_2024_or_earlier",
+   "value": 21.64,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "all",
+   "count": 521
+  },
+  "08-C45": {
+   "id": "08-C45",
+   "metric": "copyright_2024_or_earlier",
+   "value": 22.8,
+   "n": 601,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 137
+  },
+  "08-C46": {
+   "id": "08-C46",
+   "metric": "copyright_2024_or_earlier",
+   "value": 19.06,
+   "n": 640,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 122
+  },
+  "08-C47": {
+   "id": "08-C47",
+   "metric": "copyright_2024_or_earlier",
+   "value": 19.73,
+   "n": 588,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 116
+  },
+  "08-C48": {
+   "id": "08-C48",
+   "metric": "copyright_2024_or_earlier",
+   "value": 25.22,
+   "n": 579,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 146
+  },
+  "08-C49": {
+   "id": "08-C49",
+   "metric": "copyright_2022_or_earlier",
+   "value": 14.33,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "all",
+   "count": 345
+  },
+  "08-C50": {
+   "id": "08-C50",
+   "metric": "copyright_2022_or_earlier",
+   "value": 15.47,
+   "n": 601,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 93
+  },
+  "08-C51": {
+   "id": "08-C51",
+   "metric": "copyright_2022_or_earlier",
+   "value": 12.5,
+   "n": 640,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 80
+  },
+  "08-C52": {
+   "id": "08-C52",
+   "metric": "copyright_2022_or_earlier",
+   "value": 11.05,
+   "n": 588,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 65
+  },
+  "08-C53": {
+   "id": "08-C53",
+   "metric": "copyright_2022_or_earlier",
+   "value": 18.48,
+   "n": 579,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 107
+  },
+  "08-C54": {
+   "id": "08-C54",
+   "metric": "copyright_2019_or_earlier",
+   "value": 7.72,
+   "n": 2408,
+   "unit": "percent",
+   "segment": "all",
+   "count": 186
+  },
+  "08-C55": {
+   "id": "08-C55",
+   "metric": "copyright_2019_or_earlier",
+   "value": 8.49,
+   "n": 601,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 51
+  },
+  "08-C56": {
+   "id": "08-C56",
+   "metric": "copyright_2019_or_earlier",
+   "value": 6.41,
+   "n": 640,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 41
+  },
+  "08-C57": {
+   "id": "08-C57",
+   "metric": "copyright_2019_or_earlier",
+   "value": 5.61,
+   "n": 588,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 33
+  },
+  "08-C58": {
+   "id": "08-C58",
+   "metric": "copyright_2019_or_earlier",
+   "value": 10.54,
+   "n": 579,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 61
+  },
+  "08-C59": {
+   "id": "08-C59",
+   "metric": "median_copyright_year",
+   "value": 2026,
+   "n": 2408,
+   "unit": "year",
+   "segment": "all",
+   "count": 0
+  }
+ }
+}

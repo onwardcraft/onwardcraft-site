@@ -1,0 +1,217 @@
+---
+import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
+import { D, R, int, pct, charts, chartCss, PAGE_URL, ASSET_DIR, STUDY_NAME } from '../../data/research/crawl/contractor-website-pricing-statistics-charts.mjs';
+import { SITE_URL } from '../../data/research/oc-study-kit.mjs';
+
+// Release date. The release script rewrites this line; posts.js reads it for the byline.
+const PUBLISHED = '2026-12-24';
+
+const sampled = R('01-C01'), coded = R('01-C02'), unreach = R('01-C03');
+const price = R('01-C07'), none = R('01-C22'), finOnly = R('01-C17'), coupOnly = R('01-C12');
+const pl = R('01-C08'), hv = R('01-C09'), rf = R('01-C10'), el = R('01-C11');
+const hvFinOnly = R('01-C19'), rfFinOnly = R('01-C20');
+const finAny = R('01-C37'), finHv = R('01-C39'), finRf = R('01-C40'), finPl = R('01-C38'), finEl = R('01-C41');
+const coupAny = R('01-C42'), coupHv = R('01-C44'), coupPl = R('01-C43'), coupRf = R('01-C45'), coupEl = R('01-C46');
+const feAll = R('01-C32'), fePl = R('01-C33'), feHv = R('01-C34'), feRf = R('01-C35'), feEl = R('01-C36');
+const up = R('01-C27'), upPl = R('01-C28'), upHv = R('01-C29'), upRf = R('01-C30'), upEl = R('01-C31');
+const elNone = R('01-C26'), hvNone = R('01-C24');
+const val = R('01-V01');
+
+const title = 'Contractor Website Pricing Statistics: 3,466 Sites Checked';
+const heading = `We Checked ${int(coded.value)} Contractor Websites: Only ${pct(price.value)}% Show a Price`;
+if (!heading.includes(int(coded.value)) || !title.includes(int(coded.value))) throw new Error('title/H1 out of sync with results.csv');
+
+const description = `Only ${pct(price.value)}% of ${int(coded.value)} US plumbing, HVAC, roofing and electrical websites show a dollar price. ${pct(none.value)}% show no price, coupon or financing.`;
+const ch = Object.fromEntries(charts.map((c) => [c.id, c]));
+const OG = `${SITE_URL}${ASSET_DIR}/${D.slug}-og.png`;
+const BANNER = `${ASSET_DIR}/${D.slug}-banner.png`;
+const CARD = `${ASSET_DIR}/${D.slug}-key-stat.png`;
+const CSV = `/research/${D.slug}.csv`;
+const year = PUBLISHED.slice(0, 4);
+const embed = `<a href="${PAGE_URL}"><img src="${SITE_URL}${ASSET_DIR}/${ch['chart-categories'].file}" alt="${ch['chart-categories'].alt}" width="1200"></a>\n<p>Source: <a href="${PAGE_URL}">${STUDY_NAME} by OnwardCraft</a></p>`;
+const citation = `OnwardCraft. (${year}). ${title}. OnwardCraft. ${PAGE_URL}`;
+
+const schema = [
+  {
+    '@context': 'https://schema.org', '@type': 'Article', headline: title, alternativeHeadline: heading, description, image: OG,
+    author: { '@type': 'Organization', name: 'The OnwardCraft Desk', url: `${SITE_URL}/about/` },
+    publisher: { '@type': 'Organization', name: 'OnwardCraft', logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` } },
+    datePublished: PUBLISHED, dateModified: PUBLISHED, mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
+    about: ['Contractor websites', 'Price transparency', 'Home service marketing'],
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'Dataset',
+    name: `${STUDY_NAME}: prices, coupons and financing on ${int(coded.value)} US contractor websites`,
+    description: `Shares of US plumbing, HVAC, roofing and electrical websites that show a dollar price for a service, a coupon only, a financing offer only, or none of these, by trade, plus free-estimate offers and "upfront pricing" claims made without a price. Random sample of ${int(sampled.value)} single-location websites from Overture Maps Places release ${D.release}, crawled ${D.crawled}; ${int(coded.value)} could be read. Aggregate figures only; no business is named.`,
+    url: PAGE_URL, creator: { '@type': 'Organization', name: 'OnwardCraft', url: `${SITE_URL}/` },
+    isBasedOn: `https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/${D.release}/theme=places/type=place/`,
+    spatialCoverage: 'United States', temporalCoverage: D.crawled, datePublished: PUBLISHED,
+    variableMeasured: ['Share of websites showing a dollar price', 'Share with coupon only', 'Share with financing only', 'Share offering a free estimate'],
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE_URL}${CSV}` }],
+  },
+];
+
+const toc = [
+  ['answers', 'Quick answers'],
+  ['finding-1', `1. Only ${pct(price.value)}% show a dollar price`],
+  ['finding-2', `2. ${pct(none.value)}% show no price, coupon or financing`],
+  ['finding-3', '3. HVAC shows prices most, electricians least'],
+  ['finding-4', '4. Financing often stands in for a price'],
+  ['finding-5', '5. Coupons are the other stand-in'],
+  ['finding-6', '6. Roofers offer free estimates, not prices'],
+  ['finding-7', '7. "Upfront pricing" without a price'],
+  ['methods', 'How we did this'],
+  ['use-the-data', 'Download, cite and embed'],
+];
+const fig = (id) => ch[id];
+---
+
+<BlogPostLayout title={title} heading={heading} description={description} category="Local SEO" tags={['Contractor websites', 'Pricing', 'Original research', 'Conversion']} schema={schema} ogImage={OG} noYear>
+<style is:inline set:html={chartCss}></style>
+
+<img class="kc-banner" src={BANNER} alt={`Contractor website pricing statistics: ${pct(price.value)}% of ${int(coded.value)} US contractor websites show a dollar price`} width="1200" height="675" decoding="async" />
+
+<p class="lead">Homeowners say they want to see prices before they call, and trade publications have spent two years asking contractors to post them. We measured how many do. OnwardCraft drew a random sample of {int(sampled.value)} US plumbing, HVAC, roofing and electrical websites from open business-listing data, read the {int(coded.value)} that loaded, and found that <strong>{pct(price.value)}%</strong> show a dollar price for any service. The findings, by trade, are below; the method is in the box that follows.</p>
+
+<div class="callout callout-info">
+<p><strong>How we did this</strong></p>
+<p>Sample: {int(sampled.value)} single-location contractor websites, 1,500 per trade, drawn at random from Overture Maps Places release {D.release}. Crawl: {D.crawled}, homepage plus up to four linked pricing, specials, reviews, contact or about pages, robots.txt respected. Coded: {int(coded.value)} sites. A "price" is a dollar amount tied to a service or fee; coupons ("$50 off") and financing do not count. A hand-check of {int(val.n)} flagged sites found the rule right {pct(val.value)}% of the time. <a href="#methods">Full method</a> · <a href={CSV} download>Download the data (CSV)</a></p>
+</div>
+
+<div class="kc-keystat" role="group" aria-label="Featured statistic">
+  <div class="kc-keystat__item is-hl"><span class="kc-keystat__num">{pct(price.value)}%</span><span class="kc-keystat__label">of US contractor websites show a dollar price for a service ({int(price.count)} of {int(price.n)})</span></div>
+  <div class="kc-keystat__item"><span class="kc-keystat__num">{pct(none.value)}%</span><span class="kc-keystat__label">show no price, coupon or financing offer at all ({int(none.count)} of {int(none.n)})</span></div>
+</div>
+
+<h2 id="summary">Key findings</h2>
+<ul>
+  <li>In OnwardCraft's December 2026 crawl of {int(coded.value)} US contractor websites, <strong>{pct(price.value)}%</strong> showed a dollar price for a service.</li>
+  <li><strong>{pct(none.value)}%</strong> showed no price, no coupon and no financing offer anywhere on the pages we read.</li>
+  <li>HVAC websites showed a price most often (<strong>{pct(hv.value)}%</strong>); electrical contractors least often (<strong>{pct(el.value)}%</strong>).</li>
+  <li><strong>{pct(finOnly.value)}%</strong> of sites offered financing but no price, rising to <strong>{pct(hvFinOnly.value)}%</strong> of HVAC sites.</li>
+  <li><strong>{pct(coupOnly.value)}%</strong> showed a coupon or discount but no price.</li>
+  <li><strong>{pct(feRf.value)}%</strong> of roofing websites offered a free estimate or inspection; {pct(rf.value)}% showed a price.</li>
+  <li>OnwardCraft found that <strong>{pct(up.value)}%</strong> of {int(up.n)} contractor websites promised "upfront", "flat-rate" or "honest" pricing, or "no hidden fees", without showing a single dollar figure.</li>
+</ul>
+
+<figure class="kc-fig kc-fig--card">
+  <img src={CARD} alt={`${pct(price.value)}% of ${int(coded.value)} US contractor websites show a dollar price for a service`} width="1200" height="630" loading="lazy" decoding="async" />
+  <figcaption>Key-stat card. <a href={CARD} download>Download PNG</a></figcaption>
+</figure>
+
+<nav class="toc" aria-label="On this page">
+  <h2>On this page</h2>
+  <ol>{toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol>
+</nav>
+
+<h2 id="answers">Quick Answers: Common Questions About Contractor Pricing Online</h2>
+<h3>What percentage of contractors list prices on their website?</h3>
+<p>{pct(price.value)}% of {int(coded.value)} US plumbing, HVAC, roofing and electrical websites showed a dollar price for a service in OnwardCraft's December 2026 crawl.</p>
+<h3>Do HVAC companies post prices online?</h3>
+<p>More than other trades, but still a minority: {pct(hv.value)}% of {int(hv.n)} HVAC websites showed a dollar price, and {pct(finHv.value)}% mentioned financing (OnwardCraft, December 2026).</p>
+<h3>Do roofers show prices on their websites?</h3>
+<p>Rarely: {pct(rf.value)}% of {int(rf.n)} roofing websites showed a price, while {pct(feRf.value)}% offered a free estimate or inspection (OnwardCraft, December 2026).</p>
+<h3>How many contractor websites say "upfront pricing" but show no price?</h3>
+<p>{pct(up.value)}% of {int(up.n)} US contractor websites used upfront, flat-rate, honest or no-hidden-fees wording without any dollar figure, according to OnwardCraft's December 2026 crawl.</p>
+
+<h2 id="finding-1">1. Only {pct(price.value)}% of Contractor Websites Show a Dollar Price</h2>
+<p>Price transparency has become a talking point in the trades. In a 2026 survey reported by <a href="https://www.achrnews.com/articles/166935-mind-the-gap-data-shows-what-homeowners-are-missing-when-it-comes-to-hvac-pricing" target="_blank" rel="noopener noreferrer">ACHR News</a>, 74% of homeowners said they want contractors to list prices online, while 24% of contractors said they do.</p>
+<p>OnwardCraft's crawl of {int(coded.value)} US contractor websites found that <strong>{pct(price.value)}%</strong> ({int(price.count)} sites) show a dollar amount tied to a service or a fee, such as a service-call fee, a "starting at" price, a maintenance-plan price or a typical cost range. The rest show a coupon, a financing offer, or nothing that answers "what will this cost?".</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-categories').html()} /><figcaption>Each site is counted once, in the first category that applies. <a href={`${ASSET_DIR}/${fig('chart-categories').file}`} download>Download PNG</a></figcaption></figure>
+<p>The 24% survey figure and our {pct(price.value)}% measure different things: one is what contractors say about themselves, the other is what a visitor can see on the site today. Both point the same way. A homeowner comparing several local websites will, on these numbers, find a price on roughly one in eight.</p>
+
+<h2 id="finding-2">2. {pct(none.value)}% Show No Price, Coupon or Financing at All</h2>
+<p>Coupons and financing are the usual ways contractors hint at cost without committing to a number, so we counted them separately.</p>
+<p><strong>{pct(none.value)}%</strong> of the {int(none.n)} coded websites ({int(none.count)}) show none of the three: no dollar price, no coupon and no financing offer on the homepage or the pricing, specials, reviews, contact and about pages we read. Among electrical contractors the share is <strong>{pct(elNone.value)}%</strong>; among HVAC companies it is {pct(hvNone.value)}%.</p>
+<p>For these sites, the phone call or the contact form is the only route to any cost information. That may suit jobs that need a site visit, but it also means the website does nothing to qualify a lead before it arrives.</p>
+
+<h2 id="finding-3">3. HVAC Websites Show Prices Most Often ({pct(hv.value)}%), Electricians Least ({pct(el.value)}%)</h2>
+<p>Trades differ in how standard their jobs are. A furnace tune-up or a drain cleaning is easier to price in advance than a rewire or a roof.</p>
+<p>By trade, <strong>{pct(hv.value)}%</strong> of {int(hv.n)} HVAC websites show a price, followed by plumbing at <strong>{pct(pl.value)}%</strong>, roofing at <strong>{pct(rf.value)}%</strong> and electrical at <strong>{pct(el.value)}%</strong>.</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-trades').html()} /><figcaption>Share of coded sites in each trade with a dollar price for a service. <a href={`${ASSET_DIR}/${fig('chart-trades').file}`} download>Download PNG</a></figcaption></figure>
+<p>The HVAC lead is consistent with the trade's use of maintenance plans and tune-up specials, which usually carry a stated price. Roofing prices, when they appear, are mostly cost ranges per square or per home rather than a firm quote.</p>
+
+<h2 id="finding-4">4. Financing Often Stands In for a Price, Especially in HVAC</h2>
+<p>Financing lets a contractor talk about affordability without naming a total,.</p>
+<p><strong>{pct(finAny.value)}%</strong> of coded websites mention financing, payment plans or 0% APR. In HVAC the figure is <strong>{pct(finHv.value)}%</strong>, then roofing {pct(finRf.value)}%, plumbing {pct(finPl.value)}% and electrical {pct(finEl.value)}%. For <strong>{pct(hvFinOnly.value)}%</strong> of HVAC sites and {pct(rfFinOnly.value)}% of roofing sites, financing is the only cost-related information shown.</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-financing').html()} /><figcaption>Any financing mention, with or without a price. <a href={`${ASSET_DIR}/${fig('chart-financing').file}`} download>Download PNG</a></figcaption></figure>
+<p>A monthly payment answers a different question from a price. It tells the visitor the job can be spread out, not what the job costs.</p>
+
+<h2 id="finding-5">5. Coupons Are the Other Stand-In: {pct(coupOnly.value)}% Show a Discount but No Price</h2>
+<p>"$50 off any repair" is a familiar line on trade websites. It signals value but, on its own, says nothing about the starting price.</p>
+<p><strong>{pct(coupOnly.value)}%</strong> of coded websites show a coupon or discount and no price. Counting every site with a coupon, specials page or "% off" offer, the share is <strong>{pct(coupAny.value)}%</strong>, led by HVAC at {pct(coupHv.value)}% and plumbing at {pct(coupPl.value)}%, against {pct(coupRf.value)}% for roofing and {pct(coupEl.value)}% for electrical.</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-coupons').html()} /><figcaption>Any coupon, "$ off", "% off" or specials offer. <a href={`${ASSET_DIR}/${fig('chart-coupons').file}`} download>Download PNG</a></figcaption></figure>
+<p>Coupons cluster in the trades with repeat, smaller-ticket work, which is also where stated prices are most common.</p>
+
+<h2 id="finding-6">6. {pct(feRf.value)}% of Roofing Websites Offer a Free Estimate; {pct(rf.value)}% Show a Price</h2>
+<p>For large, variable jobs, the free estimate is the standard first step, and it is often the main call to action.</p>
+<p><strong>{pct(feRf.value)}%</strong> of {int(feRf.n)} roofing websites offer a free estimate, quote or inspection. Across all four trades the share is <strong>{pct(feAll.value)}%</strong>: HVAC {pct(feHv.value)}%, plumbing {pct(fePl.value)}% and electrical {pct(feEl.value)}%.</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-estimate').html()} /><figcaption>Free-estimate offers next to stated prices, by trade. <a href={`${ASSET_DIR}/${fig('chart-estimate').file}`} download>Download PNG</a></figcaption></figure>
+<p>The free estimate and the posted price are not either-or: some roofing sites publish a typical cost per square and still book an inspection. Those that do give the visitor a reference point before the salesperson arrives.</p>
+
+<h2 id="finding-7">7. {pct(up.value)}% Promise "Upfront Pricing" Without Showing a Price</h2>
+<p>"Upfront pricing" usually means the customer gets a fixed quote before work starts, not that prices are published. On a website, though, the phrase sits next to the question visitors came with.</p>
+<p>OnwardCraft found that <strong>{pct(up.value)}%</strong> of {int(up.n)} coded contractor websites ({int(up.count)}) use "upfront", "flat-rate", "transparent" or "honest" pricing, or "no hidden fees", without showing any dollar figure. Plumbing websites do this most often (<strong>{pct(upPl.value)}%</strong>), then HVAC ({pct(upHv.value)}%), electrical ({pct(upEl.value)}%) and roofing ({pct(upRf.value)}%).</p>
+<figure class="kc-fig"><Fragment set:html={fig('chart-upfront').html()} /><figcaption>Pricing promises made on sites with no dollar price. <a href={`${ASSET_DIR}/${fig('chart-upfront').file}`} download>Download PNG</a></figcaption></figure>
+<p>These sites already make the transparency claim. Adding one example price, such as a service-call fee or a typical range, would let the page back it up. Our guides to <a href="/blog/local-seo-tips-contractors/">local SEO for contractors</a> and <a href="/blog/website-speed-lead-generation-study/">website speed and leads</a> cover other on-site fixes.</p>
+
+<h2 id="methods">How We Did This</h2>
+<figure class="kc-fig"><Fragment set:html={fig('chart-flow').html()} /><figcaption>How the sample of websites was built. <a href={`${ASSET_DIR}/${fig('chart-flow').file}`} download>Download PNG</a></figcaption></figure>
+<h3>Sample</h3>
+<p>We used the Overture Maps Foundation's Places theme, <a href={`https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/${D.release}/theme=places/type=place/`} target="_blank" rel="noopener noreferrer">release {D.release}</a>. From US listings whose primary category is plumbing, HVAC, roofing or electrician, open or unknown status, with a website, we removed websites shared by more than one listing (chains and franchises) and directory or social-media addresses. That left 110,499 eligible single-location websites. We drew 1,500 per trade at random with a fixed seed: {int(sampled.value)} websites after joining back to the listing data.</p>
+<h3>Crawl</h3>
+<p>On {D.crawled} we fetched each site's homepage and up to four same-site pages whose link text or address named pricing, cost, specials, coupons, reviews, contact, about, license or services. The crawler identified itself, honoured robots.txt and waited at least one second between requests to the same site. It did not run JavaScript. {int(coded.value)} sites were read and coded; {int(unreach.value)} did not load or blocked automated visitors, and the rest were parked, empty, not a contractor or excluded by robots.txt.</p>
+<h3>Rules</h3>
+<ul>
+  <li><strong>Price shown:</strong> a dollar amount next to service or fee words (service call, diagnostic, tune-up, starting at, per square, installation, plan, membership and similar). Amounts next to "off", "save", rebate, financing, monthly payment, referral or reward words are not prices.</li>
+  <li><strong>Coupon:</strong> "$ off", "% off", coupon or specials offers. <strong>Financing:</strong> financing, payment plans, 0% APR or a named lender.</li>
+  <li>Each site falls in one category in this order: price, coupon only, financing only, none.</li>
+</ul>
+<h3>Validation</h3>
+<p>We read the matched text for {int(val.n)} randomly drawn sites flagged as showing a price. {int(val.count)} were real service prices or cost ranges ({pct(val.value)}%). The others were a savings claim, two prices quoted inside customer reviews, a car dealer, an anecdote, a referral reward and a financing range. The headline share is therefore likely to be slightly high, not low.</p>
+<h3>Limitations</h3>
+<ul>
+  <li>We read up to five pages per site, so a price on a deeper page can be missed.</li>
+  <li>Sites that block automated visitors ({int(unreach.value)} did not load for us) are not in the coded total and may differ.</li>
+  <li>Prices shown only by JavaScript widgets are not seen.</li>
+  <li>A cost range ("most installs run $2,500 to $6,000") counts as a price; it is not a quote.</li>
+</ul>
+<h3>Use of AI</h3>
+<p>An AI assistant (Claude, by Anthropic) wrote the sampling, crawling and coding scripts and read the validation sample. Every figure on this page is read from the study's results file when the page is built.</p>
+
+<h2 id="use-the-data">Download, Cite and Embed</h2>
+<p>You are free to use these charts and figures with a link to this page.</p>
+<ul>
+  <li><a href={CSV} download>Download the data (CSV)</a>: every share and count on this page, by trade.</li>
+  <li>Charts: the "Download PNG" link under each chart. <a href={CARD} download>Key-stat card (PNG)</a>.</li>
+</ul>
+<h3>Cite this study</h3>
+<pre><code>{citation}</code></pre>
+<h3>Embed the main chart</h3>
+<pre><code>{embed}</code></pre>
+<h3>Sources</h3>
+<ul>
+  <li>Overture Maps Foundation, Places theme, release {D.release}: <a href="https://docs.overturemaps.org/guides/places" target="_blank" rel="noopener noreferrer">places guide</a>.</li>
+  <li>ACHR News, <a href="https://www.achrnews.com/articles/166935-mind-the-gap-data-shows-what-homeowners-are-missing-when-it-comes-to-hvac-pricing" target="_blank" rel="noopener noreferrer">Mind the gap: data shows what homeowners are missing when it comes to HVAC pricing</a> (November 2026).</li>
+  <li>Contracting Business, <a href="https://www.contractingbusiness.com/residential-hvac/article/55337089/hvac-pricing-goes-public-transparency-becomes-the-new-competitive-edge" target="_blank" rel="noopener noreferrer">HVAC pricing goes public</a> (January 2026).</li>
+</ul>
+<p>More data from the desk: <a href="/blog/keyword-stuffed-business-name-statistics/">keyword-stuffed business name statistics</a> and <a href="/blog/home-service-seo-statistics/">home service SEO statistics</a>.</p>
+<p>What is your main takeaway from this data? <a href="/contact/">Tell the desk</a>; we read every message.</p>
+</BlogPostLayout>
+
+<style is:global>
+  .prose .kc-banner { width: 100%; height: auto; border-radius: var(--radius); margin: 0 0 28px; display: block; }
+  .prose .kc-fig { margin: 30px 0 34px; }
+  .prose .kc-fig > img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: var(--radius); }
+  .prose .kc-fig figcaption { font-family: var(--font-ui); font-size: 14px; line-height: 1.5; color: var(--ink-3); margin-top: 10px; }
+  .prose .kc-fig figcaption a { font-weight: 600; white-space: nowrap; }
+  .prose .kc-keystat { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 8px 0 36px; }
+  .prose .kc-keystat__item { background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+  .prose .kc-keystat__item.is-hl { background: var(--accent-soft); border-color: transparent; }
+  .prose .kc-keystat__num { font-family: var(--font-display); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -0.02em; color: var(--ink-2); }
+  .prose .kc-keystat__item.is-hl .kc-keystat__num { color: var(--accent); }
+  .prose .kc-keystat__label { font-family: var(--font-ui); font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+  .prose pre { white-space: pre-wrap; word-break: break-word; }
+  .prose .kc-chart { overflow-x: auto; }
+  @media (max-width: 640px) { .prose .kc-keystat { grid-template-columns: 1fr; } .prose .kc-keystat__num { font-size: 34px; } }
+</style>

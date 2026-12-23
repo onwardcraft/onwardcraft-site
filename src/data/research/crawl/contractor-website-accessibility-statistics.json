@@ -1,0 +1,313 @@
+{
+ "slug": "contractor-website-accessibility-statistics",
+ "release": "2026-11-18.0",
+ "crawled": "2026-12-23",
+ "rows": {
+  "04-A01": {
+   "id": "04-A01",
+   "metric": "sites_attempted",
+   "value": 3466,
+   "n": 3466,
+   "unit": "sites",
+   "segment": "all",
+   "count": 3466
+  },
+  "04-A02": {
+   "id": "04-A02",
+   "metric": "sites_scanned",
+   "value": 3242,
+   "n": 3466,
+   "unit": "sites",
+   "segment": "all",
+   "count": 3242
+  },
+  "04-A03": {
+   "id": "04-A03",
+   "metric": "any_wcag_violation",
+   "value": 84.58,
+   "n": 3242,
+   "unit": "percent",
+   "segment": "all",
+   "count": 2742
+  },
+  "04-A04": {
+   "id": "04-A04",
+   "metric": "serious_or_critical_violation",
+   "value": 84.58,
+   "n": 3242,
+   "unit": "percent",
+   "segment": "all",
+   "count": 2742
+  },
+  "04-A05": {
+   "id": "04-A05",
+   "metric": "median_violation_types",
+   "value": 2,
+   "n": 3242,
+   "unit": "rules",
+   "segment": "median",
+   "count": null
+  },
+  "04-A06": {
+   "id": "04-A06",
+   "metric": "any_wcag_violation",
+   "value": 85.73,
+   "n": 806,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 691
+  },
+  "04-A07": {
+   "id": "04-A07",
+   "metric": "serious_or_critical_violation",
+   "value": 85.73,
+   "n": 806,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 691
+  },
+  "04-A08": {
+   "id": "04-A08",
+   "metric": "median_violation_types",
+   "value": 2,
+   "n": 806,
+   "unit": "rules",
+   "segment": "median",
+   "count": null
+  },
+  "04-A09": {
+   "id": "04-A09",
+   "metric": "any_wcag_violation",
+   "value": 86.26,
+   "n": 844,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 728
+  },
+  "04-A10": {
+   "id": "04-A10",
+   "metric": "serious_or_critical_violation",
+   "value": 86.26,
+   "n": 844,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 728
+  },
+  "04-A11": {
+   "id": "04-A11",
+   "metric": "median_violation_types",
+   "value": 2,
+   "n": 844,
+   "unit": "rules",
+   "segment": "median",
+   "count": null
+  },
+  "04-A12": {
+   "id": "04-A12",
+   "metric": "any_wcag_violation",
+   "value": 85.5,
+   "n": 807,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 690
+  },
+  "04-A13": {
+   "id": "04-A13",
+   "metric": "serious_or_critical_violation",
+   "value": 85.5,
+   "n": 807,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 690
+  },
+  "04-A14": {
+   "id": "04-A14",
+   "metric": "median_violation_types",
+   "value": 2,
+   "n": 807,
+   "unit": "rules",
+   "segment": "median",
+   "count": null
+  },
+  "04-A15": {
+   "id": "04-A15",
+   "metric": "any_wcag_violation",
+   "value": 80.64,
+   "n": 785,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 633
+  },
+  "04-A16": {
+   "id": "04-A16",
+   "metric": "serious_or_critical_violation",
+   "value": 80.64,
+   "n": 785,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 633
+  },
+  "04-A17": {
+   "id": "04-A17",
+   "metric": "median_violation_types",
+   "value": 2,
+   "n": 785,
+   "unit": "rules",
+   "segment": "median",
+   "count": null
+  },
+  "04-A18": {
+   "id": "04-A18",
+   "metric": "rule_share",
+   "value": 60.33,
+   "n": 3242,
+   "unit": "percent",
+   "segment": "color-contrast",
+   "count": 1956
+  },
+  "04-A19": {
+   "id": "04-A19",
+   "metric": "rule_share",
+   "value": 45.87,
+   "n": 3242,
+   "unit": "percent",
+   "segment": "link-name",
+   "count": 1487
+  },
+  "04-A20": {
+   "id": "04-A20",
+   "metric": "rule_share",
+   "value": 18.82,
+   "n": 3242,
+   "unit": "percent",
+   "segment": "image-alt",
+   "count": 610
+  },
+  "04-A21": {
+   "id": "04-A21",
+   "metric": "rule_share",
+   "value": 12.83,
+   "n": 3242,
+   "unit": "percent",
+   "segment": "frame-title",
+   "count": 416
+  },
+  "04-A22": {
+   "id": "04-A22",
+   "metric": "rule_share",
+   "value": 10.92,
+   "n": 3242,
+   "unit": "percent",
+   "segment": "link-in-text-block",
+   "count": 354
+  },
+  "04-A23": {
+   "id": "04-A23",
+   "metric": "rule_share",
+   "value": 9.59,
+   "n": 3242,
+   "unit": "percent",
+   "segment": "meta-viewport",
+   "count": 311
+  },
+  "04-A24": {
+   "id": "04-A24",
+   "metric": "rule_share",
+   "value": 6.57,
+   "n": 3242,
+   "unit": "percent",
+   "segment": "role-img-alt",
+   "count": 213
+  },
+  "04-A25": {
+   "id": "04-A25",
+   "metric": "rule_share",
+   "value": 5,
+   "n": 3242,
+   "unit": "percent",
+   "segment": "nested-interactive",
+   "count": 162
+  },
+  "04-A26": {
+   "id": "04-A26",
+   "metric": "rule_share",
+   "value": 5,
+   "n": 3242,
+   "unit": "percent",
+   "segment": "button-name",
+   "count": 162
+  },
+  "04-A27": {
+   "id": "04-A27",
+   "metric": "rule_share",
+   "value": 4.29,
+   "n": 3242,
+   "unit": "percent",
+   "segment": "html-has-lang",
+   "count": 139
+  },
+  "04-A28": {
+   "id": "04-A28",
+   "metric": "serious_or_critical_by_state",
+   "value": 79.82,
+   "n": 114,
+   "unit": "percent",
+   "segment": "US-OH",
+   "count": 91
+  },
+  "04-A29": {
+   "id": "04-A29",
+   "metric": "serious_or_critical_by_state",
+   "value": 82.88,
+   "n": 111,
+   "unit": "percent",
+   "segment": "US-IL",
+   "count": 92
+  },
+  "04-A30": {
+   "id": "04-A30",
+   "metric": "serious_or_critical_by_state",
+   "value": 84.82,
+   "n": 112,
+   "unit": "percent",
+   "segment": "US-PA",
+   "count": 95
+  },
+  "04-A31": {
+   "id": "04-A31",
+   "metric": "serious_or_critical_by_state",
+   "value": 81.95,
+   "n": 133,
+   "unit": "percent",
+   "segment": "US-NY",
+   "count": 109
+  },
+  "04-A32": {
+   "id": "04-A32",
+   "metric": "serious_or_critical_by_state",
+   "value": 84.84,
+   "n": 310,
+   "unit": "percent",
+   "segment": "US-TX",
+   "count": 263
+  },
+  "04-A33": {
+   "id": "04-A33",
+   "metric": "serious_or_critical_by_state",
+   "value": 84.88,
+   "n": 291,
+   "unit": "percent",
+   "segment": "US-FL",
+   "count": 247
+  },
+  "04-A34": {
+   "id": "04-A34",
+   "metric": "serious_or_critical_by_state",
+   "value": 87.21,
+   "n": 305,
+   "unit": "percent",
+   "segment": "US-CA",
+   "count": 266
+  }
+ }
+}

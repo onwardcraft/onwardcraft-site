@@ -1,0 +1,331 @@
+{
+ "slug": "contractor-website-schema-statistics",
+ "release": "2026-11-18.0",
+ "crawled": "2026-12-23",
+ "rows": {
+  "10-C01": {
+   "id": "10-C01",
+   "metric": "sample_national_sampled",
+   "value": 5969,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 5969
+  },
+  "10-C02": {
+   "id": "10-C02",
+   "metric": "sample_coded",
+   "value": 3466,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 3466
+  },
+  "10-C03": {
+   "id": "10-C03",
+   "metric": "sample_unreachable",
+   "value": 1799,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 1799
+  },
+  "10-C04": {
+   "id": "10-C04",
+   "metric": "sample_robots_disallow",
+   "value": 89,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 89
+  },
+  "10-C05": {
+   "id": "10-C05",
+   "metric": "sample_parked_or_empty",
+   "value": 448,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 448
+  },
+  "10-C06": {
+   "id": "10-C06",
+   "metric": "sample_non_contractor",
+   "value": 167,
+   "n": 5969,
+   "unit": "sites",
+   "segment": "all",
+   "count": 167
+  },
+  "10-C07": {
+   "id": "10-C07",
+   "metric": "schema_localbusiness",
+   "value": 47.58,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 1649
+  },
+  "10-C08": {
+   "id": "10-C08",
+   "metric": "schema_localbusiness",
+   "value": 52.09,
+   "n": 860,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 448
+  },
+  "10-C09": {
+   "id": "10-C09",
+   "metric": "schema_localbusiness",
+   "value": 47.5,
+   "n": 899,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 427
+  },
+  "10-C10": {
+   "id": "10-C10",
+   "metric": "schema_localbusiness",
+   "value": 48.78,
+   "n": 859,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 419
+  },
+  "10-C11": {
+   "id": "10-C11",
+   "metric": "schema_localbusiness",
+   "value": 41.86,
+   "n": 848,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 355
+  },
+  "10-C12": {
+   "id": "10-C12",
+   "metric": "jsonld",
+   "value": 72.19,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 2502
+  },
+  "10-C13": {
+   "id": "10-C13",
+   "metric": "jsonld",
+   "value": 72.33,
+   "n": 860,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 622
+  },
+  "10-C14": {
+   "id": "10-C14",
+   "metric": "jsonld",
+   "value": 75.86,
+   "n": 899,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 682
+  },
+  "10-C15": {
+   "id": "10-C15",
+   "metric": "jsonld",
+   "value": 74.85,
+   "n": 859,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 643
+  },
+  "10-C16": {
+   "id": "10-C16",
+   "metric": "jsonld",
+   "value": 65.45,
+   "n": 848,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 555
+  },
+  "10-C17": {
+   "id": "10-C17",
+   "metric": "schema_any",
+   "value": 76.34,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 2646
+  },
+  "10-C18": {
+   "id": "10-C18",
+   "metric": "schema_any",
+   "value": 76.28,
+   "n": 860,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 656
+  },
+  "10-C19": {
+   "id": "10-C19",
+   "metric": "schema_any",
+   "value": 78.98,
+   "n": 899,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 710
+  },
+  "10-C20": {
+   "id": "10-C20",
+   "metric": "schema_any",
+   "value": 78.46,
+   "n": 859,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 674
+  },
+  "10-C21": {
+   "id": "10-C21",
+   "metric": "schema_any",
+   "value": 71.46,
+   "n": 848,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 606
+  },
+  "10-C22": {
+   "id": "10-C22",
+   "metric": "schema_has_rating",
+   "value": 6.26,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 217
+  },
+  "10-C23": {
+   "id": "10-C23",
+   "metric": "schema_has_rating",
+   "value": 7.91,
+   "n": 860,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 68
+  },
+  "10-C24": {
+   "id": "10-C24",
+   "metric": "schema_has_rating",
+   "value": 7.23,
+   "n": 899,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 65
+  },
+  "10-C25": {
+   "id": "10-C25",
+   "metric": "schema_has_rating",
+   "value": 6.75,
+   "n": 859,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 58
+  },
+  "10-C26": {
+   "id": "10-C26",
+   "metric": "schema_has_rating",
+   "value": 3.07,
+   "n": 848,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 26
+  },
+  "10-C27": {
+   "id": "10-C27",
+   "metric": "viewport",
+   "value": 95.24,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 3301
+  },
+  "10-C28": {
+   "id": "10-C28",
+   "metric": "viewport",
+   "value": 94.77,
+   "n": 860,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 815
+  },
+  "10-C29": {
+   "id": "10-C29",
+   "metric": "viewport",
+   "value": 96.55,
+   "n": 899,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 868
+  },
+  "10-C30": {
+   "id": "10-C30",
+   "metric": "viewport",
+   "value": 96.62,
+   "n": 859,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 830
+  },
+  "10-C31": {
+   "id": "10-C31",
+   "metric": "viewport",
+   "value": 92.92,
+   "n": 848,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 788
+  },
+  "10-C32": {
+   "id": "10-C32",
+   "metric": "https",
+   "value": 94.86,
+   "n": 3466,
+   "unit": "percent",
+   "segment": "all",
+   "count": 3288
+  },
+  "10-C33": {
+   "id": "10-C33",
+   "metric": "https",
+   "value": 94.3,
+   "n": 860,
+   "unit": "percent",
+   "segment": "plumbing",
+   "count": 811
+  },
+  "10-C34": {
+   "id": "10-C34",
+   "metric": "https",
+   "value": 95.77,
+   "n": 899,
+   "unit": "percent",
+   "segment": "hvac_service",
+   "count": 861
+  },
+  "10-C35": {
+   "id": "10-C35",
+   "metric": "https",
+   "value": 96.39,
+   "n": 859,
+   "unit": "percent",
+   "segment": "roofing",
+   "count": 828
+  },
+  "10-C36": {
+   "id": "10-C36",
+   "metric": "https",
+   "value": 92.92,
+   "n": 848,
+   "unit": "percent",
+   "segment": "electrician",
+   "count": 788
+  }
+ }
+}
