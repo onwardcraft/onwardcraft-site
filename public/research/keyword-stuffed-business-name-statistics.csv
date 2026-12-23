@@ -1,0 +1,85 @@
+id,data_point,value,n,unit,calculation,segment,notes
+07-01,strict_keyword_stuffed_share,0.65,9011.0,% of open/unknown-status US listings,strict_flag sum / n,damage_restoration,flagged=59
+07-02,tierB_city_plus_trade_share,1.02,9011.0,%,tierB / n,damage_restoration,"flagged=92; ambiguous, often legitimate names"
+07-03,loose_rule_share,5.15,9011.0,%,loose flags (any) / n,damage_restoration,flagged=464; loose rule has many false positives
+07-04,near_me_names,1.0,9011.0,count,"name contains ""near me""",damage_restoration,
+07-05,repeated_generic_name_listings,188.0,9011.0,count,listings whose exact name (non-franchise) appears in >=5 distinct cities,damage_restoration,
+07-06,strict_keyword_stuffed_share,0.1,42080.0,% of open/unknown-status US listings,strict_flag sum / n,electrician,flagged=40
+07-07,tierB_city_plus_trade_share,1.2,42080.0,%,tierB / n,electrician,"flagged=504; ambiguous, often legitimate names"
+07-08,loose_rule_share,3.25,42080.0,%,loose flags (any) / n,electrician,flagged=1369; loose rule has many false positives
+07-09,near_me_names,4.0,42080.0,count,"name contains ""near me""",electrician,
+07-10,repeated_generic_name_listings,1893.0,42080.0,count,listings whose exact name (non-franchise) appears in >=5 distinct cities,electrician,
+07-11,strict_keyword_stuffed_share,0.18,6111.0,% of open/unknown-status US listings,strict_flag sum / n,fire_and_water_damage_restoration,flagged=11
+07-12,tierB_city_plus_trade_share,0.64,6111.0,%,tierB / n,fire_and_water_damage_restoration,"flagged=39; ambiguous, often legitimate names"
+07-13,loose_rule_share,3.93,6111.0,%,loose flags (any) / n,fire_and_water_damage_restoration,flagged=240; loose rule has many false positives
+07-14,near_me_names,1.0,6111.0,count,"name contains ""near me""",fire_and_water_damage_restoration,
+07-15,repeated_generic_name_listings,371.0,6111.0,count,listings whose exact name (non-franchise) appears in >=5 distinct cities,fire_and_water_damage_restoration,
+07-16,strict_keyword_stuffed_share,5.24,17310.0,% of open/unknown-status US listings,strict_flag sum / n,garage_door_service,flagged=907
+07-17,tierB_city_plus_trade_share,2.97,17310.0,%,tierB / n,garage_door_service,"flagged=514; ambiguous, often legitimate names"
+07-18,loose_rule_share,31.64,17310.0,%,loose flags (any) / n,garage_door_service,flagged=5477; loose rule has many false positives
+07-19,near_me_names,6.0,17310.0,count,"name contains ""near me""",garage_door_service,
+07-20,repeated_generic_name_listings,5879.0,17310.0,count,listings whose exact name (non-franchise) appears in >=5 distinct cities,garage_door_service,
+07-21,strict_keyword_stuffed_share,0.14,64945.0,% of open/unknown-status US listings,strict_flag sum / n,hvac_service,flagged=93
+07-22,tierB_city_plus_trade_share,1.05,64945.0,%,tierB / n,hvac_service,"flagged=680; ambiguous, often legitimate names"
+07-23,loose_rule_share,8.09,64945.0,%,loose flags (any) / n,hvac_service,flagged=5256; loose rule has many false positives
+07-24,near_me_names,9.0,64945.0,count,"name contains ""near me""",hvac_service,
+07-25,repeated_generic_name_listings,2483.0,64945.0,count,listings whose exact name (non-franchise) appears in >=5 distinct cities,hvac_service,
+07-26,strict_keyword_stuffed_share,3.85,34755.0,% of open/unknown-status US listings,strict_flag sum / n,key_and_locksmith,flagged=1338
+07-27,tierB_city_plus_trade_share,2.74,34755.0,%,tierB / n,key_and_locksmith,"flagged=951; ambiguous, often legitimate names"
+07-28,loose_rule_share,12.28,34755.0,%,loose flags (any) / n,key_and_locksmith,flagged=4269; loose rule has many false positives
+07-29,near_me_names,39.0,34755.0,count,"name contains ""near me""",key_and_locksmith,
+07-30,repeated_generic_name_listings,4271.0,34755.0,count,listings whose exact name (non-franchise) appears in >=5 distinct cities,key_and_locksmith,
+07-31,strict_keyword_stuffed_share,1.41,47446.0,% of open/unknown-status US listings,strict_flag sum / n,plumbing,flagged=671
+07-32,tierB_city_plus_trade_share,1.76,47446.0,%,tierB / n,plumbing,"flagged=835; ambiguous, often legitimate names"
+07-33,loose_rule_share,11.96,47446.0,%,loose flags (any) / n,plumbing,flagged=5675; loose rule has many false positives
+07-34,near_me_names,26.0,47446.0,count,"name contains ""near me""",plumbing,
+07-35,repeated_generic_name_listings,2510.0,47446.0,count,listings whose exact name (non-franchise) appears in >=5 distinct cities,plumbing,
+07-36,strict_keyword_stuffed_share,0.21,56747.0,% of open/unknown-status US listings,strict_flag sum / n,roofing,flagged=122
+07-37,tierB_city_plus_trade_share,1.11,56747.0,%,tierB / n,roofing,"flagged=629; ambiguous, often legitimate names"
+07-38,loose_rule_share,4.55,56747.0,%,loose flags (any) / n,roofing,flagged=2583; loose rule has many false positives
+07-39,near_me_names,17.0,56747.0,count,"name contains ""near me""",roofing,
+07-40,repeated_generic_name_listings,4804.0,56747.0,count,listings whose exact name (non-franchise) appears in >=5 distinct cities,roofing,
+07-41,top_repeated_name,1445.0,,distinct cities,distinct cities for exact name,garage_door_service,name withheld (aggregate only)
+07-51,strict_share_locksmith_plus_garage,4.31,52065.0,%,pooled,locksmith+garage door,flagged=2245
+07-52,strict_share_core4,0.44,211218.0,%,pooled,plumbing+hvac+roofing+electrician,flagged=926
+07-53,state_strict_share_lock_garage,13.0,5484.0,%,"tier A / n, locksmith+garage door, states n>=500",US-TX,flagged=713
+07-54,state_strict_share_lock_garage,10.24,1601.0,%,"tier A / n, locksmith+garage door, states n>=500",US-AZ,flagged=164
+07-55,state_strict_share_lock_garage,8.32,553.0,%,"tier A / n, locksmith+garage door, states n>=500",US-UT,flagged=46
+07-56,state_strict_share_lock_garage,7.98,1166.0,%,"tier A / n, locksmith+garage door, states n>=500",US-MD,flagged=93
+07-57,state_strict_share_lock_garage,7.75,1265.0,%,"tier A / n, locksmith+garage door, states n>=500",US-IN,flagged=98
+07-58,state_strict_share_lock_garage,7.11,1462.0,%,"tier A / n, locksmith+garage door, states n>=500",US-CO,flagged=104
+07-59,state_strict_share_lock_garage,6.51,1397.0,%,"tier A / n, locksmith+garage door, states n>=500",US-MI,flagged=91
+07-60,state_strict_share_lock_garage,5.94,1885.0,%,"tier A / n, locksmith+garage door, states n>=500",US-GA,flagged=112
+07-61,state_strict_share_lock_garage,5.71,1995.0,%,"tier A / n, locksmith+garage door, states n>=500",US-IL,flagged=114
+07-62,state_strict_share_lock_garage,5.43,976.0,%,"tier A / n, locksmith+garage door, states n>=500",US-MA,flagged=53
+07-63,state_strict_share_lock_garage,5.18,1447.0,%,"tier A / n, locksmith+garage door, states n>=500",US-WA,flagged=75
+07-64,state_strict_share_lock_garage,3.96,7415.0,%,"tier A / n, locksmith+garage door, states n>=500",US-CA,flagged=294
+07-65,state_strict_share_lock_garage,2.42,579.0,%,"tier A / n, locksmith+garage door, states n>=500",US-OR,flagged=14
+07-66,state_strict_share_lock_garage,2.27,881.0,%,"tier A / n, locksmith+garage door, states n>=500",US-MO,flagged=20
+07-67,state_strict_share_lock_garage,1.97,4006.0,%,"tier A / n, locksmith+garage door, states n>=500",US-FL,flagged=79
+07-68,state_strict_share_lock_garage,1.42,1128.0,%,"tier A / n, locksmith+garage door, states n>=500",US-NJ,flagged=16
+07-69,state_strict_share_lock_garage,1.1,1186.0,%,"tier A / n, locksmith+garage door, states n>=500",US-NC,flagged=13
+07-70,state_strict_share_lock_garage,0.91,1096.0,%,"tier A / n, locksmith+garage door, states n>=500",US-VA,flagged=10
+07-71,state_strict_share_lock_garage,0.72,1656.0,%,"tier A / n, locksmith+garage door, states n>=500",US-OH,flagged=12
+07-72,state_strict_share_lock_garage,0.65,773.0,%,"tier A / n, locksmith+garage door, states n>=500",US-MN,flagged=5
+07-73,state_strict_share_lock_garage,0.55,903.0,%,"tier A / n, locksmith+garage door, states n>=500",US-TN,flagged=5
+07-74,state_strict_share_lock_garage,0.54,553.0,%,"tier A / n, locksmith+garage door, states n>=500",US-KY,flagged=3
+07-75,state_strict_share_lock_garage,0.46,2167.0,%,"tier A / n, locksmith+garage door, states n>=500",US-NY,flagged=10
+07-76,state_strict_share_lock_garage,0.46,1536.0,%,"tier A / n, locksmith+garage door, states n>=500",US-PA,flagged=7
+07-77,state_strict_share_lock_garage,0.39,763.0,%,"tier A / n, locksmith+garage door, states n>=500",US-WI,flagged=3
+07-78,state_strict_share_lock_garage,0.32,628.0,%,"tier A / n, locksmith+garage door, states n>=500",US-OK,flagged=2
+07-79,state_strict_share_lock_garage,0.19,519.0,%,"tier A / n, locksmith+garage door, states n>=500",US-LA,flagged=1
+07-80,state_strict_share_lock_garage,0.18,544.0,%,"tier A / n, locksmith+garage door, states n>=500",US-SC,flagged=1
+07-81,state_strict_share_lock_garage,0.0,579.0,%,"tier A / n, locksmith+garage door, states n>=500",US-AL,flagged=0
+07-82,city_strict_count_lock_garage,62.0,415.0,count,"tier A count, locksmith+garage door",San Antonio,
+07-83,city_strict_count_lock_garage,61.0,687.0,count,"tier A count, locksmith+garage door",Houston,
+07-84,city_strict_count_lock_garage,46.0,450.0,count,"tier A count, locksmith+garage door",Los Angeles,
+07-85,city_strict_count_lock_garage,37.0,121.0,count,"tier A count, locksmith+garage door",Spring,
+07-86,city_strict_count_lock_garage,33.0,388.0,count,"tier A count, locksmith+garage door",Austin,
+07-87,city_strict_count_lock_garage,25.0,295.0,count,"tier A count, locksmith+garage door",Denver,
+07-88,city_strict_count_lock_garage,25.0,358.0,count,"tier A count, locksmith+garage door",Phoenix,
+07-89,city_strict_count_lock_garage,24.0,285.0,count,"tier A count, locksmith+garage door",Indianapolis,
+07-90,city_strict_count_lock_garage,23.0,98.0,count,"tier A count, locksmith+garage door",Katy,
+07-91,city_strict_count_lock_garage,22.0,134.0,count,"tier A count, locksmith+garage door",Plano,
+07-92,tierA_validation_sample,80.0,80.0,names read,80 random tier-A names read by the AI analyst (Claude); all 80 are service+place phrases with no brand word; 0 recognised franchise names,all,not a fake-listing determination; needs license-name match
+07-93,frame_listings_total,278405.0,278405.0,listings,"8 trades, US, open or unknown status, non-null name",all,Overture 2026-11-18.0

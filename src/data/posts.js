@@ -215,6 +215,16 @@ export const posts = [
     featured: false,
   },
   {
+    slug: "keyword-stuffed-business-name-statistics",
+    title: "Keyword-Stuffed Business Name Statistics (278,405 Listings)",
+    excerpt: "We checked 278,405 US contractor listings in open map data: 4.31% of locksmith and garage-door names read like search queries. Data, method and download inside.",
+    category: "Local SEO",
+    date: "December 23, 2026",
+    isoDate: "2026-12-23",
+    readTime: "9 min read",
+    featured: false,
+  },
+  {
     slug: "home-service-seo-statistics",
     title: "Home Service SEO Statistics: What the Numbers Say About Local Search",
     excerpt: "Home service SEO statistics covering local SEO, organic search, technical SEO, and ROI. Cited sources. Updated for 2025.",
